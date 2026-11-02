@@ -15,13 +15,13 @@ export function llmsText(): string {
   const offerLines = offers
     .map(
       (offer) =>
-        `- [${offer.name}](${SITE_URL}/offers#${offer.slug}): ${offer.length}${priceBit(offer.priceFrom)}. ${offer.llmsLine} Fee credited toward the next phase within 60 days.`,
+        `- [${offer.name}](${SITE_URL}/offers#${offer.slug}): ${offer.length}${priceBit(offer.priceFrom)}. ${offer.llmsLine}${SHOW_PRICES ? " Fee credited toward the next phase within 60 days." : " Fixed scope. Quote after a free call. If you continue, that fee is credited toward the next phase."}`,
     )
     .join("\n");
 
   return `# ${SITE_NAME}
 
-> ${SITE_NAME} is the software consultancy of ${PRINCIPAL_NAME}, a senior engineer and engineering leader in ${LOCATION}. ${HERO_SUBHEAD} The practice also leads engineering decisions and builds or advises on AI. Clients are served in the Birmingham metro and nationwide, including remote. Engagements are founder-led: the person who designs the system builds it. First steps are fixed-fee and fixed-length, and the fee is credited toward the next phase within 60 days.
+> ${SITE_NAME} is the software consultancy of ${PRINCIPAL_NAME}, a senior engineer and engineering leader in ${LOCATION}. ${HERO_SUBHEAD} The practice also leads engineering decisions and builds or advises on AI. Clients are served in the Birmingham metro and nationwide, including remote. The work is senior and US-based. Rates are competitive and fair, often well below agency pricing, and quoted after a free call. Engagements are founder-led: the person who designs the system builds it. First steps are named and fixed-scope. If you continue, that fee is credited toward the next phase.
 
 ## Services
 

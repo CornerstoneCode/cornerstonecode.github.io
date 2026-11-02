@@ -58,7 +58,7 @@ export function SiteHeader() {
         : "bg-bone/95 text-ink border-stone";
 
   return (
-    <header className={`fixed inset-x-0 top-0 z-50 border-b backdrop-blur-md transition-colors ${bar} ${solid || mobileOpen || darkHero ? "on-ink" : ""}`}>
+    <header style={{ viewTransitionName: "site-header" }} className={`fixed inset-x-0 top-0 z-50 border-b backdrop-blur-md transition-colors duration-200 ${bar} ${solid || mobileOpen || darkHero ? "on-ink" : ""}`}>
       <div className="mx-auto flex w-full max-w-[1280px] items-center justify-between gap-3 px-5 py-3 sm:px-8">
         <Link href="/" className="shrink-0">
           <Wordmark />
@@ -71,7 +71,7 @@ export function SiteHeader() {
                 key={item.href}
                 href={item.href}
                 aria-current={current ? "page" : undefined}
-                className={`inline-flex min-h-11 items-center px-2.5 text-sm ${current ? "underline decoration-amber underline-offset-8" : ""}`}
+                className={`nav-link inline-flex min-h-11 items-center px-2.5 text-sm ${current ? "underline decoration-amber decoration-2 underline-offset-8" : ""}`}
               >
                 {item.label}
               </Link>
@@ -104,7 +104,7 @@ export function SiteHeader() {
                 ref={index === 0 ? firstLinkRef : undefined}
                 href={item.href}
                 aria-current={isCurrent(pathname, item.href) ? "page" : undefined}
-                className={`flex min-h-12 items-center text-lg ${isCurrent(pathname, item.href) ? "underline decoration-amber underline-offset-4" : ""}`}
+                className={`nav-link flex min-h-12 items-center text-lg ${isCurrent(pathname, item.href) ? "underline decoration-amber underline-offset-4" : ""}`}
               >
                 {item.label}
               </Link>

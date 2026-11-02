@@ -7,7 +7,7 @@ export type Faq = {
 
 const pricingAnswer = SHOW_PRICES
   ? `Starter offers are published, from ${formatUsd(lowestStartingFee())}. Each one is a fixed fee for a named scope and a named length. ${FEE_CREDIT} The build or integration after that is priced from the assessment, as a fixed scope.`
-  : `Each starter offer is a fixed fee for a named scope and a named length. ${FEE_CREDIT} The amount is confirmed on the call. The build or integration after that is a fixed scope, priced from the assessment.`;
+  : `Rates are competitive and fair, often well below agency pricing. Each starter offer is a fixed scope. You get the quote after a free call, and it depends on the systems and the work. ${FEE_CREDIT}`;
 
 export const homeFaqs: readonly Faq[] = [
   {
@@ -43,10 +43,10 @@ export const homeFaqs: readonly Faq[] = [
 
 export const offerFaqs: readonly Faq[] = [
   {
-    question: "Are these the full project prices?",
+    question: SHOW_PRICES ? "Are these the full project prices?" : "How do you quote a first step?",
     answer: SHOW_PRICES
       ? `No. These are the fixed-fee first steps, from ${formatUsd(lowestStartingFee())}. The build, integration, or retainer that follows is priced from what the assessment finds, as a fixed scope. You approve that price before the next phase starts.`
-      : "No. These are the fixed-fee first steps. The build, integration, or retainer that follows is priced from what the assessment finds, as a fixed scope. You approve that price before the next phase starts.",
+      : "Each named offer is a fixed scope. The quote depends on the systems and the work, and you get it after a free call. If you continue within 60 days, the fee for that step is credited toward the next phase.",
   },
   {
     question: "Is the fee credited if we continue?",

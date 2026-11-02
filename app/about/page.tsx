@@ -1,4 +1,5 @@
 import { Breadcrumb } from "@/components/breadcrumb";
+import { PracticeValue } from "@/components/practice-value";
 import { BriefLink } from "@/components/brief-link";
 import { Container } from "@/components/container";
 import { JsonLd } from "@/components/json-ld";
@@ -76,6 +77,7 @@ export default function AboutPage() {
           </aside>
         </Container>
       </section>
+      <PracticeValue tone="ink" />
     </>
   );
 }
