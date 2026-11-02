@@ -8,6 +8,8 @@ import { FaqList } from "@/components/faq-list";
 import { JsonLd } from "@/components/json-ld";
 import { MediaLoop } from "@/components/media-loop";
 import { OfferSummary } from "@/components/offer-card";
+import { PracticeValue } from "@/components/practice-value";
+import { SmallBusinessTeaser } from "@/components/small-business";
 import { homeFaqs } from "@/lib/faqs";
 import { homeJsonLd } from "@/lib/json-ld";
 import { clips, cornerstoneStill } from "@/lib/media";
@@ -88,14 +90,16 @@ export default function HomePage() {
         </ul>
       </section>
 
+      <SmallBusinessTeaser />
+
       <section aria-labelledby="offers-heading" className="border-t border-stone bg-bone">
         <Container className="py-16 lg:py-24">
           <p className="kicker text-body">First steps</p>
           <h2 id="offers-heading" className="display mt-4 max-w-3xl text-[clamp(2.4rem,5vw,4.5rem)]">
-            Start with a fixed fee
+            Named first steps
           </h2>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-body">
-            Six named offers. Each has a length, a written outcome, and a fee that is credited if you continue within 60 days.
+            Six fixed scopes. Each has a length and a written outcome. You get the quote after a free call. If you continue within 60 days, that fee is credited toward the next phase.
           </p>
           <ul className="mt-12 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             {offers.map((offer) => (
@@ -132,6 +136,8 @@ export default function HomePage() {
           </div>
         </Container>
       </section>
+
+      <PracticeValue />
 
       <section aria-labelledby="ai-heading" className="on-ink bg-ink text-bone">
         <Container className="grid items-center gap-10 py-16 lg:grid-cols-12 lg:py-24">

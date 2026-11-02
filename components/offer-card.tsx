@@ -1,5 +1,5 @@
 import { CtaLink } from "@/components/brief-link";
-import { SHOW_PRICES, formatFromPrice, FEE_CREDIT, offerPath, type Offer } from "@/lib/offers";
+import { SHOW_PRICES, formatFromPrice, FEE_CREDIT, offerQuoteAction, type Offer } from "@/lib/offers";
 
 export function OfferDetail({
   offer,
@@ -11,7 +11,7 @@ export function OfferDetail({
   action?: { href: string; label: string };
 }) {
   const Title = heading;
-  const link = action ?? { href: offerPath(offer.slug), label: offer.cta };
+  const link = action ?? offerQuoteAction(offer);
   return (
     <article id={heading === "h2" ? offer.slug : undefined} className="scroll-mt-28 border border-stone bg-bone p-6 text-ink sm:p-8">
       <p className="kicker text-body">{offer.length}</p>
@@ -49,8 +49,8 @@ export function OfferSummary({ offer }: { offer: Offer }) {
       <h3 className="mt-3 text-xl font-medium tracking-tight">{offer.name}</h3>
       {SHOW_PRICES ? <p className="mt-3 text-lg font-medium">{formatFromPrice(offer.priceFrom)}</p> : null}
       <p className="mt-3 flex-1 text-sm leading-relaxed text-body">{offer.summary}</p>
-      <CtaLink href={offerPath(offer.slug)} className="mt-6 self-start">
-        {offer.cta}
+      <CtaLink href={offerQuoteAction(offer).href} className="mt-6 self-start">
+        {offerQuoteAction(offer).label}
       </CtaLink>
     </article>
   );
