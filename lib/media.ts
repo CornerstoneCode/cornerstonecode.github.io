@@ -51,9 +51,22 @@ export const clips = {
     webmMobile: "/media/about-720.webm",
     alt: "An architect reviewing drawings and a model at a studio desk.",
   },
+  ai: {
+    poster: "/media/ai.webp",
+    mp4: "/media/ai-720.mp4",
+    mp4Mobile: "/media/ai-720.mp4",
+    webm: "/media/ai-720.webm",
+    webmMobile: "/media/ai-720.webm",
+    alt: "Close view of a screen reflected in a person's glasses.",
+  },
 } as const satisfies Record<string, Clip>;
 
 export const cornerstoneStill = {
   src: "/media/cornerstone.webp",
   alt: "Hands holding architectural drawings and a photograph of a building over a desk.",
+};
+
+export const birminghamStill = {
+  src: "/media/birmingham.webp",
+  alt: "Aerial view of downtown Birmingham, Alabama, in late-day light.",
 };

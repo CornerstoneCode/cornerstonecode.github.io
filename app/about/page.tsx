@@ -6,7 +6,8 @@ import { MediaLoop } from "@/components/media-loop";
 import { pageJsonLd } from "@/lib/json-ld";
 import { clips } from "@/lib/media";
 import { pageMetadata } from "@/lib/metadata";
-import { LOCATION, PRINCIPAL_NAME, SITE_NAME, SUPPORT_NOTE } from "@/lib/site";
+import { BIRMINGHAM_PATH, LOCATION, PRINCIPAL_NAME, SITE_NAME, SUPPORT_NOTE } from "@/lib/site";
+import Link from "next/link";
 
 const crumbs = [
   { name: "Home", path: "/" },
@@ -14,18 +15,19 @@ const crumbs = [
 ];
 
 export const metadata = pageMetadata({
-  title: "About CornerstoneCode",
+  title: "About Mike Gotfryd",
   description:
-    "About CornerstoneCode, Mike Gotfryd’s consultancy in Birmingham, Alabama. Software, integration, modernization, and AI strategy. Nationwide and remote.",
+    "CornerstoneCode is Mike Gotfryd’s founder-led software practice in Birmingham, Alabama. He designs the system and he builds it. Clients nationwide and remote.",
   path: "/about",
 });
 
 const facts = [
   ["Principal", PRINCIPAL_NAME],
-  ["Role", "Principal architect and engineering leader"],
+  ["Role", "Senior engineer and engineering leader"],
   ["Location", LOCATION],
-  ["Experience", "Enterprise AI agent platforms, MCP, .NET and Azure integrations"],
-  ["Pillars", "Build, Connect, Modernize, Lead"],
+  ["Degree", "B.S. Computer Science, University of Alabama at Birmingham"],
+  ["Credentials", "Certified ScrumMaster (CSM). Professional Certificate in Applied Leadership, Brent Consulting."],
+  ["How the work runs", "The person who designs it builds it"],
 ] as const;
 
 export default function AboutPage() {
@@ -39,20 +41,27 @@ export default function AboutPage() {
         <Container className="relative pb-12 pt-32">
           <Breadcrumb items={crumbs} tone="light" />
           <p className="kicker mt-8 text-bone/70">About</p>
-          <h1 className="display mt-4 max-w-4xl text-[clamp(2.8rem,6vw,5.5rem)]">Software consultancy in {LOCATION}</h1>
+          <h1 className="display mt-4 max-w-4xl text-[clamp(2.8rem,6vw,5.5rem)]">A founder-led practice in {LOCATION}</h1>
         </Container>
       </section>
       <section className="bg-bone">
         <Container className="grid grid-cols-12 gap-x-6 gap-y-12 py-16 lg:py-24">
           <div className="col-span-12 max-w-xl space-y-5 text-lg leading-relaxed text-body lg:col-span-7">
             <p>
-              {SITE_NAME} is {PRINCIPAL_NAME}&apos;s practice in {LOCATION}, serving clients nationwide and remote. He is a principal architect. The experience behind the work is enterprise AI agent platforms, the Model Context Protocol, and .NET and Azure integrations.
+              {SITE_NAME} is the practice of {PRINCIPAL_NAME}, based in {LOCATION}. He is a senior engineer and an engineering leader. Clients are in the Birmingham metro, nationwide, and remote.
             </p>
             <p>
-              Four pillars cover the engagements: Build, Connect, Modernize, and Lead. AI is inside them. Production use means governance, security, and guardrails, and a path from a pilot to a system the organization runs.
+              He designs the system and he builds it. Engagements are not handed to a junior bench. A first step is a fixed fee with a written scope. The build or integration that follows is fixed-scope too. If the work does not make sense, he says so, and you keep the scoping notes.
+            </p>
+            <p>
+              The practice has five parts. Build is custom software for web, desktop, and mobile, including internal tools and the interface. Connect joins the SaaS a company already pays for, with APIs and MCP servers where an agent needs a boundary. Modernize rebuilds or replaces an aging application, then hosts and maintains it. Lead is fractional CTO work, architecture, roadmaps, and a governed way for a team to use AI coding agents. AI is assistants, applied models, and agents that take a real action, or the advice to wait.
             </p>
             <p>{SUPPORT_NOTE}</p>
-            <p>Engagements are led by the principal.</p>
+            <p>
+              <Link href={BIRMINGHAM_PATH} className="font-semibold text-ink underline decoration-stone underline-offset-4 hover:decoration-amber">
+                How the practice works in Birmingham
+              </Link>
+            </p>
             <BriefLink />
           </div>
           <aside className="col-span-12 lg:col-span-4 lg:col-start-9">

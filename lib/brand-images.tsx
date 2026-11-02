@@ -92,7 +92,7 @@ export function socialImage() {
           {HERO_SUBHEAD}
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", color: muted, fontSize: 24 }}>
-          <div style={{ display: "flex" }}>Build · Connect · Modernize · Lead</div>
+          <div style={{ display: "flex" }}>Build · Connect · Modernize · Lead · AI</div>
           <div style={{ display: "flex" }}>{LOCATION}</div>
         </div>
       </div>

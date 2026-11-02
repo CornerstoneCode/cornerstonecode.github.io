@@ -18,7 +18,7 @@ export function BriefForm({ email, tone = "bone" }: { email: string; tone?: "bon
     const from = oneLine(String(data.get("email") ?? ""));
     const need = String(data.get("need") ?? "").trim();
     const body = [`Name: ${name}`, `Email: ${from}`, "", need].join("\n");
-    const href = `mailto:${email}?subject=${encodeURIComponent(`CornerstoneCode brief — ${name}`)}&body=${encodeURIComponent(body)}`;
+    const href = `mailto:${email}?subject=${encodeURIComponent(`30-minute call — ${name}`)}&body=${encodeURIComponent(body)}`;
     window.location.href = href;
     setStatus(`Your email app should open with this brief addressed to ${email}. Nothing was sent from this website.`);
   }
@@ -42,7 +42,7 @@ export function BriefForm({ email, tone = "bone" }: { email: string; tone?: "bon
       </div>
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
         <button type="submit" className={`${tone === "amber" ? "btn-ink" : "btn-amber"} inline-flex min-h-11 items-center justify-center px-5 text-sm font-semibold`}>
-          Start a project
+          Request the call
         </button>
         <p role="status" aria-live="polite" className={`text-sm leading-relaxed ${quiet}`}>
           {status}

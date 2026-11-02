@@ -1,7 +1,18 @@
 import type { Faq } from "@/lib/faqs";
-import type { Service } from "@/lib/services";
-import { servicePath } from "@/lib/services";
-import { CONTACT_EMAIL, LOCATION, PRINCIPAL_NAME, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
+import { SHOW_PRICES, type Offer } from "@/lib/offers";
+import type { Pillar } from "@/lib/services";
+import { pillarPath } from "@/lib/slugs";
+import {
+  BIRMINGHAM_PATH,
+  CONTACT_EMAIL,
+  LOCATION,
+  METRO_CITIES,
+  PRINCIPAL_NAME,
+  REACH_CITIES,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_URL,
+} from "@/lib/site";
 
 export type Crumb = {
   name: string;
@@ -11,23 +22,6 @@ export type Crumb = {
 const orgId = `${SITE_URL}/#organization`;
 const personId = `${SITE_URL}/#principal`;
 
-function areaServed() {
-  return [
-    {
-      "@type": "City",
-      name: "Birmingham",
-      containedInPlace: {
-        "@type": "State",
-        name: "Alabama",
-      },
-    },
-    {
-      "@type": "Country",
-      name: "United States",
-    },
-  ];
-}
-
 function postalAddress() {
   return {
     "@type": "PostalAddress",
@@ -35,6 +29,23 @@ function postalAddress() {
     addressRegion: "AL",
     addressCountry: "US",
   };
+}
+
+function city(name: string) {
+  return {
+    "@type": "City",
+    name,
+    containedInPlace: { "@type": "State", name: "Alabama" },
+  };
+}
+
+function areaServed() {
+  return [
+    city("Birmingham"),
+    ...METRO_CITIES.map((name) => city(name)),
+    ...REACH_CITIES.map((name) => city(name)),
+    { "@type": "Country", name: "United States" },
+  ];
 }
 
 function organizationNode() {
@@ -56,12 +67,30 @@ function personNode() {
     "@type": "Person",
     "@id": personId,
     name: PRINCIPAL_NAME,
-    jobTitle: "Principal Architect",
+    jobTitle: "Principal, senior engineer and engineering leader",
     workLocation: {
       "@type": "Place",
       name: LOCATION,
       address: postalAddress(),
     },
+    alumniOf: {
+      "@type": "CollegeOrUniversity",
+      name: "University of Alabama at Birmingham",
+    },
+    hasCredential: [
+      {
+        "@type": "EducationalOccupationalCredential",
+        name: "B.S. Computer Science, University of Alabama at Birmingham",
+      },
+      {
+        "@type": "EducationalOccupationalCredential",
+        name: "Certified ScrumMaster (CSM)",
+      },
+      {
+        "@type": "EducationalOccupationalCredential",
+        name: "Professional Certificate in Applied Leadership, Brent Consulting",
+      },
+    ],
   };
 }
 
@@ -78,6 +107,23 @@ function professionalServiceNode() {
     address: postalAddress(),
     areaServed: areaServed(),
   };
+}
+
+export function offerNode(offer: Offer) {
+  const url = `${SITE_URL}/offers#${offer.slug}`;
+  const node: Record<string, unknown> = {
+    "@type": "Offer",
+    "@id": url,
+    name: offer.name,
+    description: `${offer.summary} ${offer.length}.`,
+    url,
+    seller: { "@id": orgId },
+  };
+  if (SHOW_PRICES) {
+    node.price = offer.priceFrom;
+    node.priceCurrency = "USD";
+  }
+  return node;
 }
 
 export function faqPageNode(faqs: readonly Faq[], id: string) {
@@ -107,7 +153,7 @@ export function breadcrumbNode(crumbs: readonly Crumb[]) {
   };
 }
 
-export function homeJsonLd(faqs: readonly Faq[]) {
+export function homeJsonLd(faqs: readonly Faq[], offers: readonly Offer[]) {
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -115,32 +161,54 @@ export function homeJsonLd(faqs: readonly Faq[]) {
       professionalServiceNode(),
       personNode(),
       faqPageNode(faqs, `${SITE_URL}/#faq`),
+      {
+        "@type": "OfferCatalog",
+        "@id": `${SITE_URL}/offers#catalog`,
+        name: "Starter offers",
+        itemListElement: offers.map((offer) => offerNode(offer)),
+      },
     ],
   };
 }
 
 export function pageJsonLd({
   crumbs,
-  service,
+  pillar,
+  offers,
   faqs,
+  extra,
 }: {
   crumbs: readonly Crumb[];
-  service?: Service;
+  pillar?: Pillar;
+  offers?: readonly Offer[];
   faqs?: readonly Faq[];
+  extra?: Record<string, unknown>[];
 }) {
   const graph: Record<string, unknown>[] = [breadcrumbNode(crumbs)];
 
-  if (service) {
-    const url = `${SITE_URL}${servicePath(service.slug)}`;
-    graph.push(organizationNode(), personNode(), {
+  if (pillar) {
+    const url = `${SITE_URL}${pillarPath(pillar.slug)}`;
+    const service: Record<string, unknown> = {
       "@type": "Service",
       "@id": `${url}#service`,
-      name: service.seoTitle,
-      serviceType: service.name,
-      description: service.definition.join(" "),
+      name: pillar.seoTitle,
+      serviceType: pillar.name,
+      description: `${pillar.heroLine} ${pillar.subhead}`,
       url,
       provider: { "@id": orgId },
       areaServed: areaServed(),
+    };
+    if (offers && offers.length > 0) {
+      service.offers = offers.map((offer) => offerNode(offer));
+    }
+    graph.push(organizationNode(), personNode(), service);
+  } else if (offers && offers.length > 0) {
+    graph.push({
+      "@type": "OfferCatalog",
+      "@id": `${SITE_URL}/offers#catalog`,
+      name: "Starter offers",
+      url: `${SITE_URL}/offers`,
+      itemListElement: offers.map((offer) => offerNode(offer)),
     });
   }
 
@@ -149,8 +217,25 @@ export function pageJsonLd({
     graph.push(faqPageNode(faqs, `${SITE_URL}${path === "/" ? "" : path}#faq`));
   }
 
+  if (extra) {
+    graph.push(...extra);
+  }
+
   return {
     "@context": "https://schema.org",
     "@graph": graph,
+  };
+}
+
+export function birminghamPlaceNode() {
+  return {
+    "@type": "ProfessionalService",
+    "@id": `${SITE_URL}${BIRMINGHAM_PATH}#local`,
+    name: `${SITE_NAME} — Birmingham`,
+    url: `${SITE_URL}${BIRMINGHAM_PATH}`,
+    description: `Software consulting based in Birmingham, Alabama, meeting across the metro and working nationwide.`,
+    provider: { "@id": orgId },
+    address: postalAddress(),
+    areaServed: areaServed(),
   };
 }

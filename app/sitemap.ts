@@ -1,23 +1,26 @@
 import type { MetadataRoute } from "next";
-import { servicePath, services } from "@/lib/services";
-import { CONTENT_UPDATED, SITE_URL } from "@/lib/site";
+import { pillars } from "@/lib/services";
+import { pillarPath } from "@/lib/slugs";
+import { BIRMINGHAM_PATH, CONTENT_UPDATED, SITE_URL } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = CONTENT_UPDATED;
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: SITE_URL, lastModified, changeFrequency: "monthly", priority: 1 },
-    { url: `${SITE_URL}/services`, lastModified, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${SITE_URL}/offers`, lastModified, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${SITE_URL}/services`, lastModified, changeFrequency: "monthly", priority: 0.6 },
     { url: `${SITE_URL}/about`, lastModified, changeFrequency: "yearly", priority: 0.6 },
+    { url: `${SITE_URL}${BIRMINGHAM_PATH}`, lastModified, changeFrequency: "yearly", priority: 0.7 },
     { url: `${SITE_URL}/contact`, lastModified, changeFrequency: "yearly", priority: 0.7 },
     { url: `${SITE_URL}/llms.txt`, lastModified, changeFrequency: "monthly", priority: 0.3 },
   ];
 
-  const serviceRoutes: MetadataRoute.Sitemap = services.map((service) => ({
-    url: `${SITE_URL}${servicePath(service.slug)}`,
+  const pillarRoutes: MetadataRoute.Sitemap = pillars.map((pillar) => ({
+    url: `${SITE_URL}${pillarPath(pillar.slug)}`,
     lastModified,
     changeFrequency: "monthly",
     priority: 0.8,
   }));
 
-  return [...staticRoutes, ...serviceRoutes];
+  return [...staticRoutes, ...pillarRoutes];
 }

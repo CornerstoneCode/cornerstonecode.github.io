@@ -10,13 +10,13 @@ import { CONTACT_EMAIL, LOCATION, PRINCIPAL_NAME } from "@/lib/site";
 
 const crumbs = [
   { name: "Home", path: "/" },
-  { name: "Contact", path: "/contact" },
+  { name: "Book a call", path: "/contact" },
 ];
 
 export const metadata = pageMetadata({
-  title: "Contact CornerstoneCode",
+  title: "Book a 30-minute call",
   description:
-    "Contact CornerstoneCode in Birmingham, Alabama to start a brief. The practice serves clients nationwide and remote. Send a name, email, and what you need.",
+    "Book a 30-minute call with Mike Gotfryd at CornerstoneCode in Birmingham, Alabama. The form opens your email app. Clients nationwide and remote.",
   path: "/contact",
 });
 
@@ -30,14 +30,14 @@ export default function ContactPage() {
         <Container className="relative pb-12 pt-32">
           <Breadcrumb items={crumbs} tone="light" />
           <p className="kicker mt-8 text-bone/70">Contact</p>
-          <h1 className="display mt-4 max-w-3xl text-[clamp(2.8rem,6vw,5rem)]">Contact CornerstoneCode</h1>
+          <h1 className="display mt-4 max-w-3xl text-[clamp(2.8rem,6vw,5rem)]">Book a 30-minute call</h1>
         </Container>
       </section>
       <section className="bg-bone">
         <Container className="grid grid-cols-12 gap-x-6 gap-y-12 py-16 lg:py-24">
           <div className="col-span-12 lg:col-span-5">
             <p className="max-w-md text-lg leading-relaxed text-body">
-              Start a project with a name, an email, and what you need. Based in {LOCATION}, serving clients nationwide and remote.
+              Thirty minutes with {PRINCIPAL_NAME}. Bring the systems, the application, or the decision. The form opens an email. Nothing is sent from this website. If it is not a fit, you will hear that.
             </p>
             <dl className="mt-10 border-t border-stone">
               <div className="border-b border-stone py-4">
@@ -59,7 +59,7 @@ export default function ContactPage() {
             </dl>
           </div>
           <div className="col-span-12 lg:col-span-6 lg:col-start-7">
-            <h2 className="sr-only">Project brief</h2>
+            <h2 className="sr-only">Request the call</h2>
             <BriefForm email={CONTACT_EMAIL} />
           </div>
         </Container>

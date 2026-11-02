@@ -1,7 +1,7 @@
 /**
  * Canonical site URL.
  * TODO: Mike — confirm the production domain before launch.
- * public/llms.txt repeats this URL and CONTACT_EMAIL.
+ * app/llms.txt/route.ts repeats this URL and CONTACT_EMAIL.
  */
 export const SITE_URL = "https://cornerstonecode.com";
 
@@ -23,52 +23,77 @@ export const HERO_SUBHEAD =
   "We build, connect, and modernize the software your business runs on.";
 
 export const HERO_SUBLINE =
-  "Engineering leadership and AI strategy are part of the same practice. AI runs through the work.";
+  "Founder-led in Birmingham: the person who designs the system is the person who builds it.";
 
 export const SITE_DESCRIPTION =
-  "Birmingham, Alabama consultancy for clients nationwide and remote. We build, connect, and modernize the software your business runs on, with AI strategy.";
+  "Birmingham, Alabama consultancy for clients nationwide and remote. We build custom software, connect the SaaS you already run, modernize aging applications, and put AI to work with a senior engineer on the job.";
 
 export const SUPPORT_NOTE =
-  "A retainer keeps the same practice on the system after release: hosting, maintenance, and the next change.";
+  "After a release, a monthly retainer covers hosting and maintenance, or managed care for an integration.";
+
+export const BIRMINGHAM_PATH = "/birmingham-software-consulting";
+
+export const METRO_CITIES = [
+  "Hoover",
+  "Vestavia Hills",
+  "Homewood",
+  "Mountain Brook",
+  "Trussville",
+  "Pelham",
+] as const;
+
+export const REACH_CITIES = ["Tuscaloosa", "Huntsville"] as const;
+
+export const primaryNav = [
+  { href: "/build", label: "Build" },
+  { href: "/connect", label: "Connect" },
+  { href: "/modernize", label: "Modernize" },
+  { href: "/lead", label: "Lead" },
+  { href: "/ai", label: "AI" },
+  { href: "/about", label: "About" },
+] as const;
+
+const darkHeroPaths = new Set([
+  "/",
+  "/about",
+  "/contact",
+  "/build",
+  "/connect",
+  "/modernize",
+  "/lead",
+  "/ai",
+  BIRMINGHAM_PATH,
+]);
+
+export function isDarkHero(pathname: string): boolean {
+  return darkHeroPaths.has(pathname);
+}
 
 export const CONTENT_UPDATED = "2026-11-02";
 
-export type EngagementRow = {
-  code: string;
-  type: string;
-  scope: string;
-  pillar: string;
+export type EngagementStep = {
+  title: string;
+  detail: string;
 };
 
-export const engagementSheet: readonly EngagementRow[] = [
+export const engagementSteps: readonly EngagementStep[] = [
   {
-    code: "01",
-    type: "Project build",
-    scope: "A web app, a mobile app, or a custom tool, through a first release.",
-    pillar: "Build",
+    title: "Free 30-minute call",
+    detail: "With Mike, not a salesperson. Bring the systems, the application, or the decision. If it is not a fit, you hear that on the call.",
   },
   {
-    code: "02",
-    type: "Integration sprint",
-    scope: "APIs, data movement, reporting, or an MCP server with an explicit boundary.",
-    pillar: "Connect",
+    title: "Fixed-fee assessment",
+    detail: "A named first step: an audit, a blueprint, a health check, a readiness assessment, or an architecture review. The fee is credited if you continue within 60 days.",
   },
   {
-    code: "03",
-    type: "Modernize and host",
-    scope: "A legacy application updated, then hosted and maintained, with CI/CD.",
-    pillar: "Modernize",
+    title: "Fixed-scope build or integration",
+    detail: "Priced from the assessment. You approve the scope and the price before that work starts.",
   },
   {
-    code: "04",
-    type: "Fractional leadership",
-    scope: "A CTO seat, an architecture review, diligence, or AI readiness.",
-    pillar: "Lead",
-  },
-  {
-    code: "05",
-    type: "Ongoing retainer",
-    scope: "Hosting, maintenance, and the next change after the release.",
-    pillar: "Any",
+    title: "Run",
+    detail: "A monthly retainer for hosting and maintenance, or for a managed integration: monitoring, fixes, and the next change.",
   },
 ];
+
+export const RETAINER_NOTE =
+  "In parallel, a fractional CTO retainer is one or two days a week, month to month. It can start with a build, or without one.";
