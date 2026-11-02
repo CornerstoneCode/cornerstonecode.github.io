@@ -6,14 +6,21 @@ import type { Clip } from "@/lib/media";
 
 function motionBlocked() {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const narrow = window.matchMedia("(max-width: 767px)").matches;
   const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
-  return reduce || saveData;
+  // Small screens keep the poster. A looping file would compete with the headline font on a slow connection.
+  return reduce || saveData || narrow;
 }
 
 function subscribeMotion(onChange: () => void) {
-  const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-  media.addEventListener("change", onChange);
-  return () => media.removeEventListener("change", onChange);
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const narrow = window.matchMedia("(max-width: 767px)");
+  reduce.addEventListener("change", onChange);
+  narrow.addEventListener("change", onChange);
+  return () => {
+    reduce.removeEventListener("change", onChange);
+    narrow.removeEventListener("change", onChange);
+  };
 }
 
 export function MediaLoop({

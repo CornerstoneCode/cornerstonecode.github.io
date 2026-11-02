@@ -1,10 +1,14 @@
 import Link from "next/link";
 
-export function BriefLink({
+export function CtaLink({
+  href,
+  children,
   className = "",
   current = false,
   tone = "amber",
 }: {
+  href: string;
+  children: string;
   className?: string;
   current?: boolean;
   tone?: "amber" | "ink";
@@ -12,11 +16,49 @@ export function BriefLink({
   const toneClass = tone === "ink" ? "btn-ink" : "btn-amber";
   return (
     <Link
-      href="/contact"
+      href={href}
       aria-current={current ? "page" : undefined}
-      className={`${toneClass} inline-flex min-h-11 items-center justify-center px-5 text-sm font-semibold ${className}`}
+      className={`${toneClass} inline-flex min-h-11 items-center justify-center px-5 text-center text-sm font-semibold ${className}`}
     >
-      Start a project
+      {children}
+    </Link>
+  );
+}
+
+export function BriefLink({
+  className = "",
+  current = false,
+  tone = "amber",
+  label = "Book a 30-minute call",
+}: {
+  className?: string;
+  current?: boolean;
+  tone?: "amber" | "ink";
+  label?: string;
+}) {
+  return (
+    <CtaLink href="/contact" className={className} current={current} tone={tone}>
+      {label}
+    </CtaLink>
+  );
+}
+
+export function TextLink({
+  href,
+  children,
+  tone = "dark",
+}: {
+  href: string;
+  children: string;
+  tone?: "dark" | "light";
+}) {
+  const color =
+    tone === "light"
+      ? "text-bone decoration-bone/40 hover:decoration-amber"
+      : "text-ink decoration-stone hover:decoration-amber";
+  return (
+    <Link href={href} className={`inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4 ${color}`}>
+      {children}
     </Link>
   );
 }
