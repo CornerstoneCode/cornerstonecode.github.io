@@ -1,0 +1,17 @@
+# CornerstoneCode
+
+> CornerstoneCode is the software consultancy of Mike Gotfryd, a principal architect in Birmingham, Alabama. The practice builds, connects, and modernizes the software a business runs on, and provides engineering leadership and AI strategy. Clients are served nationwide and remote. AI runs through the work rather than as a separate offer. Engagements are scoped and quoted after a short discovery. There is no published rate card.
+
+## Services
+
+- [Custom Software & App Development](https://cornerstonecode.com/services/build): Web apps, mobile apps, and custom tools for startups and teams that need what they envision built.
+- [SaaS, API & AI Integration Services](https://cornerstonecode.com/services/connect): Integrations between SaaS and line-of-business systems, APIs, reporting, and MCP servers that connect AI agents to real systems.
+- [Legacy Application Modernization & Managed Hosting](https://cornerstonecode.com/services/modernize): Update a legacy application, then host and maintain it, including CI/CD.
+- [Fractional CTO & AI Strategy Consulting](https://cornerstonecode.com/services/lead): Engineering leadership, architecture reviews, technical due diligence, and AI from pilot to production with governance, security, and guardrails.
+
+## Pages
+
+- [Home](https://cornerstonecode.com/): We build, connect, and modernize the software your business runs on.
+- [Services](https://cornerstonecode.com/services): The four pillars.
+- [About](https://cornerstonecode.com/about): Mike Gotfryd and the practice, Birmingham, Alabama.
+- [Contact](https://cornerstonecode.com/contact): Start a brief. Email hello@example.com.
