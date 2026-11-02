@@ -10,7 +10,7 @@ import { homeJsonLd } from "@/lib/json-ld";
 import { clips, cornerstoneStill } from "@/lib/media";
 import { pageMetadata } from "@/lib/metadata";
 import { serviceCode, servicePath, services, type ServiceSlug } from "@/lib/services";
-import { CONTACT_EMAIL, HERO_HEADLINE, HERO_SUBLINE, LOCATION, SITE_DESCRIPTION, engagementSheet } from "@/lib/site";
+import { CONTACT_EMAIL, HERO_HEADLINE, HERO_SUBHEAD, HERO_SUBLINE, LOCATION, SITE_DESCRIPTION, engagementSheet } from "@/lib/site";
 import Image from "next/image";
 
 const pillarClips: Record<ServiceSlug, (typeof clips)[ServiceSlug]> = {
@@ -21,7 +21,7 @@ const pillarClips: Record<ServiceSlug, (typeof clips)[ServiceSlug]> = {
 };
 
 export const metadata = pageMetadata({
-  title: HERO_HEADLINE,
+  title: HERO_SUBHEAD,
   description: SITE_DESCRIPTION,
   path: "/",
   absolute: true,
@@ -38,21 +38,23 @@ export default function HomePage() {
     <>
       <JsonLd data={homeJsonLd(homeFaqs)} />
 
-      <section className="on-ink relative h-svh min-h-[640px] text-bone" aria-labelledby="hero-heading">
+      <section className="on-ink relative h-svh min-h-[640px] overflow-x-clip text-bone" aria-labelledby="hero-heading">
         <MediaLoop clip={clips.hero} priority />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink via-ink/35 to-ink/10" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-ink/80 to-transparent" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink via-ink/45 to-transparent" />
         <div className="absolute inset-x-0 bottom-0">
-          <Container className="grid grid-cols-12 items-end gap-8 pb-10 lg:pb-16">
-            <h1
-              id="hero-heading"
-              className="display col-span-12 text-[clamp(3.25rem,7vw,7.25rem)] lg:col-span-8"
-            >
-              <span className="rise block">We build, connect, and modernize </span>
-              <span className="rise rise-late block">the software your business runs on.</span>
-            </h1>
-            <div className="rise rise-late col-span-12 max-w-sm lg:col-span-4 lg:pb-2">
-              <p className="text-base leading-relaxed text-bone/85">{HERO_SUBLINE}</p>
-              <p className="kicker mt-4 text-bone/70">{LOCATION} · Nationwide and remote</p>
+          <Container className="grid min-w-0 items-end gap-y-8 pb-12 lg:grid-cols-12 lg:gap-x-10 lg:pb-20">
+            <div className="min-w-0 lg:col-span-7">
+              <h1 id="hero-heading" className="display rise max-w-full text-balance text-[clamp(2.35rem,10.5vw,5.25rem)]">
+                {HERO_HEADLINE}
+              </h1>
+              <p className="rise rise-late mt-4 max-w-full text-pretty text-[clamp(1.15rem,1.45vw,1.7rem)] leading-snug text-bone/95 lg:mt-5 lg:max-w-[32ch]">
+                {HERO_SUBHEAD}
+              </p>
+            </div>
+            <div className="min-w-0 w-full lg:col-span-4 lg:col-start-9 lg:max-w-sm lg:pb-1">
+              <p className="rise rise-late max-w-full text-base leading-relaxed text-pretty text-bone/85">{HERO_SUBLINE}</p>
+              <p className="kicker mt-4 max-w-full text-pretty text-bone/70">{LOCATION} · Nationwide and remote</p>
               <BriefLink className="mt-6" />
             </div>
           </Container>
@@ -88,7 +90,7 @@ export default function HomePage() {
         </ul>
       </section>
 
-      <section aria-labelledby="cornerstone-heading" className="relative min-h-[72vh] overflow-hidden bg-amber text-ink">
+      <section aria-labelledby="cornerstone-heading" className="relative min-h-[72vh] overflow-x-clip bg-amber text-ink">
         <Image
           src={cornerstoneStill.src}
           alt={cornerstoneStill.alt}

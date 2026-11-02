@@ -24,6 +24,11 @@
     background: var(--color-bone);
     color: var(--color-ink);
     font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  .grid > * {
+    min-width: 0;
   }
 
   ::selection {

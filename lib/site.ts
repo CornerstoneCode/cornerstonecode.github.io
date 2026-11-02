@@ -17,7 +17,9 @@ export const PRINCIPAL_NAME = "Mike Gotfryd";
 
 export const LOCATION = "Birmingham, Alabama";
 
-export const HERO_HEADLINE =
+export const HERO_HEADLINE = "Build. Connect. Modernize.";
+
+export const HERO_SUBHEAD =
   "We build, connect, and modernize the software your business runs on.";
 
 export const HERO_SUBLINE =

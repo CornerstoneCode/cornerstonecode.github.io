@@ -63,7 +63,8 @@ export default async function ServicePage({ params }: ServicePageProps) {
       <JsonLd data={pageJsonLd({ crumbs, service, faqs })} />
       <section className="on-ink relative flex min-h-[78svh] items-end text-bone">
         <MediaLoop clip={headers[service.slug]} priority />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-ink/15" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-ink/80 to-transparent" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink via-ink/45 to-transparent" />
         <Container className="relative pb-12 pt-32 lg:pb-16">
           <Breadcrumb items={crumbs} tone="light" />
           <p className="kicker mt-8 text-bone/70">{service.name}</p>
