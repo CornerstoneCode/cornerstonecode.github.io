@@ -7,7 +7,7 @@ import type { PillarSlug } from "@/lib/slugs";
  *
  * Set SHOW_PRICES to false to hide every public price: pages, FAQs, llms.txt, and Offer schema.
  */
-export const SHOW_PRICES = true;
+export const SHOW_PRICES = false;
 
 export const FEE_CREDIT =
   "The fee is credited toward the next phase if you start that phase within 60 days.";
@@ -193,14 +193,22 @@ export function lowestStartingFee(): number {
 export function startingFeeSentence(slug: OfferSlug): string {
   const offer = getOffer(slug);
   if (!SHOW_PRICES) {
-    return `The fee is fixed for the ${offer.length.toLowerCase()} scope.`;
+    return `It is a fixed scope (${offer.length}). The quote comes after a free call.`;
   }
   return `The starting fee is ${formatUsd(offer.priceFrom)}.`;
 }
 
 export function offersDescription(): string {
   if (!SHOW_PRICES) {
-    return "Fixed-fee first steps: Integration Audit, AI Readiness Assessment, Agent Pilot, Legacy App Health Check, Build Blueprint, and Architecture Review. The fee is credited toward the next phase.";
+    return "Named first steps with a fixed scope: Integration Audit, AI Readiness Assessment, Agent Pilot, Legacy App Health Check, Build Blueprint, and Architecture Review. The quote comes after a free call. If you continue, that fee is credited toward the next phase.";
   }
   return `Fixed-fee first steps from ${formatUsd(lowestStartingFee())}: Integration Audit, AI Readiness Assessment, Agent Pilot, Legacy App Health Check, Build Blueprint, and Architecture Review. Credited toward the next phase.`;
+}
+
+/** Button on an offer card. Prices hidden: ask for a quote. Prices shown: open the named offer. */
+export function offerQuoteAction(offer: Offer): { href: string; label: string } {
+  if (!SHOW_PRICES) {
+    return { href: "/contact", label: "Get a quote" };
+  }
+  return { href: offerPath(offer.slug), label: offer.cta };
 }

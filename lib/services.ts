@@ -188,6 +188,7 @@ export const pillars: readonly Pillar[] = [
       { label: "CRM", items: ["Salesforce", "HubSpot"] },
       { label: "Projects", items: ["Procore"] },
       { label: "Commerce", items: ["Shopify", "BigCommerce"] },
+      { label: "Payments", items: ["Stripe"] },
       { label: "Accounting", items: ["QuickBooks"] },
       { label: "Identity and workplace", items: ["Microsoft 365", "Microsoft Entra"] },
       { label: "Also in play", items: ["HR and payroll systems", "Project management tools"] },
@@ -210,6 +211,11 @@ export const pillars: readonly Pillar[] = [
         question: "What is an MCP server, and when do we need one?",
         answer:
           "MCP (Model Context Protocol) is a way for an AI agent to use a system you already run, inside a boundary you set. You need one when an agent should read or act in that system, and must not wander past it. Many Connect engagements are sync, workflows, and APIs only. The MCP server is added when an agent is actually in scope.",
+      },
+      {
+        question: "Can a small business hire you without an in-house developer?",
+        answer:
+          "Yes. Connect is often the SaaS a small company already pays for, such as QuickBooks, Shopify, HubSpot, Stripe, and Salesforce. The point is that people stop re-keying the same record. The quote depends on which systems are involved. You get a fixed quote after a free call.",
       },
       {
         question: "Does every integration include an AI agent?",

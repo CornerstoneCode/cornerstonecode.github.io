@@ -1,8 +1,10 @@
 import { Breadcrumb } from "@/components/breadcrumb";
+import { BriefLink } from "@/components/brief-link";
 import { Container } from "@/components/container";
 import { FaqList } from "@/components/faq-list";
 import { JsonLd } from "@/components/json-ld";
 import { OfferDetail } from "@/components/offer-card";
+import { PracticeValue } from "@/components/practice-value";
 import { offerFaqs } from "@/lib/faqs";
 import { pageJsonLd } from "@/lib/json-ld";
 import { pageMetadata } from "@/lib/metadata";
@@ -13,10 +15,8 @@ const crumbs = [
   { name: "Starter offers", path: "/offers" },
 ];
 
-const book = { href: "/contact", label: "Book a 30-minute call" };
-
 export const metadata = pageMetadata({
-  title: "Fixed-fee starter offers",
+  title: "Named first steps",
   description: offersDescription(),
   path: "/offers",
 });
@@ -28,14 +28,18 @@ export default function OffersPage() {
       <Container className="pb-8 pt-32">
         <Breadcrumb items={crumbs} />
         <p className="kicker mt-8 text-body">Offers</p>
-        <h1 className="display mt-4 max-w-4xl text-[clamp(2.6rem,6vw,5rem)]">A named first step, with a fixed fee and a fixed length.</h1>
+        <h1 className="display mt-4 max-w-4xl text-[clamp(2.6rem,6vw,5rem)]">A named first step, with a fixed scope and a fixed length.</h1>
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-body">
-          Each offer is a product you can buy before a larger scope. You leave with something written. {FEE_CREDIT} If the work should not continue, we say so, and you keep the notes.
+          Each offer is a scope you can buy before a larger one. You leave with something written. The quote comes after a free call. {FEE_CREDIT} If the work should not continue, we say so, and you keep the notes.
         </p>
+        <div className="mt-8">
+          <BriefLink />
+        </div>
       </Container>
-      <Container className="grid gap-6 pb-16 lg:pb-24">
-        {offers.map((offer) => (
-          <OfferDetail key={offer.slug} offer={offer} heading="h2" action={book} />
+      <PracticeValue tone="ink" />
+      <Container className="py-8 lg:py-12">
+        {offers.map((offer, index) => (
+          <OfferDetail key={offer.slug} offer={offer} heading="h2" index={index} />
         ))}
       </Container>
       <section className="border-t border-stone bg-bone" aria-labelledby="offer-faq-heading">

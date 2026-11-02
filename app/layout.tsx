@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Inter, JetBrains_Mono } from "next/font/google";
+import { PageFade } from "@/components/page-fade";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { SkipLink } from "@/components/skip-link";
@@ -51,7 +52,7 @@ export default function RootLayout({
         <SkipLink />
         <SiteHeader />
         <main id="main" tabIndex={-1} className="flex-1">
-          {children}
+          <PageFade>{children}</PageFade>
         </main>
         <SiteFooter />
       </body>

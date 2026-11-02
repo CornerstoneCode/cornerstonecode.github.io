@@ -9,6 +9,8 @@ import { FaqList } from "@/components/faq-list";
 import { JsonLd } from "@/components/json-ld";
 import { MediaLoop } from "@/components/media-loop";
 import { OfferDetail } from "@/components/offer-card";
+import { PracticeValue } from "@/components/practice-value";
+import { SmallBusinessConnect } from "@/components/small-business";
 import { pageJsonLd } from "@/lib/json-ld";
 import { clips } from "@/lib/media";
 import { offerPath } from "@/lib/offers";
@@ -64,14 +66,17 @@ export function PillarPage({ pillar }: { pillar: Pillar }) {
             Sound familiar?
           </h2>
           <ul className="mt-10 max-w-3xl border-t border-stone">
-            {pillar.pains.map((pain) => (
-              <li key={pain} className="border-b border-stone py-4 text-lg leading-relaxed">
-                {pain}
+            {pillar.pains.map((pain, index) => (
+              <li key={pain} className="grid grid-cols-12 gap-4 border-b border-stone py-5">
+                <span className="kicker col-span-2 text-body sm:col-span-1">{String(index + 1).padStart(2, "0")}</span>
+                <span className="col-span-10 text-lg leading-relaxed sm:col-span-11">{pain}</span>
               </li>
             ))}
           </ul>
         </Container>
       </section>
+
+      {pillar.slug === "connect" ? <SmallBusinessConnect /> : null}
 
       <section className="bg-amber text-ink" aria-labelledby="deliver-heading">
         <Container className="py-16 lg:py-24">
@@ -147,6 +152,8 @@ export function PillarPage({ pillar }: { pillar: Pillar }) {
       </section>
 
       <EngagementPath />
+
+      {pillar.slug === "connect" ? <PracticeValue /> : null}
 
       <section className="bg-bone" aria-labelledby="systems-heading">
         <Container className="py-16 lg:py-24">

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Breadcrumb } from "@/components/breadcrumb";
 import { BriefLink } from "@/components/brief-link";
 import { ClosingCta } from "@/components/closing-cta";
+import { PracticeValue } from "@/components/practice-value";
 import { Container } from "@/components/container";
 import { FaqList } from "@/components/faq-list";
 import { JsonLd } from "@/components/json-ld";
@@ -86,6 +87,8 @@ export default function BirminghamPage() {
           </ul>
         </Container>
       </section>
+
+      <PracticeValue tone="ink" />
 
       <section className="bg-amber text-ink" aria-labelledby="local-work-heading">
         <Container className="py-16 lg:py-24">
