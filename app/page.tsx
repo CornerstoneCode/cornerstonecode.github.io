@@ -101,13 +101,13 @@ export default function HomePage() {
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-body">
             Six fixed scopes. Each has a length and a written outcome. You get the quote after a free call. If you continue within 60 days, that fee is credited toward the next phase.
           </p>
-          <ul className="mt-12 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {offers.map((offer) => (
+          <ol className="mt-12 border-t border-stone">
+            {offers.map((offer, index) => (
               <li key={offer.slug}>
-                <OfferSummary offer={offer} />
+                <OfferSummary offer={offer} index={index} />
               </li>
             ))}
-          </ul>
+          </ol>
           <div className="mt-8">
             <TextLink href="/offers">All starter offers</TextLink>
           </div>

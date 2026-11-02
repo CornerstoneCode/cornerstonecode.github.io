@@ -1,5 +1,6 @@
 import { BriefLink, TextLink } from "@/components/brief-link";
 import { Container } from "@/components/container";
+import { DataFlow } from "@/components/data-flow";
 
 const tools = ["QuickBooks", "Shopify", "HubSpot", "Stripe", "Salesforce"] as const;
 
@@ -14,6 +15,7 @@ export function SmallBusinessConnect() {
         <p className="mt-5 max-w-xl text-lg leading-relaxed text-bone/85">
           Hire CornerstoneCode to connect the SaaS you already pay for, so the same record stops getting typed twice.
         </p>
+        <DataFlow />
         <ul className="mt-8 flex flex-wrap gap-2">
           {tools.map((tool) => (
             <li key={tool} className="border border-bone/25 px-3 py-2 text-sm">

@@ -37,9 +37,9 @@ export default function OffersPage() {
         </div>
       </Container>
       <PracticeValue tone="ink" />
-      <Container className="grid gap-6 py-16 lg:py-24">
-        {offers.map((offer) => (
-          <OfferDetail key={offer.slug} offer={offer} heading="h2" />
+      <Container className="py-8 lg:py-12">
+        {offers.map((offer, index) => (
+          <OfferDetail key={offer.slug} offer={offer} heading="h2" index={index} />
         ))}
       </Container>
       <section className="border-t border-stone bg-bone" aria-labelledby="offer-faq-heading">

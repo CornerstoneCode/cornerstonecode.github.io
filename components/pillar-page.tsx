@@ -66,9 +66,10 @@ export function PillarPage({ pillar }: { pillar: Pillar }) {
             Sound familiar?
           </h2>
           <ul className="mt-10 max-w-3xl border-t border-stone">
-            {pillar.pains.map((pain) => (
-              <li key={pain} className="border-b border-stone py-4 text-lg leading-relaxed">
-                {pain}
+            {pillar.pains.map((pain, index) => (
+              <li key={pain} className="grid grid-cols-12 gap-4 border-b border-stone py-5">
+                <span className="kicker col-span-2 text-body sm:col-span-1">{String(index + 1).padStart(2, "0")}</span>
+                <span className="col-span-10 text-lg leading-relaxed sm:col-span-11">{pain}</span>
               </li>
             ))}
           </ul>
