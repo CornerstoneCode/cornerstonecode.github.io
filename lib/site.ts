@@ -1,6 +1,7 @@
 /**
  * Canonical site URL.
  * TODO: Mike — confirm the production domain before launch.
+ * public/llms.txt repeats this URL and CONTACT_EMAIL.
  */
 export const SITE_URL = "https://cornerstonecode.com";
 
@@ -16,18 +17,19 @@ export const PRINCIPAL_NAME = "Mike Gotfryd";
 
 export const LOCATION = "Birmingham, Alabama";
 
-export const HERO_HEADLINE = "Software that holds the weight.";
+export const HERO_HEADLINE =
+  "We build, connect, and modernize the software your business runs on.";
 
 export const HERO_SUBLINE =
-  "Products, integrations, hosted modernization, and engineering leadership. AI runs through the work.";
+  "Engineering leadership and AI strategy are part of the same practice. AI runs through the work.";
 
 export const SITE_DESCRIPTION =
-  "CornerstoneCode builds, connects, modernizes, and leads software, with AI through the work. Birmingham, Alabama.";
+  "Birmingham, Alabama consultancy for clients nationwide and remote. We build, connect, and modernize the software your business runs on, with AI strategy.";
 
 export const SUPPORT_NOTE =
   "A retainer keeps the same practice on the system after release: hosting, maintenance, and the next change.";
 
-export const CONTENT_UPDATED = "2026-11-01";
+export const CONTENT_UPDATED = "2026-11-02";
 
 export type EngagementRow = {
   code: string;

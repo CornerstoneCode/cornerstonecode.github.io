@@ -1,12 +1,21 @@
+import { Breadcrumb } from "@/components/breadcrumb";
 import { BriefLink } from "@/components/brief-link";
 import { Container } from "@/components/container";
+import { JsonLd } from "@/components/json-ld";
 import { Mark } from "@/components/mark";
+import { pageJsonLd } from "@/lib/json-ld";
 import { pageMetadata } from "@/lib/metadata";
 import { LOCATION, PRINCIPAL_NAME, SITE_NAME, SUPPORT_NOTE } from "@/lib/site";
 
+const crumbs = [
+  { name: "Home", path: "/" },
+  { name: "About", path: "/about" },
+];
+
 export const metadata = pageMetadata({
-  title: "About",
-  description: `${SITE_NAME} is the software consultancy of ${PRINCIPAL_NAME}, a principal architect in ${LOCATION}.`,
+  title: "About CornerstoneCode",
+  description:
+    "About CornerstoneCode, Mike Gotfryd’s consultancy in Birmingham, Alabama. Software, integration, modernization, and AI strategy. Nationwide and remote.",
   path: "/about",
 });
 
@@ -20,17 +29,20 @@ const facts = [
 
 export default function AboutPage() {
   return (
-    <Container className="grid grid-cols-12 gap-x-6 gap-y-12 py-16 lg:py-24">
+    <>
+      <JsonLd data={pageJsonLd({ crumbs })} />
+      <Container className="grid grid-cols-12 gap-x-6 gap-y-12 py-16 lg:py-24">
       <div className="col-span-12 lg:col-span-7">
-        <p className="meta">About</p>
-        <h1 className="mt-4 max-w-full text-[clamp(2rem,8.4vw,5.5rem)] font-medium leading-[0.9] tracking-[-0.05em]">
-          {SITE_NAME}
+        <Breadcrumb items={crumbs} />
+        <p className="meta mt-8">About</p>
+        <h1 className="mt-4 max-w-3xl text-[clamp(2.15rem,4.4vw,3.75rem)] font-medium leading-[1.05] tracking-[-0.04em]">
+          Software consultancy in {LOCATION}
         </h1>
         <div className="mt-8 max-w-xl space-y-5 text-lg leading-relaxed text-muted">
           <p>
-            {SITE_NAME} is {PRINCIPAL_NAME}&apos;s practice in {LOCATION}. He is a principal
-            architect. The experience behind the work is enterprise AI agent platforms, the Model
-            Context Protocol, and .NET and Azure integrations.
+            {SITE_NAME} is {PRINCIPAL_NAME}&apos;s practice in {LOCATION}, serving clients nationwide
+            and remote. He is a principal architect. The experience behind the work is enterprise AI
+            agent platforms, the Model Context Protocol, and .NET and Azure integrations.
           </p>
           <p>
             Four pillars cover the engagements: Build, Connect, Modernize, and Lead. AI is inside
@@ -55,6 +67,7 @@ export default function AboutPage() {
           ))}
         </dl>
       </aside>
-    </Container>
+      </Container>
+    </>
   );
 }

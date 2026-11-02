@@ -1,24 +1,37 @@
+import { Breadcrumb } from "@/components/breadcrumb";
 import { BriefForm } from "@/components/brief-form";
 import { Container } from "@/components/container";
+import { JsonLd } from "@/components/json-ld";
+import { pageJsonLd } from "@/lib/json-ld";
 import { pageMetadata } from "@/lib/metadata";
 import { CONTACT_EMAIL, LOCATION, PRINCIPAL_NAME } from "@/lib/site";
 
+const crumbs = [
+  { name: "Home", path: "/" },
+  { name: "Contact", path: "/contact" },
+];
+
 export const metadata = pageMetadata({
-  title: "Contact",
-  description: "Start a brief with CornerstoneCode. Name, email, and what you need.",
+  title: "Contact CornerstoneCode",
+  description:
+    "Contact CornerstoneCode in Birmingham, Alabama to start a brief. The practice serves clients nationwide and remote. Send a name, email, and what you need.",
   path: "/contact",
 });
 
 export default function ContactPage() {
   return (
-    <Container className="grid grid-cols-12 gap-x-6 gap-y-12 py-16 lg:py-24">
+    <>
+      <JsonLd data={pageJsonLd({ crumbs })} />
+      <Container className="grid grid-cols-12 gap-x-6 gap-y-12 py-16 lg:py-24">
       <div className="col-span-12 lg:col-span-5">
-        <p className="meta">Contact</p>
-        <h1 className="mt-4 text-[clamp(3.25rem,7vw,6rem)] font-medium leading-[0.9] tracking-[-0.05em]">
-          Start a brief.
+        <Breadcrumb items={crumbs} />
+        <p className="meta mt-8">Contact</p>
+        <h1 className="mt-4 max-w-xl text-[clamp(2.4rem,5vw,4.25rem)] font-medium leading-[1.02] tracking-[-0.045em]">
+          Contact CornerstoneCode
         </h1>
         <p className="mt-6 max-w-md text-lg leading-relaxed text-muted">
-          Name, email, and what you need. A few sentences is enough.
+          Start a brief with a name, an email, and what you need. Based in {LOCATION}, serving
+          clients nationwide and remote.
         </p>
         <dl className="mt-10 border-t border-line">
           <div className="border-b border-line py-4">
@@ -43,6 +56,7 @@ export default function ContactPage() {
         <h2 className="sr-only">Brief</h2>
         <BriefForm email={CONTACT_EMAIL} />
       </div>
-    </Container>
+      </Container>
+    </>
   );
 }

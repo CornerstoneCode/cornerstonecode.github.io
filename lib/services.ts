@@ -22,6 +22,10 @@ export type Service = {
   includes: string[];
   engagements: Engagement[];
   audience?: Audience;
+  /** Search-facing page title and H1. The pillar name stays the eyebrow. */
+  seoTitle: string;
+  /** Two or three sentences answer engines can quote, directly under the H1. */
+  definition: string[];
   metaDescription: string;
 };
 
@@ -61,8 +65,13 @@ export const services: readonly Service[] = [
       name: "Startups",
       detail: "A first product, a mobile app, or the tool the company is betting on.",
     },
+    seoTitle: "Custom Software & App Development",
+    definition: [
+      "Custom software and app development is how CornerstoneCode designs and builds the web apps, mobile apps, and internal tools a business runs on.",
+      "It is for startups and teams that need what they envision shipped. You get the interface, the software behind it, and a first release people can use.",
+    ],
     metaDescription:
-      "Custom software, web and mobile apps, and interface design, scoped to a release people can use.",
+      "Custom software and app development from Birmingham, Alabama, for clients nationwide and remote. Web apps, mobile apps, and a first release people use.",
   },
   {
     slug: "connect",
@@ -98,8 +107,13 @@ export const services: readonly Service[] = [
       name: "Mid-size",
       detail: "Systems that should share data, and an MCP server where an agent needs a boundary.",
     },
+    seoTitle: "SaaS, API & AI Integration Services",
+    definition: [
+      "SaaS, API, and AI integration services connect the products and line-of-business systems a company already runs, including APIs, data movement, reporting, and MCP servers.",
+      "It is for mid-size companies whose tools do not share data. You get the integration and, when an agent needs a live system, an MCP server with an explicit boundary.",
+    ],
     metaDescription:
-      "Integrations across SaaS and line-of-business systems, APIs, reporting, and MCP servers for AI agents.",
+      "SaaS, API, and AI integration services, including MCP servers, from Birmingham, Alabama. For companies nationwide and remote whose systems do not share data.",
   },
   {
     slug: "modernize",
@@ -131,8 +145,13 @@ export const services: readonly Service[] = [
         detail: "CI/CD so a change is built, checked, and released the same way each time.",
       },
     ],
+    seoTitle: "Legacy Application Modernization & Managed Hosting",
+    definition: [
+      "Legacy application modernization and managed hosting updates an application the business still runs, then hosts and maintains it.",
+      "It is for teams whose software is essential and hard to change. You get a current application, hosting and maintenance, and a CI/CD pipeline so a release is repeatable.",
+    ],
     metaDescription:
-      "Modernize a legacy application, then host and maintain it, including CI/CD. Application work and managed hosting.",
+      "Legacy application modernization and managed hosting from Birmingham, Alabama. Nationwide and remote. Includes the application, hosting, maintenance, and CI/CD.",
   },
   {
     slug: "lead",
@@ -169,8 +188,13 @@ export const services: readonly Service[] = [
       name: "Enterprise",
       detail: "Governance, security, and guardrails on the way from a pilot to production.",
     },
+    seoTitle: "Fractional CTO & AI Strategy Consulting",
+    definition: [
+      "Fractional CTO and AI strategy consulting is engineering leadership without a full-time executive hire: architecture, technical due diligence, and a path for AI from pilot to production.",
+      "It is for enterprises that need a principal in the room. You get judgment, a review or an ongoing seat, and a production plan with governance, security, and guardrails.",
+    ],
     metaDescription:
-      "Fractional CTO, architecture reviews, technical due diligence, and AI readiness with governance and guardrails.",
+      "Fractional CTO and AI strategy consulting from Birmingham, Alabama, for enterprises nationwide and remote. Architecture reviews, diligence, and production AI.",
   },
 ];
 

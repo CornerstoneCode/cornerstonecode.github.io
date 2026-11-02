@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { HERO_HEADLINE, LOCATION } from "@/lib/site";
 
 const ink = "#0A0B0D";
 const text = "#EDEDEA";
@@ -87,12 +88,12 @@ export function socialImage() {
             CORNERSTONECODE
           </div>
         </div>
-        <div style={{ display: "flex", fontSize: 72, lineHeight: 1.02, letterSpacing: -2, maxWidth: 900 }}>
-          Software that holds the weight.
+        <div style={{ display: "flex", fontSize: 48, lineHeight: 1.08, letterSpacing: -1, maxWidth: 980 }}>
+          {HERO_HEADLINE}
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", color: muted, fontSize: 24 }}>
           <div style={{ display: "flex" }}>Build · Connect · Modernize · Lead</div>
-          <div style={{ display: "flex" }}>Birmingham, Alabama</div>
+          <div style={{ display: "flex" }}>{LOCATION}</div>
         </div>
       </div>
     ),

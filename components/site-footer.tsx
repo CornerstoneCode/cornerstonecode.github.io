@@ -16,7 +16,7 @@ export function SiteFooter() {
             <Wordmark />
           </Link>
           <p className="mt-5 max-w-xs text-sm leading-relaxed text-muted">
-            Software consultancy in {LOCATION}. {PRINCIPAL_NAME}, principal.
+            Software consultancy in {LOCATION}, serving clients nationwide and remote. {PRINCIPAL_NAME}, principal.
           </p>
         </div>
         <div className="col-span-6 md:col-span-3">

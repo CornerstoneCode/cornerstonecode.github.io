@@ -5,7 +5,10 @@ import { HeroSystem } from "@/components/hero-system";
 import { PillarStage } from "@/components/pillar-stage";
 import { Schematic } from "@/components/schematics";
 import { SystemMap } from "@/components/system-map";
-import { organizationJsonLd } from "@/lib/json-ld";
+import { FaqList } from "@/components/faq-list";
+import { JsonLd } from "@/components/json-ld";
+import { homeFaqs } from "@/lib/faqs";
+import { homeJsonLd } from "@/lib/json-ld";
 import { pageMetadata } from "@/lib/metadata";
 import { serviceCode, servicePath, services } from "@/lib/services";
 import {
@@ -14,19 +17,18 @@ import {
   HERO_SUBLINE,
   LOCATION,
   SITE_DESCRIPTION,
-  SITE_NAME,
   engagementSheet,
 } from "@/lib/site";
 
 export const metadata = pageMetadata({
-  title: `${SITE_NAME} — Software consultancy`,
+  title: HERO_HEADLINE,
   description: SITE_DESCRIPTION,
   path: "/",
   absolute: true,
 });
 
 export default function HomePage() {
-  const jsonLd = organizationJsonLd();
+  const jsonLd = homeJsonLd(homeFaqs);
   const audiences = services.flatMap((service) =>
     service.audience
       ? [
@@ -42,32 +44,31 @@ export default function HomePage() {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
-        }}
-      />
+      <JsonLd data={jsonLd} />
 
       <section className="border-b border-line" aria-labelledby="hero-heading">
         <Container className="flex min-h-[calc(100svh-3.5rem)] flex-col justify-center py-16 lg:py-20">
           <HeroSystem map={<SystemMap />} audiences={audiences}>
-            <p className="meta">Software consultancy · {LOCATION}</p>
+            <p className="meta">{LOCATION} · Nationwide and remote</p>
             <h1
               id="hero-heading"
-              className="mt-6 max-w-[11ch] text-[clamp(3.4rem,7vw,6.75rem)] font-medium leading-[0.9] tracking-[-0.05em] text-text"
+              className="mt-6 max-w-xl text-[clamp(2.05rem,3.5vw,3.65rem)] font-medium leading-[1.08] tracking-[-0.035em] text-text"
             >
               {HERO_HEADLINE}
             </h1>
-            <p className="mt-8 max-w-md text-lg leading-relaxed text-muted">{HERO_SUBLINE}</p>
+            <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted">{HERO_SUBLINE}</p>
           </HeroSystem>
         </Container>
       </section>
 
       <section aria-labelledby="pillars-heading" className="border-b border-line">
         <Container className="py-16 lg:py-8">
-          <h2 id="pillars-heading" className="sr-only">
-            Four pillars
+          <p className="meta">Services</p>
+          <h2
+            id="pillars-heading"
+            className="mt-4 max-w-xl text-[clamp(2rem,4vw,3.25rem)] font-medium leading-[1.05] tracking-[-0.04em]"
+          >
+            Build, connect, modernize, and lead
           </h2>
           <PillarStage
             items={services.map((service) => ({
@@ -149,6 +150,23 @@ export default function HomePage() {
                 </li>
               ))}
             </ul>
+          </div>
+        </Container>
+      </section>
+
+      <section aria-labelledby="faq-heading" className="border-b border-line">
+        <Container className="grid grid-cols-12 gap-x-6 gap-y-8 py-20 lg:py-28">
+          <div className="col-span-12 lg:col-span-4">
+            <p className="meta">Questions</p>
+            <h2
+              id="faq-heading"
+              className="mt-4 text-[clamp(2.2rem,4vw,3.25rem)] font-medium leading-[1.02] tracking-[-0.04em]"
+            >
+              Frequently asked questions
+            </h2>
+          </div>
+          <div className="col-span-12 lg:col-span-8">
+            <FaqList items={homeFaqs} />
           </div>
         </Container>
       </section>
