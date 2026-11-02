@@ -1,22 +1,22 @@
-import { ButtonLink } from "@/components/button-link";
+import Link from "next/link";
+import { BriefLink } from "@/components/brief-link";
 import { Container } from "@/components/container";
 
 export default function NotFound() {
   return (
-    <Container className="py-24 sm:py-32">
-      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">404</p>
-      <h1 className="mt-4 max-w-xl font-serif text-4xl tracking-tight text-ink sm:text-5xl">
+    <Container className="py-24 lg:py-32">
+      <p className="meta">404</p>
+      <h1 className="mt-4 max-w-[12ch] text-[clamp(3rem,7vw,5.5rem)] font-medium leading-[0.9] tracking-[-0.05em]">
         This page is not on the site.
       </h1>
-      <p className="mt-5 max-w-xl text-lg leading-relaxed text-slate">
-        The address may be out of date. The services and contact pages are the useful places to go
-        next.
+      <p className="mt-6 max-w-md text-lg leading-relaxed text-muted">
+        The address may be out of date.
       </p>
-      <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-        <ButtonLink href="/">Back to home</ButtonLink>
-        <ButtonLink href="/contact" variant="secondary">
-          Start a project
-        </ButtonLink>
+      <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+        <BriefLink />
+        <Link href="/" className="text-sm text-muted underline decoration-line underline-offset-4">
+          Home
+        </Link>
       </div>
     </Container>
   );

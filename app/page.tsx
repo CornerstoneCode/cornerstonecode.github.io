@@ -1,12 +1,22 @@
 import Link from "next/link";
-import { ButtonLink } from "@/components/button-link";
+import { BriefForm } from "@/components/brief-form";
 import { Container } from "@/components/container";
-import { CtaBand } from "@/components/cta-band";
-import { ServiceIcon } from "@/components/icons";
+import { HeroSystem } from "@/components/hero-system";
+import { PillarStage } from "@/components/pillar-stage";
+import { Schematic } from "@/components/schematics";
+import { SystemMap } from "@/components/system-map";
 import { organizationJsonLd } from "@/lib/json-ld";
 import { pageMetadata } from "@/lib/metadata";
-import { servicePath, services } from "@/lib/services";
-import { LOCATION, PRINCIPAL_NAME, SITE_DESCRIPTION, SITE_NAME, SUPPORT_NOTE } from "@/lib/site";
+import { serviceCode, servicePath, services } from "@/lib/services";
+import {
+  CONTACT_EMAIL,
+  HERO_HEADLINE,
+  HERO_SUBLINE,
+  LOCATION,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  engagementSheet,
+} from "@/lib/site";
 
 export const metadata = pageMetadata({
   title: `${SITE_NAME} — Software consultancy`,
@@ -15,32 +25,20 @@ export const metadata = pageMetadata({
   absolute: true,
 });
 
-const steps = [
-  {
-    title: "Discover",
-    detail:
-      "We learn the problem, the constraints, and what a good outcome looks like. The conversation stays specific to your system.",
-  },
-  {
-    title: "Design",
-    detail:
-      "Architecture, experience, and a plan sized to the engagement. You can see what will be built before it is built.",
-  },
-  {
-    title: "Build",
-    detail:
-      "We implement, integrate, and take the work through to production with the care the system deserves.",
-  },
-  {
-    title: "Support",
-    detail:
-      "Retainers and ongoing partnership. The people who did the work stay available after launch.",
-  },
-];
-
 export default function HomePage() {
-  const audiences = services.filter((service) => service.audience);
   const jsonLd = organizationJsonLd();
+  const audiences = services.flatMap((service) =>
+    service.audience
+      ? [
+          {
+            id: service.slug,
+            label: service.audience.name,
+            line: service.tagline,
+            detail: service.audience.detail,
+          },
+        ]
+      : [],
+  );
 
   return (
     <>
@@ -51,165 +49,133 @@ export default function HomePage() {
         }}
       />
 
-      <section className="hero-wash border-b border-line" aria-labelledby="hero-heading">
-        <Container className="grid items-start gap-12 py-16 sm:py-24 lg:grid-cols-12 lg:gap-16 lg:py-28">
-          <div className="hero-enter lg:col-span-7">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">
-              Software consultancy
-            </p>
+      <section className="border-b border-line" aria-labelledby="hero-heading">
+        <Container className="flex min-h-[calc(100svh-3.5rem)] flex-col justify-center py-16 lg:py-20">
+          <HeroSystem map={<SystemMap />} audiences={audiences}>
+            <p className="meta">Software consultancy · {LOCATION}</p>
             <h1
               id="hero-heading"
-              className="mt-4 max-w-xl font-serif text-4xl leading-[1.08] tracking-tight text-ink sm:text-5xl lg:text-6xl"
+              className="mt-6 max-w-[11ch] text-[clamp(3.4rem,7vw,6.75rem)] font-medium leading-[0.9] tracking-[-0.05em] text-text"
             >
-              Software the business can stand on.
+              {HERO_HEADLINE}
             </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate">
-              {SITE_NAME} is {PRINCIPAL_NAME}&apos;s consultancy in {LOCATION}. We build products,
-              connect systems, modernize and host applications, and lead engineering work. AI is
-              part of the practice, taken to production with care.
-            </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <ButtonLink href="/contact">Start a project</ButtonLink>
-              <ButtonLink href="/services" variant="secondary">
-                Explore services
-              </ButtonLink>
-            </div>
-          </div>
-
-          <aside className="hero-enter-late border border-line bg-raised p-6 sm:p-8 lg:col-span-5">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">
-              The practice
-            </p>
-            <dl className="mt-6 space-y-5">
-              <div>
-                <dt className="text-sm text-slate">Principal</dt>
-                <dd className="mt-1 font-serif text-2xl text-ink">{PRINCIPAL_NAME}</dd>
-              </div>
-              <div>
-                <dt className="text-sm text-slate">Based in</dt>
-                <dd className="mt-1 font-serif text-2xl text-ink">{LOCATION}</dd>
-              </div>
-              <div>
-                <dt className="text-sm text-slate">Practices</dt>
-                <dd className="mt-1 font-serif text-2xl text-ink">Build, Connect, Modernize, Lead</dd>
-              </div>
-            </dl>
-          </aside>
+            <p className="mt-8 max-w-md text-lg leading-relaxed text-muted">{HERO_SUBLINE}</p>
+          </HeroSystem>
         </Container>
       </section>
 
-      <section aria-labelledby="pillars-heading" className="py-20 sm:py-24">
-        <Container>
-          <div className="max-w-2xl">
-            <h2
-              id="pillars-heading"
-              className="font-serif text-3xl tracking-tight text-ink sm:text-4xl"
-            >
-              Four pillars
-            </h2>
-            <p className="mt-4 text-lg leading-relaxed text-slate">
-              Build, Connect, Modernize, and Lead. AI runs through each of them. It is not a pillar
-              of its own.
-            </p>
-          </div>
-          <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {services.map((service, index) => (
-              <li key={service.slug} className="h-full">
-                <article className="flex h-full flex-col rounded-2xl border border-line bg-raised p-6">
-                  <div className="flex items-center justify-between">
-                    <ServiceIcon slug={service.slug} className="size-6 text-accent" />
-                    <span className="font-serif text-sm text-slate">0{index + 1}</span>
-                  </div>
-                  <h3 className="mt-6 font-serif text-2xl text-ink">
-                    <Link
-                      href={servicePath(service.slug)}
-                      className="underline decoration-accent underline-offset-4"
-                    >
-                      {service.name}
-                    </Link>
-                  </h3>
-                  <p className="mt-3 flex-1 text-base leading-relaxed text-slate">{service.summary}</p>
-                  <p className="mt-6 font-serif text-lg italic text-ink">{service.tagline}</p>
-                </article>
-              </li>
-            ))}
-          </ul>
-        </Container>
-      </section>
-
-      <section aria-labelledby="audiences-heading" className="border-y border-line bg-raised py-20 sm:py-24">
-        <Container>
-          <h2 id="audiences-heading" className="font-serif text-3xl tracking-tight text-ink sm:text-4xl">
-            Who we help
+      <section aria-labelledby="pillars-heading" className="border-b border-line">
+        <Container className="py-16 lg:py-8">
+          <h2 id="pillars-heading" className="sr-only">
+            Four pillars
           </h2>
-          <ul className="mt-12 grid gap-10 lg:grid-cols-3">
-            {audiences.map((service) => (
-              <li key={service.slug}>
-                <h3 className="font-serif text-2xl text-ink">{service.audience?.name}</h3>
-                <p className="mt-3 font-serif text-xl italic text-ink">{service.tagline}</p>
-                <p className="mt-3 text-base leading-relaxed text-slate">{service.audience?.detail}</p>
-                <p className="mt-4">
+          <PillarStage
+            items={services.map((service) => ({
+              id: service.slug,
+              code: serviceCode(service.slug),
+              label: service.name,
+            }))}
+          >
+            {services.map((service) => (
+              <article
+                key={service.slug}
+                id={service.slug}
+                data-pillar={service.slug}
+                className="scroll-mt-24 border-t border-line py-14 lg:min-h-[100vh] lg:py-24"
+              >
+                <p className="meta">
+                  {serviceCode(service.slug)} {service.name}
+                </p>
+                <h3 className="mt-4 max-w-[12ch] text-[clamp(2.5rem,5vw,4.25rem)] font-medium leading-[0.95] tracking-[-0.045em]">
                   <Link
                     href={servicePath(service.slug)}
-                    className="font-semibold text-accent underline underline-offset-4"
+                    className="underline decoration-line underline-offset-[0.18em] hover:decoration-accent"
                   >
                     {service.name}
                   </Link>
-                </p>
-              </li>
+                </h3>
+                <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">{service.summary}</p>
+                <p className="mt-4 max-w-xl text-base leading-relaxed text-text">{service.description[0]}</p>
+                <div className="mt-10">
+                  <Schematic slug={service.slug} />
+                </div>
+                <ul className="mt-8 border-t border-line font-mono text-sm">
+                  {service.includes.map((item, index) => (
+                    <li key={item} className="grid grid-cols-12 gap-3 border-b border-line py-3">
+                      <span className="col-span-2 text-muted sm:col-span-1">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <span className="col-span-10 text-text sm:col-span-11">{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
             ))}
-          </ul>
+          </PillarStage>
         </Container>
       </section>
 
-      <section aria-labelledby="process-heading" className="py-20 sm:py-24">
-        <Container>
-          <div className="max-w-2xl">
-            <h2 id="process-heading" className="font-serif text-3xl tracking-tight text-ink sm:text-4xl">
-              How we work
+      <section aria-labelledby="engage-heading" className="border-b border-line">
+        <Container className="grid grid-cols-12 gap-x-6 gap-y-10 py-20 lg:py-28">
+          <div className="col-span-12 lg:col-span-4">
+            <p className="meta">Engagement</p>
+            <h2
+              id="engage-heading"
+              className="mt-4 text-[clamp(2.4rem,4vw,3.5rem)] font-medium leading-[0.95] tracking-[-0.045em]"
+            >
+              How we engage.
             </h2>
-            <p className="mt-4 text-lg leading-relaxed text-slate">{SUPPORT_NOTE}</p>
-          </div>
-          <ol className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {steps.map((step, index) => (
-              <li key={step.title}>
-                <p className="font-serif text-sm text-accent">0{index + 1}</p>
-                <h3 className="mt-3 font-serif text-2xl text-ink">{step.title}</h3>
-                <p className="mt-3 text-base leading-relaxed text-slate">{step.detail}</p>
-              </li>
-            ))}
-          </ol>
-        </Container>
-      </section>
-
-      <section aria-labelledby="ai-heading" className="on-dark bg-navy py-20 text-paper sm:py-24">
-        <Container className="grid gap-8 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-5">
-            <h2 id="ai-heading" className="font-serif text-3xl tracking-tight sm:text-4xl">
-              AI, throughout the work
-            </h2>
-          </div>
-          <div className="space-y-5 text-lg leading-relaxed text-paper-muted lg:col-span-7">
-            <p>
-              AI is not a separate offer bolted on at the end. It shows up in products we build, in
-              the MCP servers that connect agents to real systems, in what a modernized application
-              can take on, and in the leadership that decides what should stay manual.
-            </p>
-            <p>
-              The standard is the same in each case. Governance, security, and guardrails come
-              before scale. A pilot is useful when there is a responsible way from that pilot into
-              production.
+            <p className="mt-5 max-w-sm text-base leading-relaxed text-muted">
+              Five shapes. The pillar tells you which one. A retainer is available on any of them.
             </p>
           </div>
+          <div className="col-span-12 lg:col-span-8">
+            <div className="hidden grid-cols-12 gap-4 border-b border-line py-3 md:grid">
+              <p className="meta col-span-1">No.</p>
+              <p className="meta col-span-4">Type</p>
+              <p className="meta col-span-7">Scope</p>
+            </div>
+            <ul>
+              {engagementSheet.map((row) => (
+                <li key={row.code} className="grid grid-cols-12 gap-2 border-b border-line py-5 md:gap-4">
+                  <span className="meta col-span-12 md:col-span-1">{row.code}</span>
+                  <span className="col-span-12 text-text md:col-span-4">{row.type}</span>
+                  <span className="col-span-12 text-sm leading-relaxed text-muted md:col-span-7">
+                    {row.scope}
+                    <span className="mt-2 block font-mono text-[11px] uppercase tracking-[0.16em]">
+                      {row.pillar}
+                    </span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </Container>
       </section>
 
-      <div className="pt-20 sm:pt-24">
-        <CtaBand
-          title="Tell us what needs to be built, connected, or decided."
-          lede="A short note is enough. Name the pillar if you know it. If you do not, say what is in the way."
-        />
-      </div>
+      <section aria-labelledby="brief-heading">
+        <Container className="grid grid-cols-12 gap-x-6 gap-y-10 py-20 lg:py-28">
+          <div className="col-span-12 lg:col-span-4">
+            <p className="meta">Contact</p>
+            <h2
+              id="brief-heading"
+              className="mt-4 text-[clamp(2.4rem,4vw,3.5rem)] font-medium leading-[0.95] tracking-[-0.045em]"
+            >
+              Start a brief.
+            </h2>
+            <p className="mt-5 text-base leading-relaxed text-muted">
+              Or write directly to{" "}
+              <a className="text-text underline decoration-line underline-offset-4" href={`mailto:${CONTACT_EMAIL}`}>
+                {CONTACT_EMAIL}
+              </a>
+              .
+            </p>
+          </div>
+          <div className="col-span-12 lg:col-span-7 lg:col-start-6">
+            <BriefForm email={CONTACT_EMAIL} />
+          </div>
+        </Container>
+      </section>
     </>
   );
 }

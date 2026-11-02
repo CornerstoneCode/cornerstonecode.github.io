@@ -1,60 +1,60 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { Container } from "@/components/container";
-import { Logo } from "@/components/logo";
-import { servicePath, services } from "@/lib/services";
+import { Wordmark } from "@/components/mark";
+import { serviceCode, servicePath, services } from "@/lib/services";
 import { CONTACT_EMAIL, LOCATION, PRINCIPAL_NAME, SITE_NAME } from "@/lib/site";
 
 export function SiteFooter() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t-4 border-signal bg-navy text-paper">
-      <Container className="grid gap-12 py-14 md:grid-cols-12">
-        <div className="md:col-span-5">
-          <Link href="/" className="rounded-md">
-            <Logo tone="paper" />
+    <footer className="site-footer border-t border-line">
+      <Container className="grid grid-cols-12 gap-x-6 gap-y-10 py-14">
+        <div className="col-span-12 md:col-span-5">
+          <Link href="/" className="text-text">
+            <Wordmark />
           </Link>
-          <p className="mt-5 max-w-sm text-base leading-relaxed text-paper-muted">
-            Software consultancy in {LOCATION}. Projects and retainers, led by {PRINCIPAL_NAME}.
+          <p className="mt-5 max-w-xs text-sm leading-relaxed text-muted">
+            Software consultancy in {LOCATION}. {PRINCIPAL_NAME}, principal.
           </p>
         </div>
-        <div className="md:col-span-3">
-          <p className="text-sm font-semibold tracking-wide text-paper">Services</p>
-          <ul className="mt-4 space-y-2">
+        <div className="col-span-6 md:col-span-3">
+          <p className="meta">Services</p>
+          <ul className="mt-4">
             <li>
               <FooterLink href="/services">Overview</FooterLink>
             </li>
             {services.map((service) => (
               <li key={service.slug}>
-                <FooterLink href={servicePath(service.slug)}>{service.name}</FooterLink>
+                <FooterLink href={servicePath(service.slug)}>
+                  {serviceCode(service.slug)} {service.name}
+                </FooterLink>
               </li>
             ))}
           </ul>
         </div>
-        <div className="md:col-span-4">
-          <p className="text-sm font-semibold tracking-wide text-paper">Practice</p>
-          <ul className="mt-4 space-y-2">
+        <div className="col-span-6 md:col-span-4">
+          <p className="meta">Practice</p>
+          <ul className="mt-4">
             <li>
               <FooterLink href="/about">About</FooterLink>
             </li>
             <li>
-              <FooterLink href="/contact">Start a project</FooterLink>
+              <FooterLink href="/contact">Start a brief</FooterLink>
             </li>
             <li>
-              <a
-                href={`mailto:${CONTACT_EMAIL}`}
-                className="inline-flex min-h-11 items-center text-paper-muted underline decoration-transparent underline-offset-4 hover:decoration-current"
-              >
+              <a href={`mailto:${CONTACT_EMAIL}`} className="inline-flex min-h-11 items-center text-sm text-muted">
                 {CONTACT_EMAIL}
               </a>
             </li>
           </ul>
         </div>
       </Container>
-      <div className="border-t border-white/10">
-        <Container className="py-5 text-sm text-paper-muted">
-          <p>
-            © {year} {SITE_NAME}. {PRINCIPAL_NAME}, principal.
+      <div className="border-t border-line">
+        <Container className="py-4">
+          <p className="meta">
+            © {year} {SITE_NAME}
           </p>
         </Container>
       </div>
@@ -62,12 +62,9 @@ export function SiteFooter() {
   );
 }
 
-function FooterLink({ href, children }: { href: string; children: string }) {
+function FooterLink({ href, children }: { href: string; children: ReactNode }) {
   return (
-    <Link
-      href={href}
-      className="inline-flex min-h-11 items-center text-paper-muted underline decoration-transparent underline-offset-4 hover:text-paper hover:decoration-current"
-    >
+    <Link href={href} className="inline-flex min-h-11 items-center text-sm text-muted hover:text-text">
       {children}
     </Link>
   );

@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ButtonLink } from "@/components/button-link";
+import { BriefLink } from "@/components/brief-link";
 import { Container } from "@/components/container";
-import { IconCheck } from "@/components/icons";
-import { PageHeader } from "@/components/page-header";
+import { Schematic } from "@/components/schematics";
 import { pageMetadata } from "@/lib/metadata";
-import { getService, servicePath, services, type ServiceSlug } from "@/lib/services";
+import { getService, serviceCode, servicePath, services, type ServiceSlug } from "@/lib/services";
 import { SUPPORT_NOTE } from "@/lib/site";
 
 type ServicePageProps = {
@@ -42,78 +41,66 @@ export default async function ServicePage({ params }: ServicePageProps) {
 
   return (
     <>
-      <PageHeader eyebrow="Services" title={service.name} lede={service.tagline}>
-        <p className="mt-4 text-base text-slate">{service.fit}</p>
-        <nav aria-label="Breadcrumb" className="mt-8">
-          <ol className="flex flex-wrap items-center gap-2 text-sm text-slate">
-            <li>
-              <Link href="/services" className="font-semibold text-accent underline underline-offset-4">
-                Services
-              </Link>
-            </li>
-            <li aria-hidden="true">/</li>
-            <li aria-current="page" className="text-ink">
-              {service.name}
-            </li>
-          </ol>
-        </nav>
-      </PageHeader>
+      <Container className="grid grid-cols-12 gap-x-6 gap-y-12 border-b border-line py-16 lg:py-24">
+        <div className="col-span-12 lg:col-span-7">
+          <p className="meta">
+            <Link href="/services" className="underline decoration-line underline-offset-4">
+              Services
+            </Link>
+            <span aria-hidden="true"> / </span>
+            <span aria-current="page">{serviceCode(service.slug)}</span>
+          </p>
+          <h1 className="mt-5 max-w-[10ch] text-[clamp(3.5rem,11vw,8rem)] font-medium leading-[0.86] tracking-[-0.055em]">
+            {service.name}
+          </h1>
+          <p className="mt-8 max-w-md text-xl leading-snug text-text">{service.tagline}</p>
+          <p className="meta mt-4">{service.fit}</p>
+        </div>
+        <div className="col-span-12 lg:col-span-5 lg:pt-16">
+          <Schematic slug={service.slug} />
+        </div>
+      </Container>
 
-      <section aria-labelledby="what-heading" className="py-16 sm:py-20">
-        <Container className="grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <h2 id="what-heading" className="font-serif text-3xl tracking-tight text-ink">
-              What it is
-            </h2>
-            <div className="mt-5 space-y-4 text-lg leading-relaxed text-slate">
-              {service.description.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-            </div>
+      <Container className="grid grid-cols-12 gap-x-6 gap-y-12 py-16 lg:py-24">
+        <div className="col-span-12 lg:col-span-5">
+          <h2 className="text-2xl tracking-[-0.03em]">What it is</h2>
+          <div className="mt-5 space-y-4 text-base leading-relaxed text-muted">
+            {service.description.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
           </div>
-          <div className="lg:col-span-5">
-            <h2 className="font-serif text-3xl tracking-tight text-ink">What&apos;s included</h2>
-            <ul className="mt-5 space-y-3">
-              {service.includes.map((item) => (
-                <li key={item} className="flex gap-3 text-base leading-relaxed text-slate">
-                  <IconCheck className="mt-1 size-5 shrink-0 text-accent" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </Container>
-      </section>
-
-      <section aria-labelledby="engagements-heading" className="border-t border-line bg-raised py-16 sm:py-20">
-        <Container>
-          <h2 id="engagements-heading" className="font-serif text-3xl tracking-tight text-ink">
-            Typical engagements
-          </h2>
-          <ul className="mt-10 grid gap-4 md:grid-cols-3">
-            {service.engagements.map((engagement) => (
-              <li key={engagement.title} className="rounded-2xl border border-line bg-paper p-6">
-                <h3 className="font-serif text-xl text-ink">{engagement.title}</h3>
-                <p className="mt-3 text-base leading-relaxed text-slate">{engagement.detail}</p>
+        </div>
+        <div className="col-span-12 lg:col-span-6 lg:col-start-7">
+          <h2 className="text-2xl tracking-[-0.03em]">What&apos;s included</h2>
+          <ul className="mt-5 border-t border-line font-mono text-sm">
+            {service.includes.map((item, index) => (
+              <li key={item} className="grid grid-cols-12 gap-3 border-b border-line py-3">
+                <span className="col-span-2 text-muted">{String(index + 1).padStart(2, "0")}</span>
+                <span className="col-span-10 text-text">{item}</span>
               </li>
             ))}
           </ul>
-        </Container>
-      </section>
+        </div>
+      </Container>
 
-      <section aria-labelledby="service-cta" className="py-16 sm:py-20">
-        <Container>
-          <div className="max-w-2xl">
-            <h2 id="service-cta" className="font-serif text-3xl tracking-tight text-ink">
-              Start with {service.name}
-            </h2>
-            <p className="mt-4 text-lg leading-relaxed text-slate">{SUPPORT_NOTE}</p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <ButtonLink href="/contact">Start a project</ButtonLink>
-              <ButtonLink href="/services" variant="secondary">
-                All services
-              </ButtonLink>
-            </div>
+      <section aria-labelledby="engagements-heading" className="border-t border-line">
+        <Container className="py-16 lg:py-24">
+          <p className="meta">Typical</p>
+          <h2 id="engagements-heading" className="mt-4 text-3xl tracking-[-0.04em]">
+            Engagements
+          </h2>
+          <ul className="mt-10">
+            {service.engagements.map((engagement, index) => (
+              <li key={engagement.title} className="grid grid-cols-12 gap-3 border-t border-line py-6">
+                <span className="meta col-span-12 md:col-span-1">{String(index + 1).padStart(2, "0")}</span>
+                <h3 className="col-span-12 text-xl tracking-[-0.03em] md:col-span-4">{engagement.title}</h3>
+                <p className="col-span-12 text-base leading-relaxed text-muted md:col-span-7">{engagement.detail}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-8 max-w-xl text-sm leading-relaxed text-muted">{SUPPORT_NOTE}</p>
+          <div className="mt-8 flex flex-col gap-6 sm:flex-row sm:items-center">
+            <BriefLink />
             <OtherServices current={service.slug} />
           </div>
         </Container>
@@ -126,14 +113,13 @@ function OtherServices({ current }: { current: ServiceSlug }) {
   const others = services.filter((service) => service.slug !== current);
 
   return (
-    <nav aria-label="Other services" className="mt-10">
-      <p className="text-sm font-semibold text-ink">Other pillars</p>
-      <ul className="mt-3 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:gap-x-6">
+    <nav aria-label="Other services">
+      <ul className="flex flex-wrap gap-x-5 gap-y-2">
         {others.map((service) => (
           <li key={service.slug}>
             <Link
               href={servicePath(service.slug)}
-              className="font-semibold text-accent underline underline-offset-4"
+              className="text-sm text-muted underline decoration-line underline-offset-4 hover:text-text"
             >
               {service.name}
             </Link>

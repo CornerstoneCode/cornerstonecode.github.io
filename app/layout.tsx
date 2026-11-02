@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { Newsreader, Source_Sans_3 } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { SkipLink } from "@/components/skip-link";
@@ -8,17 +8,16 @@ import { servicePath, services } from "@/lib/services";
 import { PRINCIPAL_NAME, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
-const sourceSans = Source_Sans_3({
+const geist = Geist({
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-source-sans",
+  variable: "--font-geist",
 });
 
-const newsreader = Newsreader({
+const geistMono = Geist_Mono({
   subsets: ["latin"],
   display: "swap",
-  style: ["normal", "italic"],
-  variable: "--font-newsreader",
+  variable: "--font-geist-mono",
 });
 
 export const metadata: Metadata = {
@@ -35,8 +34,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#101b2d",
-  colorScheme: "light",
+  themeColor: "#0a0b0d",
+  colorScheme: "dark",
 };
 
 export default function RootLayout({
@@ -50,8 +49,8 @@ export default function RootLayout({
   }));
 
   return (
-    <html lang="en" className={`${sourceSans.variable} ${newsreader.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col bg-paper font-sans text-ink">
+    <html lang="en" className={`${geist.variable} ${geistMono.variable} h-full antialiased`}>
+      <body className="flex min-h-full flex-col bg-ink font-sans text-text">
         <SkipLink />
         <SiteHeader services={serviceLinks} />
         <main id="main" tabIndex={-1} className="flex-1">

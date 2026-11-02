@@ -1,83 +1,50 @@
 import Link from "next/link";
+import { BriefLink } from "@/components/brief-link";
 import { Container } from "@/components/container";
-import { CtaBand } from "@/components/cta-band";
-import { ServiceIcon } from "@/components/icons";
-import { PageHeader } from "@/components/page-header";
 import { pageMetadata } from "@/lib/metadata";
-import { servicePath, services } from "@/lib/services";
+import { serviceCode, servicePath, services } from "@/lib/services";
 import { SUPPORT_NOTE } from "@/lib/site";
 
 export const metadata = pageMetadata({
   title: "Services",
   description:
-    "Four practices — Build, Connect, Modernize, and Lead — with AI woven through the work, plus support retainers.",
+    "Four practices — Build, Connect, Modernize, and Lead — with AI in the work, plus support retainers.",
   path: "/services",
 });
 
 export default function ServicesPage() {
   return (
-    <>
-      <PageHeader
-        eyebrow="Services"
-        title="Four pillars, one practice."
-        lede="We build custom software, connect the systems you already run, modernize applications and look after them, and provide engineering leadership. AI is part of each pillar."
-      />
-      <section aria-labelledby="service-list-heading" className="py-16 sm:py-20">
-        <Container>
-          <h2 id="service-list-heading" className="sr-only">
-            Service pillars
-          </h2>
-          <ul className="grid gap-4">
-            {services.map((service, index) => (
-              <li key={service.slug}>
-                <article className="grid gap-6 rounded-2xl border border-line bg-raised p-6 sm:p-8 md:grid-cols-12 md:items-start">
-                  <div className="md:col-span-4">
-                    <div className="flex items-center gap-3">
-                      <ServiceIcon slug={service.slug} className="size-6 text-accent" />
-                      <span className="font-serif text-sm text-slate">0{index + 1}</span>
-                    </div>
-                    <h3 className="mt-4 font-serif text-3xl text-ink">
-                      <Link
-                        href={servicePath(service.slug)}
-                        className="underline decoration-accent underline-offset-4"
-                      >
-                        {service.name}
-                      </Link>
-                    </h3>
-                    <p className="mt-3 font-serif text-lg italic text-ink">{service.tagline}</p>
-                  </div>
-                  <div className="md:col-span-8">
-                    <p className="text-lg leading-relaxed text-slate">{service.summary}</p>
-                    <p className="mt-3 text-base text-slate">{service.fit}</p>
-                    <p className="mt-6">
-                      <Link
-                        href={servicePath(service.slug)}
-                        className="font-semibold text-accent underline underline-offset-4"
-                      >
-                        View {service.name}
-                      </Link>
-                    </p>
-                  </div>
-                </article>
-              </li>
-            ))}
-          </ul>
-        </Container>
-      </section>
-      <section aria-labelledby="retainer-heading" className="pb-16 sm:pb-20">
-        <Container>
-          <div className="max-w-2xl border-t border-line pt-12">
-            <h2 id="retainer-heading" className="font-serif text-3xl tracking-tight text-ink">
-              Support, as a partnership
-            </h2>
-            <p className="mt-4 text-lg leading-relaxed text-slate">{SUPPORT_NOTE}</p>
-          </div>
-        </Container>
-      </section>
-      <CtaBand
-        title="Not sure which pillar fits?"
-        lede="Describe the situation. We will tell you if one of the four practices is the right shape, or if it is not."
-      />
-    </>
+    <Container className="py-16 lg:py-24">
+      <p className="meta">Services</p>
+      <h1 className="mt-4 max-w-[10ch] text-[clamp(3.25rem,8vw,6.5rem)] font-medium leading-[0.9] tracking-[-0.05em]">
+        Four practices.
+      </h1>
+      <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
+        AI sits in the core of the work. It is not a fifth offer.
+      </p>
+      <ul className="mt-16 border-t border-line">
+        {services.map((service) => (
+          <li key={service.slug} className="border-b border-line">
+            <Link
+              href={servicePath(service.slug)}
+              className="grid grid-cols-12 gap-x-4 gap-y-3 py-8"
+            >
+              <span className="meta col-span-2 md:col-span-1">{serviceCode(service.slug)}</span>
+              <span className="col-span-10 text-3xl tracking-[-0.04em] text-text md:col-span-3">
+                {service.name}
+              </span>
+              <span className="col-span-12 text-base leading-relaxed text-muted md:col-span-5">
+                {service.summary}
+              </span>
+              <span className="col-span-12 text-sm text-text md:col-span-3">{service.tagline}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-10 max-w-xl text-base leading-relaxed text-muted">{SUPPORT_NOTE}</p>
+      <div className="mt-8">
+        <BriefLink />
+      </div>
+    </Container>
   );
 }

@@ -1,8 +1,13 @@
 import { ImageResponse } from "next/og";
 
+const ink = "#0A0B0D";
+const text = "#EDEDEA";
+const muted = "#8B8F98";
+const accent = "#4C7DFF";
+
 export function iconImage(size: number) {
-  const corner = Math.round(size * 0.36);
-  const fontSize = Math.round(size * 0.5);
+  const stroke = Math.max(2, Math.round(size * 0.07));
+  const block = Math.round(size * 0.28);
 
   return new ImageResponse(
     (
@@ -10,27 +15,51 @@ export function iconImage(size: number) {
         style={{
           width: "100%",
           height: "100%",
-          background: "#101B2D",
-          color: "#F4F1EA",
+          background: ink,
           display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
           position: "relative",
-          fontSize,
-          fontWeight: 600,
         }}
       >
         <div
           style={{
             position: "absolute",
-            right: 0,
-            bottom: 0,
-            width: corner,
-            height: corner,
-            background: "#9A3412",
+            left: Math.round(size * 0.18),
+            top: Math.round(size * 0.18),
+            width: Math.round(size * 0.46),
+            height: stroke,
+            background: text,
           }}
         />
-        <div style={{ display: "flex", marginRight: Math.round(size * 0.06) }}>C</div>
+        <div
+          style={{
+            position: "absolute",
+            left: Math.round(size * 0.18),
+            top: Math.round(size * 0.18),
+            width: stroke,
+            height: Math.round(size * 0.64),
+            background: text,
+          }}
+        />
+        <div
+          style={{
+            position: "absolute",
+            left: Math.round(size * 0.18),
+            bottom: Math.round(size * 0.18),
+            width: Math.round(size * 0.28),
+            height: stroke,
+            background: text,
+          }}
+        />
+        <div
+          style={{
+            position: "absolute",
+            right: Math.round(size * 0.16),
+            bottom: Math.round(size * 0.16),
+            width: block,
+            height: block,
+            background: accent,
+          }}
+        />
       </div>
     ),
     { width: size, height: size },
@@ -44,8 +73,8 @@ export function socialImage() {
         style={{
           width: "100%",
           height: "100%",
-          background: "#101B2D",
-          color: "#F4F1EA",
+          background: ink,
+          color: text,
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
@@ -53,28 +82,15 @@ export function socialImage() {
         }}
       >
         <div style={{ display: "flex", alignItems: "center" }}>
-          <div style={{ width: 28, height: 28, background: "#9A3412", marginRight: 18 }} />
-          <div style={{ display: "flex", fontSize: 28, letterSpacing: 4 }}>CORNERSTONECODE</div>
+          <div style={{ width: 22, height: 22, background: accent, marginRight: 16 }} />
+          <div style={{ display: "flex", fontSize: 24, letterSpacing: 4, color: muted }}>
+            CORNERSTONECODE
+          </div>
         </div>
-        <div
-          style={{
-            display: "flex",
-            fontSize: 68,
-            lineHeight: 1.05,
-            letterSpacing: -1.5,
-            maxWidth: 920,
-          }}
-        >
-          Software the business can stand on.
+        <div style={{ display: "flex", fontSize: 72, lineHeight: 1.02, letterSpacing: -2, maxWidth: 900 }}>
+          Software that holds the weight.
         </div>
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            color: "#D7D0C4",
-            fontSize: 26,
-          }}
-        >
+        <div style={{ display: "flex", justifyContent: "space-between", color: muted, fontSize: 24 }}>
           <div style={{ display: "flex" }}>Build · Connect · Modernize · Lead</div>
           <div style={{ display: "flex" }}>Birmingham, Alabama</div>
         </div>
