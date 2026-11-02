@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Instrument_Sans, Inter, JetBrains_Mono } from "next/font/google";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { SkipLink } from "@/components/skip-link";
@@ -8,16 +8,24 @@ import { servicePath, services } from "@/lib/services";
 import { PRINCIPAL_NAME, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
-const geist = Geist({
+const inter = Inter({
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-geist",
+  variable: "--font-inter",
 });
 
-const geistMono = Geist_Mono({
+const instrument = Instrument_Sans({
   subsets: ["latin"],
+  weight: ["500", "600"],
   display: "swap",
-  variable: "--font-geist-mono",
+  variable: "--font-instrument",
+});
+
+const jetbrains = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  display: "swap",
+  variable: "--font-jetbrains",
 });
 
 export const metadata: Metadata = {
@@ -34,8 +42,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a0b0d",
-  colorScheme: "dark",
+  themeColor: "#14110f",
+  colorScheme: "light",
 };
 
 export default function RootLayout({
@@ -49,8 +57,8 @@ export default function RootLayout({
   }));
 
   return (
-    <html lang="en" className={`${geist.variable} ${geistMono.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col bg-ink font-sans text-text">
+    <html lang="en" className={`${inter.variable} ${instrument.variable} ${jetbrains.variable} h-full antialiased`}>
+      <body className="flex min-h-full flex-col bg-bone font-sans text-ink">
         <SkipLink />
         <SiteHeader services={serviceLinks} />
         <main id="main" tabIndex={-1} className="flex-1">

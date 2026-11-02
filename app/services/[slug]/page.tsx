@@ -6,9 +6,10 @@ import { BriefLink } from "@/components/brief-link";
 import { Container } from "@/components/container";
 import { FaqList } from "@/components/faq-list";
 import { JsonLd } from "@/components/json-ld";
-import { Schematic } from "@/components/schematics";
+import { MediaLoop } from "@/components/media-loop";
 import { serviceFaqs } from "@/lib/faqs";
 import { pageJsonLd } from "@/lib/json-ld";
+import { clips } from "@/lib/media";
 import { pageMetadata } from "@/lib/metadata";
 import { getService, servicePath, services, type ServiceSlug } from "@/lib/services";
 import { LOCATION, SUPPORT_NOTE } from "@/lib/site";
@@ -16,6 +17,13 @@ import { LOCATION, SUPPORT_NOTE } from "@/lib/site";
 type ServicePageProps = {
   params: Promise<{ slug: string }>;
 };
+
+const headers = {
+  build: clips.build,
+  connect: clips.connect,
+  modernize: clips.modernize,
+  lead: clips.lead,
+} as const;
 
 export function generateStaticParams() {
   return services.map((service) => ({ slug: service.slug }));
@@ -29,7 +37,6 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
   if (!service) {
     return {};
   }
-
   return pageMetadata({
     title: service.seoTitle,
     description: service.metaDescription,
@@ -54,75 +61,72 @@ export default async function ServicePage({ params }: ServicePageProps) {
   return (
     <>
       <JsonLd data={pageJsonLd({ crumbs, service, faqs })} />
-      <Container className="grid grid-cols-12 gap-x-6 gap-y-12 border-b border-line py-16 lg:py-24">
-        <div className="col-span-12 lg:col-span-7">
-          <Breadcrumb items={crumbs} />
-          <p className="meta mt-8">{service.name}</p>
-          <h1 className="mt-4 max-w-xl text-[clamp(2.15rem,4.2vw,3.75rem)] font-medium leading-[1.05] tracking-[-0.04em]">
-            {service.seoTitle}
-          </h1>
-          <div className="mt-6 max-w-xl space-y-4 text-lg leading-relaxed text-text">
+      <section className="on-ink relative flex min-h-[78svh] items-end text-bone">
+        <MediaLoop clip={headers[service.slug]} priority />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-ink/15" />
+        <Container className="relative pb-12 pt-32 lg:pb-16">
+          <Breadcrumb items={crumbs} tone="light" />
+          <p className="kicker mt-8 text-bone/70">{service.name}</p>
+          <h1 className="display mt-4 max-w-4xl text-[clamp(2.6rem,6vw,5.5rem)]">{service.seoTitle}</h1>
+          <div className="mt-6 max-w-2xl space-y-4 text-lg leading-relaxed text-bone/90">
             {service.definition.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
-          <p className="meta mt-6">
+          <p className="kicker mt-6 text-bone/65">
             {service.fit} · {LOCATION} · Nationwide and remote
           </p>
-        </div>
-        <div className="col-span-12 lg:col-span-5 lg:pt-16">
-          <Schematic slug={service.slug} />
-        </div>
-      </Container>
+        </Container>
+      </section>
 
-      <Container className="grid grid-cols-12 gap-x-6 gap-y-12 py-16 lg:py-24">
-        <div className="col-span-12 lg:col-span-5">
-          <h2 className="text-2xl tracking-[-0.03em]">How the work is shaped</h2>
-          <div className="mt-5 space-y-4 text-base leading-relaxed text-muted">
-            {service.description.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
+      <section className="bg-bone">
+        <Container className="grid grid-cols-12 gap-x-6 gap-y-12 py-16 lg:py-24">
+          <div className="col-span-12 lg:col-span-5">
+            <h2 className="display text-4xl">How the work is shaped</h2>
+            <div className="mt-5 space-y-4 text-base leading-relaxed text-body">
+              {service.description.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
           </div>
-        </div>
-        <div className="col-span-12 lg:col-span-6 lg:col-start-7">
-          <h2 className="text-2xl tracking-[-0.03em]">What&apos;s included</h2>
-          <ul className="mt-5 border-t border-line font-mono text-sm">
-            {service.includes.map((item, index) => (
-              <li key={item} className="grid grid-cols-12 gap-3 border-b border-line py-3">
-                <span className="col-span-2 text-muted">{String(index + 1).padStart(2, "0")}</span>
-                <span className="col-span-10 text-text">{item}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </Container>
+          <div className="col-span-12 lg:col-span-6 lg:col-start-7">
+            <h2 className="display text-4xl">What&apos;s included</h2>
+            <ul className="mt-5 border-t border-stone font-mono text-sm">
+              {service.includes.map((item, index) => (
+                <li key={item} className="grid grid-cols-12 gap-3 border-b border-stone py-3">
+                  <span className="col-span-2 text-body">{String(index + 1).padStart(2, "0")}</span>
+                  <span className="col-span-10">{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Container>
+      </section>
 
-      <section aria-labelledby="engagements-heading" className="border-t border-line">
+      <section aria-labelledby="engagements-heading" className="on-ink bg-ink text-bone">
         <Container className="py-16 lg:py-24">
-          <p className="meta">Typical</p>
-          <h2 id="engagements-heading" className="mt-4 text-3xl tracking-[-0.04em]">
+          <p className="kicker text-bone/60">Typical</p>
+          <h2 id="engagements-heading" className="display mt-4 text-4xl">
             Engagements
           </h2>
           <ul className="mt-10">
             {service.engagements.map((engagement, index) => (
-              <li key={engagement.title} className="grid grid-cols-12 gap-3 border-t border-line py-6">
-                <span className="meta col-span-12 md:col-span-1">{String(index + 1).padStart(2, "0")}</span>
-                <h3 className="col-span-12 text-xl tracking-[-0.03em] md:col-span-4">{engagement.title}</h3>
-                <p className="col-span-12 text-base leading-relaxed text-muted md:col-span-7">
-                  {engagement.detail}
-                </p>
+              <li key={engagement.title} className="grid grid-cols-12 gap-3 border-t border-bone/15 py-6">
+                <span className="kicker col-span-12 text-amber md:col-span-1">{String(index + 1).padStart(2, "0")}</span>
+                <h3 className="col-span-12 text-xl md:col-span-4">{engagement.title}</h3>
+                <p className="col-span-12 text-base leading-relaxed text-bone/75 md:col-span-7">{engagement.detail}</p>
               </li>
             ))}
           </ul>
-          <p className="mt-8 max-w-xl text-sm leading-relaxed text-muted">{SUPPORT_NOTE}</p>
+          <p className="mt-8 max-w-xl text-sm leading-relaxed text-bone/75">{SUPPORT_NOTE}</p>
         </Container>
       </section>
 
-      <section aria-labelledby="faq-heading" className="border-t border-line">
+      <section aria-labelledby="faq-heading" className="bg-bone">
         <Container className="grid grid-cols-12 gap-x-6 gap-y-8 py-16 lg:py-24">
           <div className="col-span-12 lg:col-span-4">
-            <p className="meta">{service.name}</p>
-            <h2 id="faq-heading" className="mt-4 text-3xl tracking-[-0.04em]">
+            <p className="kicker text-body">{service.name}</p>
+            <h2 id="faq-heading" className="display mt-4 text-4xl">
               Frequently asked questions
             </h2>
           </div>
@@ -141,16 +145,12 @@ export default async function ServicePage({ params }: ServicePageProps) {
 
 function OtherServices({ current }: { current: ServiceSlug }) {
   const others = services.filter((service) => service.slug !== current);
-
   return (
     <nav aria-label="Other services">
       <ul className="flex flex-wrap gap-x-5 gap-y-2">
         {others.map((service) => (
           <li key={service.slug}>
-            <Link
-              href={servicePath(service.slug)}
-              className="text-sm text-muted underline decoration-line underline-offset-4 hover:text-text"
-            >
+            <Link href={servicePath(service.slug)} className="text-sm text-body underline decoration-stone underline-offset-4 hover:text-ink">
               {service.seoTitle}
             </Link>
           </li>

@@ -2,8 +2,9 @@ import { Breadcrumb } from "@/components/breadcrumb";
 import { BriefLink } from "@/components/brief-link";
 import { Container } from "@/components/container";
 import { JsonLd } from "@/components/json-ld";
-import { Mark } from "@/components/mark";
+import { MediaLoop } from "@/components/media-loop";
 import { pageJsonLd } from "@/lib/json-ld";
+import { clips } from "@/lib/media";
 import { pageMetadata } from "@/lib/metadata";
 import { LOCATION, PRINCIPAL_NAME, SITE_NAME, SUPPORT_NOTE } from "@/lib/site";
 
@@ -31,43 +32,40 @@ export default function AboutPage() {
   return (
     <>
       <JsonLd data={pageJsonLd({ crumbs })} />
-      <Container className="grid grid-cols-12 gap-x-6 gap-y-12 py-16 lg:py-24">
-      <div className="col-span-12 lg:col-span-7">
-        <Breadcrumb items={crumbs} />
-        <p className="meta mt-8">About</p>
-        <h1 className="mt-4 max-w-3xl text-[clamp(2.15rem,4.4vw,3.75rem)] font-medium leading-[1.05] tracking-[-0.04em]">
-          Software consultancy in {LOCATION}
-        </h1>
-        <div className="mt-8 max-w-xl space-y-5 text-lg leading-relaxed text-muted">
-          <p>
-            {SITE_NAME} is {PRINCIPAL_NAME}&apos;s practice in {LOCATION}, serving clients nationwide
-            and remote. He is a principal architect. The experience behind the work is enterprise AI
-            agent platforms, the Model Context Protocol, and .NET and Azure integrations.
-          </p>
-          <p>
-            Four pillars cover the engagements: Build, Connect, Modernize, and Lead. AI is inside
-            them. Production use means governance, security, and guardrails, and a path from a
-            pilot to a system the organization runs.
-          </p>
-          <p>{SUPPORT_NOTE}</p>
-          <p>Engagements are led by the principal.</p>
-        </div>
-        <div className="mt-10">
-          <BriefLink />
-        </div>
-      </div>
-      <aside className="col-span-12 lg:col-span-4 lg:col-start-9">
-        <Mark className="size-16 text-text" />
-        <dl className="mt-10 border-t border-line">
-          {facts.map(([term, detail]) => (
-            <div key={term} className="border-b border-line py-4">
-              <dt className="meta">{term}</dt>
-              <dd className="mt-2 text-base text-text">{detail}</dd>
-            </div>
-          ))}
-        </dl>
-      </aside>
-      </Container>
+      <section className="on-ink relative flex min-h-[68svh] items-end text-bone">
+        <MediaLoop clip={clips.about} priority />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-ink/20" />
+        <Container className="relative pb-12 pt-32">
+          <Breadcrumb items={crumbs} tone="light" />
+          <p className="kicker mt-8 text-bone/70">About</p>
+          <h1 className="display mt-4 max-w-4xl text-[clamp(2.8rem,6vw,5.5rem)]">Software consultancy in {LOCATION}</h1>
+        </Container>
+      </section>
+      <section className="bg-bone">
+        <Container className="grid grid-cols-12 gap-x-6 gap-y-12 py-16 lg:py-24">
+          <div className="col-span-12 max-w-xl space-y-5 text-lg leading-relaxed text-body lg:col-span-7">
+            <p>
+              {SITE_NAME} is {PRINCIPAL_NAME}&apos;s practice in {LOCATION}, serving clients nationwide and remote. He is a principal architect. The experience behind the work is enterprise AI agent platforms, the Model Context Protocol, and .NET and Azure integrations.
+            </p>
+            <p>
+              Four pillars cover the engagements: Build, Connect, Modernize, and Lead. AI is inside them. Production use means governance, security, and guardrails, and a path from a pilot to a system the organization runs.
+            </p>
+            <p>{SUPPORT_NOTE}</p>
+            <p>Engagements are led by the principal.</p>
+            <BriefLink />
+          </div>
+          <aside className="col-span-12 lg:col-span-4 lg:col-start-9">
+            <dl className="border-t border-stone">
+              {facts.map(([term, detail]) => (
+                <div key={term} className="border-b border-stone py-4">
+                  <dt className="kicker text-body">{term}</dt>
+                  <dd className="mt-2 text-base text-ink">{detail}</dd>
+                </div>
+              ))}
+            </dl>
+          </aside>
+        </Container>
+      </section>
     </>
   );
 }

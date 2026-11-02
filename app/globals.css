@@ -1,75 +1,78 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #0a0b0d;
-  --color-surface: #15171b;
-  --color-line: #2a2d33;
-  --color-text: #ededea;
-  --color-muted: #8b8f98;
-  --color-accent: #4c7dff;
-  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --color-ink: #14110f;
+  --color-bone: #f4f1ec;
+  --color-stone: #e4ded4;
+  --color-body: #5e5a55;
+  --color-amber: #d9893b;
+  --color-amber-hover: #b86e25;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 }
 
 @layer base {
   html {
     scroll-padding-top: 5.5rem;
-    background: var(--color-ink);
-    color: var(--color-text);
-    color-scheme: dark;
+    background: var(--color-bone);
+    color: var(--color-ink);
+    color-scheme: light;
   }
 
   body {
-    background: var(--color-ink);
-    color: var(--color-text);
+    background: var(--color-bone);
+    color: var(--color-ink);
     font-family: var(--font-sans);
   }
 
   ::selection {
-    background: color-mix(in srgb, var(--color-accent) 45%, var(--color-ink));
-    color: var(--color-text);
+    background: color-mix(in srgb, var(--color-amber) 55%, var(--color-bone));
+    color: var(--color-ink);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--color-ink);
     outline-offset: 3px;
   }
 
-  .btn-accent:focus-visible {
-    outline-color: var(--color-text);
-  }
-
-  h1,
-  .display {
-    text-wrap: balance;
+  .on-ink :focus-visible {
+    outline-color: var(--color-bone);
   }
 }
 
 @layer components {
-  .meta {
+  .kicker {
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: 12px;
     line-height: 1.4;
-    letter-spacing: 0.18em;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: var(--color-muted);
   }
 
   .display {
-    font-size: clamp(2.6rem, 6vw, 5.15rem);
-    line-height: 0.92;
-    letter-spacing: -0.045em;
+    font-family: var(--font-display);
     font-weight: 500;
-    color: var(--color-text);
+    letter-spacing: -0.045em;
+    line-height: 0.92;
   }
 
-  .btn-accent {
-    background: var(--color-accent);
+  .btn-amber {
+    background: var(--color-amber);
     color: var(--color-ink);
   }
 
-  .btn-accent:hover {
-    background: color-mix(in srgb, var(--color-accent) 84%, white);
+  .btn-amber:hover {
+    background: var(--color-amber-hover);
+  }
+
+  .btn-ink {
+    background: var(--color-ink);
+    color: var(--color-bone);
+  }
+
+  .btn-ink:hover {
+    background: color-mix(in srgb, var(--color-ink) 86%, white);
   }
 }
 
@@ -79,7 +82,7 @@
   top: 1rem;
   z-index: 80;
   transform: translateY(-200%);
-  background: var(--color-accent);
+  background: var(--color-amber);
   color: var(--color-ink);
   padding: 0.75rem 1rem;
   font-weight: 600;
@@ -89,165 +92,49 @@
   transform: none;
 }
 
-.schema-grid {
-  background-image:
-    linear-gradient(to right, color-mix(in srgb, var(--color-line) 65%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in srgb, var(--color-line) 65%, transparent) 1px, transparent 1px);
-  background-size: 72px 72px;
-}
-
-.site-header {
-  view-transition-name: site-header;
-}
-
-.site-footer {
-  view-transition-name: site-footer;
-}
-
-::view-transition-group(site-header),
-::view-transition-group(site-footer) {
-  animation: none;
-  z-index: 40;
-}
-
-::view-transition-old(site-header),
-::view-transition-old(site-footer) {
-  display: none;
-}
-
-::view-transition-new(site-header),
-::view-transition-new(site-footer) {
-  animation: none;
-}
-
-.map-path,
-.trace {
-  fill: none;
-  stroke: var(--color-line);
-  stroke-width: 1;
-}
-
-.node rect,
-.diagram-stroke {
-  fill: var(--color-surface);
-  stroke: var(--color-line);
-  stroke-width: 1;
-}
-
-.node rect.key {
-  fill: var(--color-accent);
-  stroke: none;
-}
-
-.node {
-  color: var(--color-muted);
-}
-
-.node text {
-  fill: currentColor;
-}
-
-[data-active="build"] .map-path-build,
-[data-active="connect"] .map-path-connect,
-[data-active="modernize"] .map-path-modernize,
-[data-active="lead"] .map-path-lead {
-  stroke: var(--color-accent);
-  stroke-width: 1.5;
-}
-
-[data-active="build"] .node-build,
-[data-active="connect"] .node-connect,
-[data-active="modernize"] .node-modernize,
-[data-active="lead"] .node-lead {
-  color: var(--color-accent);
-}
-
-[data-active="build"] .node-build rect,
-[data-active="connect"] .node-connect rect,
-[data-active="modernize"] .node-modernize rect,
-[data-active="lead"] .node-lead rect {
-  stroke: var(--color-accent);
-}
-
-.pulse {
-  fill: var(--color-accent);
-}
-
-[data-active="build"] .pulse-build,
-[data-active="connect"] .pulse-connect,
-[data-active="lead"] .pulse-lead,
-[data-active="modernize"] .pulse-modernize {
-  opacity: 1;
-}
-
-.trace {
-  stroke: var(--color-accent);
-  stroke-width: 1.25;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 0;
-}
-
-.map-path {
-  stroke: color-mix(in srgb, var(--color-muted) 62%, var(--color-ink));
-  stroke-dasharray: 1;
-  stroke-dashoffset: 0;
-}
-
-.node rect {
-  stroke: color-mix(in srgb, var(--color-muted) 45%, var(--color-line));
-}
-
-.pulse {
-  opacity: 0;
-}
-
 #main:focus {
   outline: none;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .map-path {
-    animation: draw-path 1.15s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  .rise {
+    animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
 
-  .map-path-connect {
-    animation-delay: 0.12s;
+  .rise-late {
+    animation-delay: 0.14s;
   }
 
-  .map-path-modernize {
-    animation-delay: 0.24s;
-  }
-
-  .map-path-lead {
-    animation-delay: 0.36s;
-  }
-}
-
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .trace {
-      animation: draw-path linear both;
+  @supports (animation-timeline: view()) {
+    .parallax {
+      animation: parallax linear both;
       animation-timeline: view();
-      animation-range: entry 8% cover 32%;
+      animation-range: cover 0% cover 100%;
     }
   }
 }
 
-@keyframes draw-path {
+@keyframes rise {
   from {
-    stroke-dashoffset: 1;
+    transform: translateY(18px);
   }
 
   to {
-    stroke-dashoffset: 0;
+    transform: none;
+  }
+}
+
+@keyframes parallax {
+  from {
+    transform: scale(1.08) translateY(0);
+  }
+
+  to {
+    transform: scale(1.08) translateY(-3%);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pulse {
-    opacity: 0 !important;
-  }
-
   ::view-transition-old(*),
   ::view-transition-new(*),
   ::view-transition-group(*) {

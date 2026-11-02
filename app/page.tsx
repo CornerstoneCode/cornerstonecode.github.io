@@ -1,24 +1,24 @@
 import Link from "next/link";
 import { BriefForm } from "@/components/brief-form";
+import { BriefLink } from "@/components/brief-link";
 import { Container } from "@/components/container";
-import { HeroSystem } from "@/components/hero-system";
-import { PillarStage } from "@/components/pillar-stage";
-import { Schematic } from "@/components/schematics";
-import { SystemMap } from "@/components/system-map";
 import { FaqList } from "@/components/faq-list";
 import { JsonLd } from "@/components/json-ld";
+import { MediaLoop } from "@/components/media-loop";
 import { homeFaqs } from "@/lib/faqs";
 import { homeJsonLd } from "@/lib/json-ld";
+import { clips, cornerstoneStill } from "@/lib/media";
 import { pageMetadata } from "@/lib/metadata";
-import { serviceCode, servicePath, services } from "@/lib/services";
-import {
-  CONTACT_EMAIL,
-  HERO_HEADLINE,
-  HERO_SUBLINE,
-  LOCATION,
-  SITE_DESCRIPTION,
-  engagementSheet,
-} from "@/lib/site";
+import { serviceCode, servicePath, services, type ServiceSlug } from "@/lib/services";
+import { CONTACT_EMAIL, HERO_HEADLINE, HERO_SUBLINE, LOCATION, SITE_DESCRIPTION, engagementSheet } from "@/lib/site";
+import Image from "next/image";
+
+const pillarClips: Record<ServiceSlug, (typeof clips)[ServiceSlug]> = {
+  build: clips.build,
+  connect: clips.connect,
+  modernize: clips.modernize,
+  lead: clips.lead,
+};
 
 export const metadata = pageMetadata({
   title: HERO_HEADLINE,
@@ -28,140 +28,141 @@ export const metadata = pageMetadata({
 });
 
 export default function HomePage() {
-  const jsonLd = homeJsonLd(homeFaqs);
   const audiences = services.flatMap((service) =>
     service.audience
-      ? [
-          {
-            id: service.slug,
-            label: service.audience.name,
-            line: service.tagline,
-            detail: service.audience.detail,
-          },
-        ]
+      ? [{ id: service.slug, label: service.audience.name, line: service.tagline, detail: service.audience.detail }]
       : [],
   );
 
   return (
     <>
-      <JsonLd data={jsonLd} />
+      <JsonLd data={homeJsonLd(homeFaqs)} />
 
-      <section className="border-b border-line" aria-labelledby="hero-heading">
-        <Container className="flex min-h-[calc(100svh-3.5rem)] flex-col justify-center py-16 lg:py-20">
-          <HeroSystem map={<SystemMap />} audiences={audiences}>
-            <p className="meta">{LOCATION} · Nationwide and remote</p>
+      <section className="on-ink relative h-svh min-h-[640px] text-bone" aria-labelledby="hero-heading">
+        <MediaLoop clip={clips.hero} priority />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink via-ink/35 to-ink/10" />
+        <div className="absolute inset-x-0 bottom-0">
+          <Container className="grid grid-cols-12 items-end gap-8 pb-10 lg:pb-16">
             <h1
               id="hero-heading"
-              className="mt-6 max-w-xl text-[clamp(2.05rem,3.5vw,3.65rem)] font-medium leading-[1.08] tracking-[-0.035em] text-text"
+              className="display col-span-12 text-[clamp(3.25rem,7vw,7.25rem)] lg:col-span-8"
             >
-              {HERO_HEADLINE}
+              <span className="rise block">We build, connect, and modernize </span>
+              <span className="rise rise-late block">the software your business runs on.</span>
             </h1>
-            <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted">{HERO_SUBLINE}</p>
-          </HeroSystem>
-        </Container>
+            <div className="rise rise-late col-span-12 max-w-sm lg:col-span-4 lg:pb-2">
+              <p className="text-base leading-relaxed text-bone/85">{HERO_SUBLINE}</p>
+              <p className="kicker mt-4 text-bone/70">{LOCATION} · Nationwide and remote</p>
+              <BriefLink className="mt-6" />
+            </div>
+          </Container>
+        </div>
       </section>
 
-      <section aria-labelledby="pillars-heading" className="border-b border-line">
-        <Container className="py-16 lg:py-8">
-          <p className="meta">Services</p>
-          <h2
-            id="pillars-heading"
-            className="mt-4 max-w-xl text-[clamp(2rem,4vw,3.25rem)] font-medium leading-[1.05] tracking-[-0.04em]"
-          >
+      <section aria-labelledby="pillars-heading" className="bg-bone">
+        <Container className="py-16 lg:py-20">
+          <p className="kicker text-body">Services</p>
+          <h2 id="pillars-heading" className="display mt-4 max-w-3xl text-[clamp(2.4rem,5vw,4.5rem)]">
             Build, connect, modernize, and lead
           </h2>
-          <PillarStage
-            items={services.map((service) => ({
-              id: service.slug,
-              code: serviceCode(service.slug),
-              label: service.name,
-            }))}
-          >
-            {services.map((service) => (
-              <article
-                key={service.slug}
-                id={service.slug}
-                data-pillar={service.slug}
-                className="scroll-mt-24 border-t border-line py-14 lg:min-h-[100vh] lg:py-24"
-              >
-                <p className="meta">
-                  {serviceCode(service.slug)} {service.name}
-                </p>
-                <h3 className="mt-4 max-w-[12ch] text-[clamp(2.5rem,5vw,4.25rem)] font-medium leading-[0.95] tracking-[-0.045em]">
-                  <Link
-                    href={servicePath(service.slug)}
-                    className="underline decoration-line underline-offset-[0.18em] hover:decoration-accent"
-                  >
-                    {service.name}
-                  </Link>
-                </h3>
-                <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">{service.summary}</p>
-                <p className="mt-4 max-w-xl text-base leading-relaxed text-text">{service.description[0]}</p>
-                <div className="mt-10">
-                  <Schematic slug={service.slug} />
+        </Container>
+        <ul>
+          {services.map((service, index) => (
+            <li key={service.slug} className="border-t border-stone">
+              <Link href={servicePath(service.slug)} className="group grid lg:grid-cols-12">
+                <div className={`relative min-h-[52vw] lg:col-span-7 lg:min-h-[68vh] ${index % 2 === 1 ? "lg:order-2" : ""}`}>
+                  <MediaLoop clip={pillarClips[service.slug]} />
                 </div>
-                <ul className="mt-8 border-t border-line font-mono text-sm">
-                  {service.includes.map((item, index) => (
-                    <li key={item} className="grid grid-cols-12 gap-3 border-b border-line py-3">
-                      <span className="col-span-2 text-muted sm:col-span-1">
-                        {String(index + 1).padStart(2, "0")}
-                      </span>
-                      <span className="col-span-10 text-text sm:col-span-11">{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            ))}
-          </PillarStage>
+                <div className="flex flex-col justify-end px-5 py-10 sm:px-8 lg:col-span-5 lg:px-14 lg:py-16">
+                  <p className="kicker text-body">
+                    {serviceCode(service.slug)} — {service.name}
+                  </p>
+                  <h3 className="display mt-4 text-[clamp(2rem,4vw,3.5rem)] group-hover:underline group-hover:decoration-amber group-hover:underline-offset-8">
+                    {service.seoTitle}
+                  </h3>
+                  <p className="mt-4 max-w-md text-lg leading-relaxed text-body">{service.summary}</p>
+                </div>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="cornerstone-heading" className="relative min-h-[72vh] overflow-hidden bg-amber text-ink">
+        <Image
+          src={cornerstoneStill.src}
+          alt={cornerstoneStill.alt}
+          fill
+          sizes="100vw"
+          className="parallax object-cover opacity-35"
+        />
+        <div className="absolute inset-0 bg-amber/78" />
+        <Container className="relative flex min-h-[72vh] items-end py-16 lg:py-24">
+          <h2 id="cornerstone-heading" className="display max-w-4xl text-[clamp(2.8rem,6vw,6rem)]">
+            The cornerstone your systems are built on.
+          </h2>
         </Container>
       </section>
 
-      <section aria-labelledby="engage-heading" className="border-b border-line">
-        <Container className="grid grid-cols-12 gap-x-6 gap-y-10 py-20 lg:py-28">
+      <section aria-labelledby="audiences-heading" className="bg-bone">
+        <Container className="py-16 lg:py-24">
+          <p className="kicker text-body">Who we help</p>
+          <h2 id="audiences-heading" className="display mt-4 max-w-3xl text-[clamp(2.4rem,5vw,4.5rem)]">
+            Startups, mid-size companies, enterprises
+          </h2>
+          <ul className="mt-12 border-t border-stone">
+            {audiences.map((audience) => {
+              const service = services.find((item) => item.slug === audience.id);
+              return (
+                <li key={audience.id} className="grid gap-4 border-b border-stone py-10 lg:grid-cols-12 lg:items-end">
+                  <p className="kicker text-body lg:col-span-3">{audience.label}</p>
+                  <p className="display text-[clamp(2rem,4.5vw,4rem)] lg:col-span-6">{audience.line}</p>
+                  <div className="lg:col-span-3">
+                    <p className="text-base leading-relaxed text-body">{audience.detail}</p>
+                    {service ? (
+                      <Link href={servicePath(service.slug)} className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold underline decoration-stone underline-offset-4 hover:decoration-amber">
+                        {service.seoTitle}
+                      </Link>
+                    ) : null}
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </Container>
+      </section>
+
+      <section aria-labelledby="engage-heading" className="on-ink bg-ink text-bone">
+        <Container className="grid grid-cols-12 gap-x-6 gap-y-10 py-16 lg:py-24">
           <div className="col-span-12 lg:col-span-4">
-            <p className="meta">Engagement</p>
-            <h2
-              id="engage-heading"
-              className="mt-4 text-[clamp(2.4rem,4vw,3.5rem)] font-medium leading-[0.95] tracking-[-0.045em]"
-            >
+            <p className="kicker text-bone/60">Engagement</p>
+            <h2 id="engage-heading" className="display mt-4 text-[clamp(2.4rem,4vw,3.75rem)]">
               How we engage.
             </h2>
-            <p className="mt-5 max-w-sm text-base leading-relaxed text-muted">
+            <p className="mt-5 max-w-sm text-base leading-relaxed text-bone/75">
               Five shapes. The pillar tells you which one. A retainer is available on any of them.
             </p>
           </div>
-          <div className="col-span-12 lg:col-span-8">
-            <div className="hidden grid-cols-12 gap-4 border-b border-line py-3 md:grid">
-              <p className="meta col-span-1">No.</p>
-              <p className="meta col-span-4">Type</p>
-              <p className="meta col-span-7">Scope</p>
-            </div>
-            <ul>
-              {engagementSheet.map((row) => (
-                <li key={row.code} className="grid grid-cols-12 gap-2 border-b border-line py-5 md:gap-4">
-                  <span className="meta col-span-12 md:col-span-1">{row.code}</span>
-                  <span className="col-span-12 text-text md:col-span-4">{row.type}</span>
-                  <span className="col-span-12 text-sm leading-relaxed text-muted md:col-span-7">
-                    {row.scope}
-                    <span className="mt-2 block font-mono text-[11px] uppercase tracking-[0.16em]">
-                      {row.pillar}
-                    </span>
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <ol className="col-span-12 lg:col-span-8">
+            {engagementSheet.map((row) => (
+              <li key={row.code} className="grid grid-cols-12 gap-3 border-t border-bone/15 py-5">
+                <span className="kicker col-span-12 text-amber md:col-span-1">{row.code}</span>
+                <span className="col-span-12 text-lg md:col-span-4">{row.type}</span>
+                <span className="col-span-12 text-sm leading-relaxed text-bone/75 md:col-span-7">
+                  {row.scope}
+                  <span className="kicker mt-2 block text-bone/55">{row.pillar}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
         </Container>
       </section>
 
-      <section aria-labelledby="faq-heading" className="border-b border-line">
-        <Container className="grid grid-cols-12 gap-x-6 gap-y-8 py-20 lg:py-28">
+      <section aria-labelledby="faq-heading" className="bg-bone">
+        <Container className="grid grid-cols-12 gap-x-6 gap-y-8 py-16 lg:py-24">
           <div className="col-span-12 lg:col-span-4">
-            <p className="meta">Questions</p>
-            <h2
-              id="faq-heading"
-              className="mt-4 text-[clamp(2.2rem,4vw,3.25rem)] font-medium leading-[1.02] tracking-[-0.04em]"
-            >
+            <p className="kicker text-body">Questions</p>
+            <h2 id="faq-heading" className="display mt-4 text-[clamp(2.2rem,4vw,3.5rem)]">
               Frequently asked questions
             </h2>
           </div>
@@ -171,26 +172,23 @@ export default function HomePage() {
         </Container>
       </section>
 
-      <section aria-labelledby="brief-heading">
-        <Container className="grid grid-cols-12 gap-x-6 gap-y-10 py-20 lg:py-28">
+      <section aria-labelledby="brief-heading" className="bg-amber text-ink">
+        <Container className="grid grid-cols-12 gap-x-6 gap-y-10 py-16 lg:py-24">
           <div className="col-span-12 lg:col-span-4">
-            <p className="meta">Contact</p>
-            <h2
-              id="brief-heading"
-              className="mt-4 text-[clamp(2.4rem,4vw,3.5rem)] font-medium leading-[0.95] tracking-[-0.045em]"
-            >
-              Start a brief.
+            <p className="kicker">Contact</p>
+            <h2 id="brief-heading" className="display mt-4 text-[clamp(2.4rem,4.5vw,4rem)]">
+              Every project starts with a conversation.
             </h2>
-            <p className="mt-5 text-base leading-relaxed text-muted">
+            <p className="mt-5 text-base leading-relaxed">
               Or write directly to{" "}
-              <a className="text-text underline decoration-line underline-offset-4" href={`mailto:${CONTACT_EMAIL}`}>
+              <a className="font-semibold underline underline-offset-4" href={`mailto:${CONTACT_EMAIL}`}>
                 {CONTACT_EMAIL}
               </a>
               .
             </p>
           </div>
           <div className="col-span-12 lg:col-span-7 lg:col-start-6">
-            <BriefForm email={CONTACT_EMAIL} />
+            <BriefForm email={CONTACT_EMAIL} tone="amber" />
           </div>
         </Container>
       </section>
