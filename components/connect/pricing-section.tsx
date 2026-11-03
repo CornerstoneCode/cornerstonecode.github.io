@@ -11,13 +11,10 @@ export function PricingSection() {
         <div className="lg:col-span-5">
           <p className="kicker">Pricing</p>
           <h2 id="pricing-heading" className="display mt-4 text-[clamp(2.2rem,4.5vw,4rem)]">
-            How does pricing work?
+            How pricing works
           </h2>
-          <p className="mt-5 max-w-md text-lg leading-relaxed">
-            No number on this page. A free 30-minute call, then a fixed written quote for a defined scope. Rates are competitive, well below typical agency pricing.
-          </p>
-          <p className="mt-4 max-w-md text-base leading-relaxed">
-            Software license fees are separate. You pay the vendor for the product. The quote is the integration work.
+          <p className="mt-6 max-w-sm text-lg leading-relaxed">
+            A free call. A fixed written quote. License fees stay with the vendor.
           </p>
           <div className="mt-8">
             <CtaLink href="/contact" tone="ink">
@@ -35,12 +32,11 @@ export function PricingSection() {
               </li>
             ))}
           </ol>
-          <p className="mt-6 text-base leading-relaxed">
-            When the map is unclear, the named first step is an Integration Audit: two weeks, fixed scope. {FEE_CREDIT}{" "}
-            <Link href="/offers#integration-audit" className="font-semibold underline underline-offset-4">
-              See the Integration Audit
+          <p className="mt-8 text-base leading-relaxed">
+            First step, when the map is unclear: an Integration Audit, two weeks. {FEE_CREDIT}{" "}
+            <Link href="/offers#integration-audit" className="font-semibold underline underline-offset-4 transition-colors duration-200 hover:decoration-ink motion-reduce:transition-none">
+              Integration Audit
             </Link>
-            .
           </p>
         </div>
       </Container>

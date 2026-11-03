@@ -2,61 +2,33 @@ import Link from "next/link";
 import { Container } from "@/components/container";
 import { connectProblems } from "@/lib/connect";
 
-const shells = ["on-ink bg-ink text-bone", "bg-bone text-ink", "on-ink bg-ink text-bone", "bg-amber text-ink", "bg-bone text-ink", "on-ink bg-ink text-bone"] as const;
-
 export function ProblemSections() {
   return (
-    <>
-      <nav aria-label="Kinds of integration work" className="border-t border-stone bg-bone">
-        <Container className="py-6">
-          <ol className="flex flex-wrap gap-x-5 gap-y-2">
-            {connectProblems.map((problem, index) => (
-              <li key={problem.id}>
-                <a href={`#${problem.id}`} className="inline-flex min-h-11 items-center text-sm font-semibold underline decoration-stone underline-offset-4 hover:decoration-amber">
-                  {String(index + 1).padStart(2, "0")} {problem.kicker}
-                </a>
-              </li>
-            ))}
-          </ol>
-        </Container>
-      </nav>
-      {connectProblems.map((problem, index) => {
-        const shell = shells[index] ?? shells[0];
-        const quiet = shell.includes("bg-ink") ? "text-bone/80" : "text-ink";
-        const rule = shell.includes("bg-ink") ? "border-bone/20" : "border-ink/15";
-        const kicker = shell.includes("bg-amber") ? "text-ink" : shell.includes("bg-ink") ? "text-amber" : "text-body";
-        return (
-          <section key={problem.id} id={problem.id} aria-labelledby={`${problem.id}-heading`} className={`scroll-mt-24 ${shell}`}>
-            <Container className="grid gap-8 py-16 lg:grid-cols-12 lg:py-24">
-              <div className="lg:col-span-5">
-                <p className={`kicker ${kicker}`}>
-                  {String(index + 1).padStart(2, "0")} — {problem.kicker}
-                </p>
-                <h2 id={`${problem.id}-heading`} className="display mt-4 text-[clamp(2rem,4vw,3.5rem)]">
-                  {problem.question}
-                </h2>
-              </div>
-              <div className="lg:col-span-6 lg:col-start-7">
-                <p className="text-lg leading-relaxed">{problem.lede}</p>
-                <ul className={`mt-6 border-t ${rule}`}>
-                  {problem.points.map((point) => (
-                    <li key={point} className={`border-b ${rule} py-3 text-base leading-relaxed ${quiet}`}>
-                      {point}
-                    </li>
-                  ))}
-                </ul>
-                {problem.href && problem.hrefLabel ? (
-                  <p className="mt-6">
-                    <Link href={problem.href} className={`inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4 ${shell.includes("bg-ink") ? "decoration-bone/40 hover:decoration-amber" : "decoration-ink/30 hover:decoration-ink"}`}>
+    <section aria-labelledby="scope-heading" className="scroll-mt-24 border-t border-stone bg-bone">
+      <Container className="py-20 lg:py-28">
+        <p className="kicker text-body">Scope</p>
+        <h2 id="scope-heading" className="display rise-in mt-4 max-w-xl text-[clamp(2.2rem,4vw,3.5rem)]">
+          The work
+        </h2>
+        <ol className="mt-16 border-t border-stone">
+          {connectProblems.map((problem, index) => (
+            <li key={problem.id} id={problem.id} className="rise-in scroll-mt-24 border-b border-stone">
+              <div className="grid gap-3 py-7 transition-colors duration-200 motion-reduce:transition-none md:grid-cols-12 md:items-baseline md:gap-8 md:py-8 hover:bg-stone/50">
+                <p className="kicker text-body md:col-span-2">{String(index + 1).padStart(2, "0")} {problem.kicker}</p>
+                <div className="md:col-span-10">
+                  <h3 className="text-lg font-medium tracking-tight">{problem.question}</h3>
+                  <p className="mt-2 max-w-xl text-base leading-relaxed text-body">{problem.lede}</p>
+                  {problem.href && problem.hrefLabel ? (
+                    <Link href={problem.href} className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold underline decoration-stone underline-offset-4 transition-colors duration-200 hover:decoration-amber motion-reduce:transition-none">
                       {problem.hrefLabel}
                     </Link>
-                  </p>
-                ) : null}
+                  ) : null}
+                </div>
               </div>
-            </Container>
-          </section>
-        );
-      })}
-    </>
+            </li>
+          ))}
+        </ol>
+      </Container>
+    </section>
   );
 }

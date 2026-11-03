@@ -16,22 +16,26 @@ export const CONNECT_H1 = "We connect the software your business runs on.";
 export const CONNECT_SUBHEAD =
   "System and API integrations, data sync, workflow automation, and AI added to the systems you already use. Senior US-based developers, at competitive rates.";
 
-export const everydayProblems = [
+export const capabilities = [
   {
-    problem: "Orders get typed into accounting a second time.",
-    fix: "The order moves on its own. A person looks at the exceptions, not every line.",
+    title: "Data that syncs itself across every system.",
+    detail: "Orders, customers, and jobs stay one record. When two systems both change, a written rule says which one wins.",
   },
   {
-    problem: "The systems disagree, so nobody trusts the numbers.",
-    fix: "One record, and a written rule for which system wins when both change.",
+    title: "Workflows that run without retyping.",
+    detail: "An event or a schedule starts the work. Checks run before a record is written. A person stays on the step that should not be automatic.",
   },
   {
-    problem: "A Zapier or iPaaS setup keeps breaking, or the bill got expensive.",
-    fix: "A path you own, with a log and an alert. If the simpler tool is enough, we say so.",
+    title: "Custom APIs and integrations built to last.",
+    detail: "We use the API a system already has, or we build one, with a contract and a log the next change can follow.",
   },
   {
-    problem: "You want AI in the systems you already run.",
-    fix: "It can read them. It cannot change a record until a person approves.",
+    title: "AI inside the systems you already use, with human approval.",
+    detail: "The model can read those systems. It cannot change a record until a person approves. The approval is logged.",
+  },
+  {
+    title: "Integrations that are monitored, documented, and yours.",
+    detail: "A failed run raises an alert. You own the code, the field map, and the runbook.",
   },
 ] as const;
 
@@ -49,8 +53,8 @@ export const connectProblems: readonly Problem[] = [
   {
     id: "data-sync",
     kicker: "Data sync",
-    question: "How do you stop the same record being typed into two systems?",
-    lede: "We sync the records. One way or both ways, with a written rule for which system wins when both sides change.",
+    question: "Data that syncs across the systems you name.",
+    lede: "One record, both ways, with a rule for which system wins.",
     points: [
       "A field map, so customer, order, employee, or job means the same thing in each system",
       "A retry that does not create a second copy of the same record",
@@ -60,8 +64,8 @@ export const connectProblems: readonly Problem[] = [
   {
     id: "workflows",
     kicker: "Workflow automation",
-    question: "How do you automate a workflow that still waits on a person?",
-    lede: "An event or a schedule starts the work. Validation runs before a record is written. A person stays on the step that should not be automatic.",
+    question: "Workflows that run without retyping.",
+    lede: "An event starts the work. A person stays where a person should.",
     points: [
       "The trigger is a change in a system you already run, a file arriving, or a clock",
       "Checks run first: required fields, duplicates, and amounts that do not add up",
@@ -71,8 +75,8 @@ export const connectProblems: readonly Problem[] = [
   {
     id: "apis",
     kicker: "APIs",
-    question: "How do you connect a system that has no built-in connector?",
-    lede: "We use the API it already has. If it needs an API of its own, we build that, with a contract the next change can follow.",
+    question: "Custom APIs, including for a system with no connector.",
+    lede: "We use the API it has, or we build one.",
     points: [
       "Webhooks when the system should push an event, polling when it will not",
       "An API in front of a homegrown app, so other systems are not reading its database ad hoc",
@@ -83,7 +87,7 @@ export const connectProblems: readonly Problem[] = [
     id: "ai-in-systems",
     kicker: "AI integration",
     question: "How do you add AI to the systems you already use?",
-    lede: "An assistant or an agent reads those systems and changes them only when a person approves. The integration is the boundary.",
+    lede: "It can read. It cannot write until a person approves.",
     points: [
       "What the model may read, what it may propose, and what it must not touch, written down before it is connected",
       "A person approves a write. The approval and the change are logged",
@@ -94,9 +98,9 @@ export const connectProblems: readonly Problem[] = [
   },
   {
     id: "brittle-tools",
-    kicker: "Brittle integrations",
-    question: "What if Zapier or an iPaaS flow broke, or the bill got too high?",
-    lede: "We replace the path when a custom integration is the right tool. If the simpler tool still fits, we say so and stop there.",
+    kicker: "Owned integrations",
+    question: "An integration you own, monitored and documented.",
+    lede: "The path, the log, and the alert are yours.",
     points: [
       "A task limit, a rate limit, or a connector that does not match the record you actually use",
       "Two-way sync and branching rules that became a pile of zaps",
@@ -106,8 +110,8 @@ export const connectProblems: readonly Problem[] = [
   {
     id: "legacy",
     kicker: "Legacy and on-prem",
-    question: "Can you connect a legacy or on-prem system?",
-    lede: "Yes. We use the door the system already has: an API, a database, a file export, SFTP, or a webhook.",
+    question: "Legacy and on-prem systems, connected.",
+    lede: "An API, a database, a file, or SFTP.",
     points: [
       "The integration runs while the old system keeps doing the job",
       "A file drop is a valid interface when that is what the system can do",
@@ -117,42 +121,37 @@ export const connectProblems: readonly Problem[] = [
 ];
 
 export const costDrivers = [
-  "How many systems are in the job, and whether the sync is one-way or two-way",
-  "The API: documentation, authentication, rate limits, and what it refuses to do",
+  "How many systems, and whether data moves one way or both",
+  "API quality: documentation, auth, rate limits",
   "How much data moves, and how often",
-  "The transformations: field maps, duplicates, and the rule for which system wins",
-  "Monitoring, retries, and who should be told when a run fails",
+  "Field maps and which system wins a conflict",
+  "Monitoring, retries, and alerts",
 ] as const;
 
 export const trustPoints = [
   {
     title: "Senior, US-based",
-    detail:
-      "Mike Gotfryd scopes the work and builds it. The work is senior and US-based. There is no handoff to a junior bench.",
+    detail: "Mike Gotfryd scopes the work and builds it.",
   },
   {
-    title: "Monitoring and failure alerts",
-    detail: "A failed run raises an alert. You should not find out in a meeting that yesterday's orders never moved.",
+    title: "Monitoring and alerts",
+    detail: "A failed run raises an alert.",
   },
   {
-    title: "Rate limits, retries, and logs",
-    detail:
-      "We stay inside the vendor's rate limits. A retry waits and then tries again. The log says what was sent, what came back, and what was skipped.",
+    title: "Rate limits, retries, logs",
+    detail: "The integration stays inside the vendor's limits. Every run is logged.",
   },
   {
     title: "Least-privilege credentials",
-    detail:
-      "The integration gets the access it needs and nothing wider. Secrets are not stored in the code. They live in a secret store, preferably one you control.",
+    detail: "Access is only what the job needs. Secrets stay out of the code.",
   },
   {
-    title: "You own the code and the docs",
-    detail:
-      "The integration, the field map, and the runbook are yours. Hosting it with us afterward is a choice, not a lock on the code.",
+    title: "You own the code",
+    detail: "The integration, the field map, and the runbook are yours.",
   },
   {
     title: "An honest stop",
-    detail:
-      "When Zapier or a built-in connector is enough, we will tell you. A custom integration you do not need is a bad project.",
+    detail: "When Zapier or a built-in connector is enough, we say so.",
   },
 ] as const;
 

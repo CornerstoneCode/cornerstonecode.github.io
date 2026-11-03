@@ -5,24 +5,21 @@ export function TrustSection() {
   return (
     <section aria-labelledby="trust-heading" className="bg-bone">
       <Container className="py-16 lg:py-24">
-        <p className="kicker text-body">How the work is run</p>
-        <h2 id="trust-heading" className="display mt-4 max-w-3xl text-[clamp(2.2rem,4.5vw,4rem)]">
-          How do you keep an integration from failing quietly?
+        <p className="kicker text-body">Practice</p>
+        <h2 id="trust-heading" className="display rise-in mt-4 max-w-xl text-[clamp(2.2rem,4.5vw,4rem)]">
+          How it is built
         </h2>
-        <ul className="mt-10 grid gap-8 md:grid-cols-2">
+        <ul className="mt-16 grid gap-x-10 gap-y-12 md:grid-cols-2">
           {trustPoints.map((point) => (
-            <li key={point.title} className="border-t border-stone pt-4">
-              <h3 className="text-xl font-medium tracking-tight">{point.title}</h3>
-              <p className="mt-3 max-w-xl text-base leading-relaxed text-body">{point.detail}</p>
+            <li key={point.title} className="rise-in border-t border-stone pt-5">
+              <h3 className="text-lg font-medium tracking-tight">{point.title}</h3>
+              <p className="mt-3 max-w-md text-base leading-relaxed text-body">{point.detail}</p>
             </li>
           ))}
         </ul>
 
-        <div className="mt-16">
-          <h3 className="display text-[clamp(1.8rem,3vw,2.8rem)]">Zapier vs iPaaS vs custom integration</h3>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-body">
-            Use the simplest tool that holds the job. If Zapier or a built-in connector is enough, we will tell you.
-          </p>
+        <div className="mt-24">
+          <h3 className="text-2xl font-medium tracking-tight">Zapier, iPaaS, or custom</h3>
           <div className="mt-6 overflow-x-auto">
             <table className="w-full min-w-[760px] border-t border-stone text-left text-sm leading-relaxed">
               <caption className="sr-only">

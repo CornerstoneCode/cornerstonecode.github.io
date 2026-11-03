@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { Breadcrumb } from "@/components/breadcrumb";
 import { CtaLink, TextLink } from "@/components/brief-link";
-import { EverydayProblems } from "@/components/connect/everyday-problems";
-import { HubDiagram } from "@/components/connect/hub-diagram";
+import { Capabilities } from "@/components/connect/capabilities";
+import { HeroVisual } from "@/components/connect/hero-visual";
 import { PricingSection } from "@/components/connect/pricing-section";
 import { ProblemSections } from "@/components/connect/problem-sections";
 import { TrustSection } from "@/components/connect/trust-section";
@@ -11,7 +11,7 @@ import { Container } from "@/components/container";
 import { EngagementPath } from "@/components/engagement-path";
 import { FaqList } from "@/components/faq-list";
 import { JsonLd } from "@/components/json-ld";
-import { connectFaqs, CONNECT_DEFINITION, CONNECT_H1, CONNECT_SUBHEAD } from "@/lib/connect";
+import { connectFaqs, CONNECT_DEFINITION, CONNECT_H1 } from "@/lib/connect";
 import { connectJsonLd } from "@/lib/json-ld";
 import { getOffer } from "@/lib/offers";
 import { CONTENT_UPDATED, formatContentDate, LOCATION } from "@/lib/site";
@@ -37,9 +37,9 @@ export function ConnectPage() {
             <h1 id="connect-heading" className="display mt-4 text-[clamp(2.5rem,5.2vw,4.75rem)]">
               {CONNECT_H1}
             </h1>
-            <p className="mt-6 max-w-xl border-l-2 border-amber pl-4 text-lg leading-relaxed text-bone/95">{CONNECT_DEFINITION}</p>
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-bone/85">{CONNECT_SUBHEAD}</p>
-            <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+            <p className="mt-8 max-w-xl border-l border-amber pl-4 text-lg leading-relaxed text-bone/95">{CONNECT_DEFINITION}</p>
+            <p className="kicker mt-8 text-bone/60">Senior US-based developers · Competitive rates</p>
+            <div className="mt-10 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
               <CtaLink href="/contact">Get a quote</CtaLink>
               <TextLink href="#how-we-work" tone="light">
                 How it works
@@ -52,12 +52,12 @@ export function ConnectPage() {
             </p>
           </div>
           <div className="lg:col-span-6">
-            <HubDiagram />
+            <HeroVisual />
           </div>
         </Container>
       </section>
 
-      <EverydayProblems />
+      <Capabilities />
       <ProblemSections />
       <EngagementPath />
       <PricingSection />
@@ -69,7 +69,7 @@ export function ConnectPage() {
           <div className="col-span-12 lg:col-span-4">
             <p className="kicker text-body">Connect</p>
             <h2 id="faq-heading" className="display mt-4 text-[clamp(2.2rem,4vw,3.5rem)]">
-              Questions buyers ask before an integration
+              Questions
             </h2>
             <p className="mt-5 text-base leading-relaxed text-body">
               <time dateTime={CONTENT_UPDATED}>Last updated {updated}</time>
@@ -103,12 +103,9 @@ export function ConnectPage() {
 
       <section className="bg-amber text-ink" aria-labelledby="close-heading">
         <Container className="py-16 lg:py-24">
-          <h2 id="close-heading" className="display max-w-4xl text-[clamp(2.4rem,5vw,4.5rem)]">
-            Bring the systems that do not share a record.
+          <h2 id="close-heading" className="display max-w-3xl text-[clamp(2.4rem,5vw,4.5rem)]">
+            Get a quote.
           </h2>
-          <p className="mt-5 max-w-xl text-lg leading-relaxed">
-            Thirty minutes with Mike. If a fixed-scope first step is the right move, you will leave the call knowing which one.
-          </p>
           <div className="mt-8">
             <CtaLink href="/contact" tone="ink">
               Get a quote

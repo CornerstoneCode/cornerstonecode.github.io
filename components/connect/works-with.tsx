@@ -8,8 +8,8 @@ export function WorksWith() {
         <h2 id="works-with-heading" className="text-2xl font-medium tracking-tight">
           Works with what you already run
         </h2>
-        <p className="mt-3 max-w-2xl text-base leading-relaxed text-body">
-          If it has an API, a database, or a file export, we can connect it. A few names, as examples:
+        <p className="mt-4 max-w-xl text-base leading-relaxed text-body">
+          If it has an API, a database, or a file export, we can connect it.
         </p>
         <ul className="mt-8 max-w-3xl border-t border-stone">
           {systemCategories.map((category) => (
