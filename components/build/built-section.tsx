@@ -9,7 +9,7 @@ export function BuiltSection() {
         <h2 id="built-heading" className="display rise-in mt-4 max-w-3xl text-[clamp(2.2rem,4.5vw,4rem)]">
           How it is built
         </h2>
-        <p className="mt-6 max-w-xl text-lg leading-relaxed text-body">Mike Gotfryd scopes the work and builds it.</p>
+        <p className="mt-6 max-w-xl text-lg leading-relaxed text-body">Scoped and built by the same person.</p>
         <ul className="mt-16 grid gap-x-12 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
           {buildPractices.map((item) => (
             <li key={item.title} className="rise-in border-t border-stone pt-5">

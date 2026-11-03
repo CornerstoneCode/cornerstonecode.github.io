@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { BuildPage } from "@/components/build-page";
-import { LivingHero } from "@/components/build/living-hero";
 import { ConnectPage } from "@/components/connect-page";
 import { PillarPage } from "@/components/pillar-page";
 import { BUILD_META_DESCRIPTION, BUILD_TITLE } from "@/lib/build";
@@ -56,7 +55,7 @@ export default async function PillarRoute({ params }: PillarRouteProps) {
     notFound();
   }
   if (pillar.slug === "build") {
-    return <BuildPage hero={<LivingHero />} />;
+    return <BuildPage />;
   }
   if (pillar.slug === "connect") {
     return <ConnectPage />;

@@ -5,90 +5,108 @@ export const BUILD_TITLE =
   "Custom Software Development | Birmingham, AL & Remote | CornerstoneCode";
 
 export const BUILD_META_DESCRIPTION =
-  "Custom web, desktop, and mobile software: internal tools, APIs, and AI features. Senior US developers. Birmingham, AL and remote. Fixed quote after a free call.";
+  "Custom web, desktop, and mobile software a company owns. Senior US developers. Birmingham, AL and remote. Fixed quote after a free call.";
 
 /** A sentence answer engines can quote. */
 export const BUILD_DEFINITION =
-  "CornerstoneCode designs and builds software a company owns: web, desktop, and mobile applications, the APIs behind them, and AI features inside the product.";
+  "CornerstoneCode builds software a company owns: web, desktop, and mobile applications, the APIs behind them, and AI features inside the product.";
 
 export const BUILD_H1 = "We build custom software for your business.";
+
+export const BUILD_LINE = "Any platform, any device. You own it.";
 
 export const BUILD_SUBHEAD =
   "Web, desktop, and mobile applications, internal tools, APIs, and AI features inside the product. Senior US-based developers, at competitive rates.";
 
 export const BUILD_VISUAL_TEXT =
-  "Decorative field of amber light on black. Loose filaments gather into the outline of a custom application: a frame, a navigation rail, panels, and one line of flow. Not a live product.";
+  "A sample operations app on a desktop monitor, a tablet, and a phone, with glass labels for web, mobile, desktop, and APIs. Sample job names and statuses, not company metrics.";
 
-export const COMPILER_VISUAL_TEXT =
-  "Decorative field of amber characters on black. Near the pointer they line up, then gather into a dark core edged in amber light. Not a live product.";
-
-export const buildCapabilities = [
+export const buildComparison = [
   {
-    title: "Web apps",
-    detail: "The product in the browser: accounts, workflows, and the data behind them.",
+    topic: "Fits the workflow",
+    buy: "The team adapts to the product.",
+    build: "The software follows the work.",
   },
   {
-    title: "Internal tools and portals",
-    detail: "Software for the people who run the work, and a door for customers or partners.",
+    topic: "Ownership",
+    buy: "The vendor holds the system.",
+    build: "You own the software and the data.",
   },
   {
-    title: "Mobile apps",
-    detail: "iOS and Android, for the field and for the customer.",
+    topic: "Licenses",
+    buy: "A fee for every seat.",
+    build: "No per-seat license that grows with headcount.",
   },
   {
-    title: "Desktop apps",
-    detail: "Software on the machine, for a workstation that stays open.",
+    topic: "The systems you already run",
+    buy: "The connections the vendor offers.",
+    build: "Wired to the systems you already use.",
   },
   {
-    title: "APIs and backends",
-    detail: "Auth, data, and a contract other software can call.",
+    topic: "Advantage",
+    buy: "A competitor can subscribe.",
+    build: "A competitor cannot buy the same system.",
   },
   {
-    title: "AI features built in",
-    detail: "Search, drafting, and assistants inside the product. A person approves a change.",
+    topic: "Roadmap",
+    buy: "Set by the vendor.",
+    build: "Set by you.",
+  },
+  {
+    topic: "When the business changes",
+    buy: "You wait on their release.",
+    build: "The software changes with the work.",
   },
 ] as const;
 
+export const whyBuild = [
+  "The software fits the work.",
+  "You own the code and the data.",
+  "The price does not grow with every seat.",
+  "The next change is yours to schedule.",
+] as const;
+
+export const platforms = [
+  { title: "Web apps", frame: "web" },
+  { title: "iOS and Android", frame: "phone" },
+  { title: "Desktop", frame: "desktop" },
+  { title: "Internal tools", frame: "portal" },
+  { title: "APIs", frame: "api" },
+  { title: "AI in the product", frame: "ai" },
+] as const;
+
 export const buildPractices = [
-  {
-    title: "Modern stacks",
-    detail: "Typed code, a current framework, and a backend chosen for the product.",
-  },
-  {
-    title: "Security",
-    detail: "Least-privilege access. Secrets stay out of the code. A review before release.",
-  },
-  {
-    title: "Testing",
-    detail: "Automated checks on the paths people use, run on every change.",
-  },
-  {
-    title: "Accessibility",
-    detail: "Keyboard, contrast, labels, and names, treated as part of the build.",
-  },
-  {
-    title: "Documentation",
-    detail: "A written account of how it runs, so the next change has a map.",
-  },
-  {
-    title: "You own the code",
-    detail: "The repository, the design, and the notes are yours.",
-  },
+  { title: "Modern stacks", detail: "Typed code and a current framework." },
+  { title: "Security", detail: "Least-privilege access. Secrets stay out of the code." },
+  { title: "Testing", detail: "Automated checks on the paths people use." },
+  { title: "Accessibility", detail: "Keyboard, contrast, labels, and names." },
+  { title: "Documentation", detail: "A written account of how it runs." },
+  { title: "You own the code", detail: "The repository, the design, and the notes." },
 ] as const;
 
 export const buildCostDrivers = [
   "Which surfaces are in the first release: web, desktop, mobile",
   "How much of the product that release includes",
-  "APIs, data, and other systems it has to reach",
-  "Interface design, from the flows to a clickable prototype",
+  "The systems it has to reach",
+  "Interface design, through a clickable prototype",
   "Security, testing, and accessibility in the scope",
 ] as const;
 
 export const buildFaqs: readonly Faq[] = [
   {
+    question: "Why build software instead of buying it?",
+    answer:
+      "Off-the-shelf software fits a general workflow and charges per seat. Custom software fits your workflow. You own the code and the data, and a competitor cannot subscribe to the same system. The roadmap is yours.",
+  },
+  {
+    question: "When is buying software the better choice?",
+    answer:
+      "Buying is the better choice for commodity needs the whole market shares, such as email and payroll. Custom software is for the workflow that is specific to the business.",
+  },
+  {
     question: "What custom software do you build?",
     answer:
-      "Web apps, desktop apps, and mobile apps, plus internal tools, portals, APIs, and AI features inside the product. The first release is software people can use. You own the code.",
+      "Web apps, desktop apps, and iOS and Android apps, plus internal tools, portals, APIs, and AI features inside the product. You own the code.",
   },
   {
     question: "How long does a custom software project take?",
@@ -96,31 +114,21 @@ export const buildFaqs: readonly Faq[] = [
   },
   {
     question: "What drives the cost of a custom build?",
-    answer: `Which of web, desktop, and mobile are in the first release, how much of the product that release includes, the APIs and data it has to reach, the depth of the interface, and the security, testing, and accessibility in the scope. The work is senior and US-based, at competitive rates. A free call, then a fixed written quote. ${FEE_CREDIT}`,
-  },
-  {
-    question: "Do you design the interface as well as the software?",
-    answer:
-      "Yes. Flows and screens are part of the engagement. A Build Blueprint includes a clickable prototype of the main flows before the build is quoted.",
+    answer: `Which of web, desktop, and mobile are in the first release, how much of the product that release includes, the systems it has to reach, the depth of the interface, and the security, testing, and accessibility in the scope. The work is senior and US-based, at competitive rates. A free call, then a fixed written quote. ${FEE_CREDIT}`,
   },
   {
     question: "Who owns the code?",
     answer:
-      "You do. You also own the design and the documentation. A retainer afterward does not change that. We do not keep a license that stops you from moving it.",
-  },
-  {
-    question: "How do you handle security, testing, and accessibility?",
-    answer:
-      "Security is least-privilege access, secrets out of the code, and a review before release. Testing is automated checks on the paths people use, run on every change. Accessibility is keyboard access, contrast, labels, and names, included in the build rather than added at the end.",
+      "You do. You also own the design and the documentation. A retainer afterward does not change that.",
   },
   {
     question: "Can you build AI into the product?",
     answer:
-      "Yes. Search, drafting, and assistants can sit inside the software, with a written boundary: what the model may read, what it may propose, and what a person must approve. The approval is logged. Your data is not used to train a public model.",
+      "Yes. Search, drafting, and assistants can sit inside the software. A person approves a change, and the approval is logged. Your data is not used to train a public model.",
   },
   {
     question: "What happens after the first release?",
     answer:
-      "You can stop, with the software and the documentation. Or a monthly retainer covers hosting, maintenance, and the next change. CornerstoneCode is based in Birmingham, Alabama, and we work nationwide and remote. Either way you own the code.",
+      "You can stop, with the software and the documentation. Or a monthly retainer covers hosting, maintenance, and the next change. CornerstoneCode is based in Birmingham, Alabama, and works nationwide and remote.",
   },
 ];

@@ -1,15 +1,16 @@
-import type { ReactNode } from "react";
 import Link from "next/link";
-import { Capabilities } from "@/components/build/capabilities";
+import { BuildVsBuy } from "@/components/build/build-vs-buy";
 import { BuiltSection } from "@/components/build/built-section";
+import { PlatformShowcase } from "@/components/build/platform-showcase";
 import { PricingSection } from "@/components/build/pricing-section";
+import { ProductStage } from "@/components/build/product-stage";
 import { Breadcrumb } from "@/components/breadcrumb";
 import { CtaLink, TextLink } from "@/components/brief-link";
 import { Container } from "@/components/container";
 import { EngagementPath } from "@/components/engagement-path";
 import { FaqList } from "@/components/faq-list";
 import { JsonLd } from "@/components/json-ld";
-import { BUILD_DEFINITION, BUILD_H1, buildFaqs } from "@/lib/build";
+import { BUILD_H1, BUILD_LINE, BUILD_VISUAL_TEXT, buildFaqs } from "@/lib/build";
 import { buildJsonLd } from "@/lib/json-ld";
 import { getOffer } from "@/lib/offers";
 import { CONTENT_UPDATED, formatContentDate, LOCATION } from "@/lib/site";
@@ -19,46 +20,50 @@ const crumbs = [
   { name: "Build", path: "/build" },
 ];
 
-export function BuildPage({ hero, indexed = true }: { hero: ReactNode; indexed?: boolean }) {
+export function BuildPage() {
   const offer = getOffer("build-blueprint");
   const updated = formatContentDate();
 
   return (
     <>
-      {indexed ? <JsonLd data={buildJsonLd(buildFaqs, offer)} /> : null}
+      <JsonLd data={buildJsonLd(buildFaqs, offer)} />
 
-      <section id="build-hero" className="on-ink relative h-[165vh] bg-ink text-bone" aria-labelledby="build-heading">
-        <div className="sticky top-0 h-svh overflow-hidden">
-          {hero}
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-ink via-ink/90 via-[72%] to-transparent md:via-ink/68 md:via-[28%] md:to-[60%]" />
-          <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-ink/80 to-transparent" />
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-36 bg-gradient-to-b from-transparent to-ink" />
-          <Container className="relative z-10 flex h-full items-center pt-24 pb-12">
-          <div className="max-w-xl lg:max-w-[32rem]">
+      <section id="build-hero" className="on-ink bg-ink text-bone" aria-labelledby="build-heading">
+        <Container className="grid items-center gap-12 py-28 lg:min-h-svh lg:grid-cols-12 lg:py-24">
+          <div className="relative z-10 bg-ink lg:col-span-5">
             <Breadcrumb items={crumbs} tone="light" />
             <p className="kicker mt-8 text-bone/80">01 — Build</p>
-            <h1 id="build-heading" className="display mt-4 text-[clamp(2.5rem,5vw,4.5rem)]">
+            <h1 id="build-heading" className="display mt-4 text-[clamp(2.6rem,4.6vw,4.25rem)]">
               {BUILD_H1}
             </h1>
-            <p className="mt-8 max-w-xl border-l border-amber pl-4 text-lg leading-relaxed text-bone/95">{BUILD_DEFINITION}</p>
-            <p className="kicker mt-8 text-bone/80">Senior US-based developers · Competitive rates</p>
+            <p className="mt-8 max-w-md border-l border-amber pl-4 text-lg leading-relaxed text-bone">{BUILD_LINE}</p>
+            <p className="kicker mt-8 text-bone/75">Senior US-based developers · Competitive rates</p>
             <div className="mt-10 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
               <CtaLink href="/contact">Get a quote</CtaLink>
-              <TextLink href="#how-we-work" tone="light">
-                How it works
+              <TextLink href="#build-vs-buy" tone="light">
+                Build vs buy
               </TextLink>
             </div>
-            <p className="kicker mt-8 text-bone/80">
+            <p className="kicker mt-8 text-bone/60">
               <time dateTime={CONTENT_UPDATED}>Last updated {updated}</time>
               <span aria-hidden="true"> · </span>
               {LOCATION} · Nationwide and remote
             </p>
           </div>
-          </Container>
-        </div>
+          <div className="lg:col-span-7" aria-hidden="true">
+            <div className="hidden lg:block">
+              <ProductStage />
+            </div>
+            <div className="lg:hidden">
+              <ProductStage compact />
+            </div>
+          </div>
+        </Container>
+        <p className="sr-only">{BUILD_VISUAL_TEXT}</p>
       </section>
 
-      <Capabilities />
+      <BuildVsBuy />
+      <PlatformShowcase />
       <EngagementPath />
       <BuiltSection />
       <PricingSection />

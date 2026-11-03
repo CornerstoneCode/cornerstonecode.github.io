@@ -19,8 +19,8 @@ const aiCrawlers = [
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
-      { userAgent: "*", allow: "/", disallow: "/build/compiler" },
-      ...aiCrawlers.map((userAgent) => ({ userAgent, allow: "/", disallow: "/build/compiler" })),
+      { userAgent: "*", allow: "/" },
+      ...aiCrawlers.map((userAgent) => ({ userAgent, allow: "/" })),
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,
     host: SITE_URL,
