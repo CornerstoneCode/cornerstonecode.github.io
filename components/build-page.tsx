@@ -27,14 +27,14 @@ export function BuildPage() {
     <>
       <JsonLd data={buildJsonLd(buildFaqs, offer)} />
 
-      <section id="build-hero" className="on-ink relative overflow-hidden bg-ink text-bone" aria-labelledby="build-heading">
-        <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-[58%] lg:block" aria-hidden="true">
-          <div className="absolute inset-0 [mask-image:linear-gradient(90deg,transparent,black_18%)]">
+      <section id="build-hero" className="on-ink relative min-h-svh overflow-hidden bg-ink text-bone" aria-labelledby="build-heading">
+        <div className="pointer-events-none absolute inset-x-0 top-16 bottom-0 hidden lg:block" aria-hidden="true">
+          <div className="absolute inset-0 [mask-image:linear-gradient(90deg,transparent_0%,transparent_34%,black_58%,black_100%)]">
             <CornerstoneFilm />
           </div>
         </div>
         <Container className="relative z-10 grid items-center lg:min-h-svh lg:grid-cols-12">
-          <div className="bg-ink py-28 lg:col-span-5 lg:py-24">
+          <div className="py-28 lg:col-span-5 lg:py-24">
             <Breadcrumb items={crumbs} tone="light" />
             <p className="mt-8 font-mono text-[12px] tracking-[0.1em] text-bone/70 uppercase">01 / Build · Custom software</p>
             <h1 id="build-heading" className="mt-5 font-[family-name:var(--font-display)] text-[clamp(2.5rem,4.4vw,4.15rem)] leading-[0.94] font-medium tracking-[-0.04em] text-bone">
