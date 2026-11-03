@@ -26,7 +26,7 @@ export const HERO_SUBLINE =
   "Founder-led in Birmingham: the person who designs the system is the person who builds it.";
 
 export const SITE_DESCRIPTION =
-  "Birmingham, Alabama consultancy for clients nationwide and remote. We build custom software, connect the SaaS you already run, modernize aging applications, and put AI to work with a senior engineer on the job.";
+  "Birmingham, Alabama consultancy for clients nationwide and remote. We build custom software, connect the systems you already run, modernize aging applications, and put AI to work with a senior engineer on the job.";
 
 export const SUPPORT_NOTE =
   "After a release, a monthly retainer covers hosting and maintenance, or managed care for an integration.";
@@ -69,7 +69,17 @@ export function isDarkHero(pathname: string): boolean {
   return darkHeroPaths.has(pathname);
 }
 
-export const CONTENT_UPDATED = "2026-11-02";
+export const CONTENT_UPDATED = "2026-11-03";
+
+export function formatContentDate(iso: string = CONTENT_UPDATED): string {
+  const [year, month, day] = iso.split("-").map(Number);
+  return new Intl.DateTimeFormat("en-US", {
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(Date.UTC(year ?? 2026, (month ?? 1) - 1, day ?? 1)));
+}
 
 export type EngagementStep = {
   title: string;

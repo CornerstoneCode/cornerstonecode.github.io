@@ -2,8 +2,6 @@ import { BriefLink, TextLink } from "@/components/brief-link";
 import { Container } from "@/components/container";
 import { DataFlow } from "@/components/data-flow";
 
-const tools = ["QuickBooks", "Shopify", "HubSpot", "Stripe", "Salesforce"] as const;
-
 export function SmallBusinessConnect() {
   return (
     <section aria-labelledby="small-business-heading" className="on-ink bg-ink text-bone">
@@ -13,16 +11,9 @@ export function SmallBusinessConnect() {
           No in-house developer required.
         </h2>
         <p className="mt-5 max-w-xl text-lg leading-relaxed text-bone/85">
-          Hire CornerstoneCode to connect the SaaS you already pay for, so the same record stops getting typed twice.
+          Hire CornerstoneCode to connect the systems you already run, so the same record stops getting typed twice.
         </p>
         <DataFlow />
-        <ul className="mt-8 flex flex-wrap gap-2">
-          {tools.map((tool) => (
-            <li key={tool} className="border border-bone/25 px-3 py-2 text-sm">
-              {tool}
-            </li>
-          ))}
-        </ul>
         <p className="mt-8 max-w-xl text-base leading-relaxed text-bone/80">
           The quote depends on which systems are in the job. You get a fixed quote after a free call.
         </p>
@@ -44,20 +35,14 @@ export function SmallBusinessTeaser() {
         <div className="lg:col-span-7">
           <p className="kicker text-body">Small business</p>
           <h2 id="small-teaser-heading" className="display mt-4 max-w-xl text-[clamp(2rem,4vw,3.5rem)]">
-            No in-house developer. The tools are already paid for.
+            No in-house developer. The systems are already in the business.
           </h2>
           <p className="mt-4 max-w-xl text-lg leading-relaxed text-body">
-            We connect them so nobody re-keys the same order. The quote depends on the systems. You get a fixed number after a free call.
+            We connect them so nobody re-keys the same record. The quote depends on the systems. You get a fixed quote after a free call.
           </p>
         </div>
         <div className="lg:col-span-5">
-          <ul className="flex flex-wrap gap-2">
-            {tools.map((tool) => (
-              <li key={tool} className="border border-stone bg-bone px-3 py-2 text-sm text-ink">
-                {tool}
-              </li>
-            ))}
-          </ul>
+          <p className="text-base leading-relaxed text-body">SaaS, ERP, custom apps, databases, files and SFTP.</p>
           <div className="mt-6">
             <TextLink href="/connect">See Connect</TextLink>
           </div>

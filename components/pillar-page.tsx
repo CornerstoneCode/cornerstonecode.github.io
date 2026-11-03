@@ -9,8 +9,6 @@ import { FaqList } from "@/components/faq-list";
 import { JsonLd } from "@/components/json-ld";
 import { MediaLoop } from "@/components/media-loop";
 import { OfferDetail } from "@/components/offer-card";
-import { PracticeValue } from "@/components/practice-value";
-import { SmallBusinessConnect } from "@/components/small-business";
 import { pageJsonLd } from "@/lib/json-ld";
 import { clips } from "@/lib/media";
 import { offerPath } from "@/lib/offers";
@@ -75,8 +73,6 @@ export function PillarPage({ pillar }: { pillar: Pillar }) {
           </ul>
         </Container>
       </section>
-
-      {pillar.slug === "connect" ? <SmallBusinessConnect /> : null}
 
       <section className="bg-amber text-ink" aria-labelledby="deliver-heading">
         <Container className="py-16 lg:py-24">
@@ -152,8 +148,6 @@ export function PillarPage({ pillar }: { pillar: Pillar }) {
       </section>
 
       <EngagementPath />
-
-      {pillar.slug === "connect" ? <PracticeValue /> : null}
 
       <section className="bg-bone" aria-labelledby="systems-heading">
         <Container className="py-16 lg:py-24">

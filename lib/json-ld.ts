@@ -1,3 +1,4 @@
+import { CONNECT_DEFINITION, CONNECT_TITLE } from "@/lib/connect";
 import type { Faq } from "@/lib/faqs";
 import { SHOW_PRICES, type Offer } from "@/lib/offers";
 import type { Pillar } from "@/lib/services";
@@ -5,6 +6,7 @@ import { pillarPath } from "@/lib/slugs";
 import {
   BIRMINGHAM_PATH,
   CONTACT_EMAIL,
+  CONTENT_UPDATED,
   LOCATION,
   METRO_CITIES,
   PRINCIPAL_NAME,
@@ -224,6 +226,42 @@ export function pageJsonLd({
   return {
     "@context": "https://schema.org",
     "@graph": graph,
+  };
+}
+
+const connectServiceTypes = ["System integration", "API integration", "AI integration"] as const;
+
+export function connectJsonLd(faqs: readonly Faq[], offer: Offer) {
+  const url = `${SITE_URL}/connect`;
+  const services = connectServiceTypes.map((serviceType, index) => {
+    const node: Record<string, unknown> = {
+      "@type": "Service",
+      "@id": `${url}#${serviceType.toLowerCase().replace(/\s+/g, "-")}`,
+      name: index === 0 ? CONNECT_TITLE : serviceType,
+      serviceType,
+      description: CONNECT_DEFINITION,
+      url,
+      provider: { "@id": orgId },
+      areaServed: areaServed(),
+      dateModified: CONTENT_UPDATED,
+    };
+    if (index === 0) {
+      node.offers = offerNode(offer);
+    }
+    return node;
+  });
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      organizationNode(),
+      breadcrumbNode([
+        { name: "Home", path: "/" },
+        { name: "Connect", path: "/connect" },
+      ]),
+      ...services,
+      faqPageNode(faqs, `${url}#faq`),
+    ],
   };
 }
 

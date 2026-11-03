@@ -1,3 +1,4 @@
+import { connectFaqs, CONNECT_H1, CONNECT_META_DESCRIPTION, CONNECT_SUBHEAD } from "@/lib/connect";
 import type { Faq } from "@/lib/faqs";
 import { FEE_CREDIT, getOffer, startingFeeSentence, type OfferSlug } from "@/lib/offers";
 import { pillarCode, pillarPath, pillarSlugs, type PillarSlug } from "@/lib/slugs";
@@ -147,99 +148,56 @@ export const pillars: readonly Pillar[] = [
   {
     slug: "connect",
     name: "Connect",
-    summary: "Two-way sync, workflows, validation, single sign-on, APIs, and MCP servers between the SaaS you already run.",
-    heroLine: "Sales, finance, and ops re-key the same order into three systems.",
-    subhead:
-      "We connect the products you already pay for. Records move both ways, workflows run with validation, and an API or an MCP server gives an agent a boundary it cannot cross.",
-    fit: "Mid-size companies",
-    seoTitle: "SaaS Integration, APIs, and MCP Servers",
-    metaDescription:
-      "Integrations between ERP, CRM, commerce, and accounting systems: two-way sync, workflows, SSO, APIs, and MCP servers. Start with a two-week Integration Audit.",
+    summary:
+      "System and API integrations, data sync, workflow automation, and AI on the software you already run: SaaS, ERP, custom apps, databases, files, and legacy systems.",
+    heroLine: CONNECT_H1,
+    subhead: CONNECT_SUBHEAD,
+    fit: "Companies whose systems do not share data",
+    seoTitle: "System and API integration",
+    metaDescription: CONNECT_META_DESCRIPTION,
     llmsLine:
-      "Enterprise integrations between SaaS products such as ERP, CRM, project management, HR and payroll, commerce, and accounting: two-way sync, workflows, validation, single sign-on, APIs, and MCP servers.",
+      "System and API integrations that move data between any business systems — SaaS, ERP, custom or homegrown apps, databases, legacy and on-prem software, files and SFTP, webhooks, and AI — with monitoring. Product names are examples, not a limit and not partnerships.",
     pains: [
-      "The same customer has three names, in the CRM, the ERP, and a spreadsheet.",
+      "The same record is typed into two systems, and the names do not match.",
       "A nightly export is the integration. Someone checks it in the morning.",
       "Reports disagree, so the meeting starts with which number is right.",
-      "An order is entered in the store, again in the ERP, and again for fulfillment.",
-      "An AI pilot stalled because the agent cannot see the system of record.",
+      "A Zapier or iPaaS flow broke, or the bill grew with the volume.",
+      "An AI pilot stalled because the model cannot see the system of record, or nobody will let it write.",
     ],
     deliverables: [
-      "Two-way sync between the systems you name",
-      "Automated workflows with validation before a record is written",
-      "Single sign-on",
-      "APIs with logging, so a failure is visible",
-      "MCP servers with an explicit boundary: what an agent may read, what it may change, and what it must leave alone",
-      "A fixed-price build plan when you start from an Integration Audit",
+      "Data sync between the systems you name, one way or both ways",
+      "Workflow automation with validation, and a person on the step that should stay manual",
+      "A custom API integration, or an API in front of a system that needs one",
+      "AI inside the systems you already use, with a person approving a change",
+      "A replacement for a brittle Zapier or iPaaS path, when a custom integration is the right tool",
+      "A connection to a legacy or on-prem system through its API, database, or file export",
     ],
     audiences: [
       {
-        name: "Mid-size companies",
-        detail: "The usual fit. Several products are already paid for, and people are the bridge between them.",
+        name: "Any company whose systems do not share data",
+        detail: "SaaS, ERP, a homegrown app, a database, a file drop, or an older system on a server you still run.",
       },
       {
-        name: "One painful pair",
-        detail: "Sometimes the whole engagement is the CRM and the ERP, or the store and the accounting system.",
+        name: "No in-house developer required",
+        detail: "The quote depends on the systems in the job. You get a fixed quote after a free call.",
       },
     ],
     offerSlugs: ["integration-audit"],
     systems: [
-      { label: "ERP", items: ["NetSuite", "Acumatica", "JD Edwards", "SAP"] },
-      { label: "CRM", items: ["Salesforce", "HubSpot"] },
-      { label: "Projects", items: ["Procore"] },
-      { label: "Commerce", items: ["Shopify", "BigCommerce"] },
-      { label: "Payments", items: ["Stripe"] },
-      { label: "Accounting", items: ["QuickBooks"] },
-      { label: "Identity and workplace", items: ["Microsoft 365", "Microsoft Entra"] },
-      { label: "Also in play", items: ["HR and payroll systems", "Project management tools"] },
       {
-        label: "How they connect",
-        items: ["Two-way sync", "Validation", "Single sign-on", "APIs", "MCP servers"],
+        label: "What we connect",
+        items: ["SaaS", "ERP", "Custom and homegrown apps", "Databases", "Legacy and on-prem systems", "Files and SFTP", "Webhooks", "AI"],
       },
     ],
-    faqs: [
-      {
-        question: "What does an Integration Audit cost, and how long does it take?",
-        answer: `An Integration Audit takes two weeks. ${startingFeeSentence("integration-audit")} ${FEE_CREDIT} You leave with a system map, the failure points, and a fixed price for the build.`,
-      },
-      {
-        question: "Which systems do you connect?",
-        answer:
-          "The products a company already runs: ERP, CRM, project management, HR and payroll, commerce, and accounting. Platforms we work with include Salesforce, HubSpot, NetSuite, Acumatica, JD Edwards, SAP, Procore, BigCommerce, Shopify, Microsoft 365, Microsoft Entra, and QuickBooks. A name is a capability, not a client.",
-      },
-      {
-        question: "What is an MCP server, and when do we need one?",
-        answer:
-          "MCP (Model Context Protocol) is a way for an AI agent to use a system you already run, inside a boundary you set. You need one when an agent should read or act in that system, and must not wander past it. Many Connect engagements are sync, workflows, and APIs only. The MCP server is added when an agent is actually in scope.",
-      },
-      {
-        question: "Can a small business hire you without an in-house developer?",
-        answer:
-          "Yes. Connect is often the SaaS a small company already pays for, such as QuickBooks, Shopify, HubSpot, Stripe, and Salesforce. The point is that people stop re-keying the same record. The quote depends on which systems are involved. You get a fixed quote after a free call.",
-      },
-      {
-        question: "Does every integration include an AI agent?",
-        answer:
-          "No. Most of the pain is double entry and reports nobody trusts. We fix that first. An agent comes after the systems agree, and only with an approval rule and a log.",
-      },
-      {
-        question: "Who does the work?",
-        answer: whoWorks,
-      },
-      {
-        question: "What happens after the integration is live?",
-        answer:
-          "A monthly retainer can watch the integration, fix what breaks, and take the next change. You can also take the logging and the runbook and run it yourself.",
-      },
-    ],
+    faqs: connectFaqs,
     related: ["ai", "modernize"],
     bridge: {
       title: "The hard part of an agent is the integration.",
-      body: "A model can draft a sentence. It cannot see the order, the invoice, or the employee record until those systems are connected, with a limit on what it may change. That limit is an API or an MCP server. The agent itself is on the AI page.",
+      body: "A model can draft a sentence. It cannot see the order, the invoice, or the employee record until those systems are connected, with a limit on what it may change. That limit is an API, with a person approving a write. The agent itself is on the AI page.",
       href: "/ai",
       label: "See AI",
     },
-    close: "Bring the two systems that disagree, or the spreadsheet that sits between them.",
+    close: "Bring the systems that do not share a record.",
   },
   {
     slug: "modernize",

@@ -18,7 +18,7 @@ export const homeFaqs: readonly Faq[] = [
   {
     question: "What software services do you offer?",
     answer:
-      "Five practices: Build for custom software, Connect for integrations between the SaaS you already run, Modernize for aging applications plus hosting and maintenance, Lead for fractional CTO and governed AI coding, and AI for agents and applied models, or for the decision not to build yet.",
+      "Five practices: Build for custom software, Connect for integrations between the systems you already run, Modernize for aging applications plus hosting and maintenance, Lead for fractional CTO and governed AI coding, and AI for agents and applied models, or for the decision not to build yet.",
   },
   {
     question: "How do you price a project?",
