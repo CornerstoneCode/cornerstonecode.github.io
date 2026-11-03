@@ -6,7 +6,15 @@ function oneLine(value: string) {
   return value.replace(/[\r\n]+/g, " ").trim();
 }
 
-export function BriefForm({ email, tone = "bone" }: { email: string; tone?: "bone" | "amber" }) {
+export function BriefForm({
+  email,
+  tone = "bone",
+  initialNeed = "",
+}: {
+  email: string;
+  tone?: "bone" | "amber";
+  initialNeed?: string;
+}) {
   const [status, setStatus] = useState("");
   const field = tone === "amber" ? "border-ink/20 bg-bone text-ink" : "border-stone bg-bone text-ink";
   const quiet = tone === "amber" ? "text-ink" : "text-body";
@@ -38,7 +46,7 @@ export function BriefForm({ email, tone = "bone" }: { email: string; tone?: "bon
         <label htmlFor="need" className="text-sm font-medium text-ink">
           What you need
         </label>
-        <textarea id="need" name="need" required rows={5} maxLength={5000} className={`mt-2 w-full border px-3 py-3 text-base leading-relaxed ${field}`} />
+        <textarea id="need" name="need" required rows={6} maxLength={5000} defaultValue={initialNeed} className={`mt-2 w-full border px-3 py-3 text-base leading-relaxed ${field}`} />
       </div>
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
         <button type="submit" className={`${tone === "amber" ? "btn-ink" : "btn-amber"} inline-flex min-h-11 items-center justify-center px-5 text-sm font-semibold`}>

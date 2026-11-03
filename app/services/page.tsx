@@ -17,7 +17,7 @@ const crumbs = [
 export const metadata = pageMetadata({
   title: "Software consulting services",
   description:
-    "Software consulting from Birmingham, Alabama: custom software, SaaS integration, legacy modernization and hosting, fractional CTO, and AI. Fixed-fee first steps. Nationwide.",
+    "Software consulting from Birmingham, Alabama: custom software, system and API integration, legacy modernization and hosting, fractional CTO, and AI. Fixed-fee first steps. Nationwide.",
   path: "/services",
 });
 

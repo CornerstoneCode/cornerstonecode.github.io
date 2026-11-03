@@ -193,6 +193,12 @@
     stroke-dasharray: 6 8;
     animation: flow 2.8s linear infinite;
   }
+
+  .hub-ring {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: hub-ring 3.2s var(--ease-out) infinite;
+  }
 }
 
 @keyframes reveal {
@@ -210,6 +216,17 @@
 @keyframes flow {
   to {
     stroke-dashoffset: -56;
+  }
+}
+
+@keyframes hub-ring {
+  0%,
+  100% {
+    stroke-opacity: 1;
+  }
+
+  50% {
+    stroke-opacity: 0.35;
   }
 }
 

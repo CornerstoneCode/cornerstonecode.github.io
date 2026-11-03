@@ -6,6 +6,7 @@ import { JsonLd } from "@/components/json-ld";
 import { pageJsonLd } from "@/lib/json-ld";
 import { cornerstoneStill } from "@/lib/media";
 import { pageMetadata } from "@/lib/metadata";
+import { briefPrefill, systemsFromParam } from "@/lib/quote";
 import { CONTACT_EMAIL, LOCATION, PRINCIPAL_NAME } from "@/lib/site";
 
 const crumbs = [
@@ -20,7 +21,17 @@ export const metadata = pageMetadata({
   path: "/contact",
 });
 
-export default function ContactPage() {
+type ContactPageProps = {
+  searchParams: Promise<{ intent?: string | string[]; system?: string | string[] }>;
+};
+
+function firstParam(value: string | string[] | undefined): string {
+  return Array.isArray(value) ? (value[0] ?? "") : (value ?? "");
+}
+
+export default async function ContactPage({ searchParams }: ContactPageProps) {
+  const params = await searchParams;
+  const initialNeed = briefPrefill(firstParam(params.intent), systemsFromParam(params.system));
   return (
     <>
       <JsonLd data={pageJsonLd({ crumbs })} />
@@ -60,7 +71,7 @@ export default function ContactPage() {
           </div>
           <div className="col-span-12 lg:col-span-6 lg:col-start-7">
             <h2 className="sr-only">Request the call</h2>
-            <BriefForm email={CONTACT_EMAIL} />
+            <BriefForm email={CONTACT_EMAIL} initialNeed={initialNeed} />
           </div>
         </Container>
       </section>
