@@ -1,243 +1,200 @@
-import { systemOutline } from "@/components/build/field-paths";
 import * as THREE from "three";
 import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
 import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
+import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
 
 export type FieldMode = "system" | "compiler";
 
-const INK = 0x14110f;
+const INK = 0x0c0a09;
 
-const VERT = /* glsl */ `
-uniform float uTime;
-uniform float uForm;
-uniform vec2 uView;
-uniform vec2 uPointer;
-uniform float uMode;
-uniform float uFit;
-uniform vec2 uGlyphGrid;
+type Vec = { x: number; y: number; z: number };
 
+function fade(t: number) {
+  return t * t * t * (t * (t * 6 - 15) + 10);
+}
+
+function hash2(ix: number, iy: number) {
+  const n = Math.sin(ix * 127.1 + iy * 311.7) * 43758.5453;
+  return n - Math.floor(n);
+}
+
+function noise2(x: number, y: number) {
+  const x0 = Math.floor(x);
+  const y0 = Math.floor(y);
+  const xf = x - x0;
+  const yf = y - y0;
+  const u = fade(xf);
+  const v = fade(yf);
+  const a = hash2(x0, y0);
+  const b = hash2(x0 + 1, y0);
+  const c = hash2(x0, y0 + 1);
+  const d = hash2(x0 + 1, y0 + 1);
+  return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
+}
+
+function curl(x: number, y: number) {
+  const e = 0.18;
+  const dx = (noise2(x, y + e) - noise2(x, y - e)) / (2 * e);
+  const dy = (noise2(x + e, y) - noise2(x - e, y)) / (2 * e);
+  return { x: dx, y: -dy };
+}
+
+function lerp(a: number, b: number, t: number) {
+  return a + (b - a) * t;
+}
+
+function smooth(t: number) {
+  const x = Math.min(1, Math.max(0, t));
+  return x * x * (3 - 2 * x);
+}
+
+function pushLine(out: Vec[], x1: number, y1: number, x2: number, y2: number, steps: number) {
+  for (let i = 0; i < steps; i += 1) {
+    const t = steps === 1 ? 0 : i / (steps - 1);
+    out.push({ x: lerp(x1, x2, t), y: lerp(y1, y2, t), z: 0 });
+  }
+}
+
+function pushArc(out: Vec[], cx: number, cy: number, radius: number, a0: number, a1: number, steps: number) {
+  for (let i = 0; i < steps; i += 1) {
+    const t = steps === 1 ? 0 : i / (steps - 1);
+    const a = lerp(a0, a1, t);
+    out.push({ x: cx + Math.cos(a) * radius, y: cy + Math.sin(a) * radius, z: 0 });
+  }
+}
+
+function roundRect(x: number, y: number, w: number, h: number, r: number): Vec[] {
+  const radius = Math.min(r, w / 2, h / 2);
+  const out: Vec[] = [];
+  pushLine(out, x + radius, y, x + w - radius, y, 18);
+  pushArc(out, x + w - radius, y + radius, radius, -Math.PI / 2, 0, 6);
+  pushLine(out, x + w, y + radius, x + w, y + h - radius, 22);
+  pushArc(out, x + w - radius, y + h - radius, radius, 0, Math.PI / 2, 6);
+  pushLine(out, x + w - radius, y + h, x + radius, y + h, 18);
+  pushArc(out, x + radius, y + h - radius, radius, Math.PI / 2, Math.PI, 6);
+  pushLine(out, x, y + h - radius, x, y + radius, 22);
+  pushArc(out, x + radius, y + radius, radius, Math.PI, Math.PI * 1.5, 6);
+  return out;
+}
+
+function cubic(x0: number, y0: number, x1: number, y1: number, x2: number, y2: number, x3: number, y3: number, steps: number): Vec[] {
+  const out: Vec[] = [];
+  for (let i = 0; i < steps; i += 1) {
+    const t = i / (steps - 1);
+    const u = 1 - t;
+    out.push({
+      x: u * u * u * x0 + 3 * u * u * t * x1 + 3 * u * t * t * x2 + t * t * t * x3,
+      y: u * u * u * y0 + 3 * u * u * t * y1 + 3 * u * t * t * y2 + t * t * t * y3,
+      z: 0.05,
+    });
+  }
+  return out;
+}
+
+function appPaths(): Vec[][] {
+  const frame = roundRect(-0.15, -1.85, 3.55, 3.7, 0.22);
+  const top = pushMany(0.35, 1.45, 3.05, 1.45, 16);
+  const nav = pushMany(0.28, -1.35, 0.28, 1.2, 20);
+  const marks = [1.05, 0.55, 0.05, -0.45, -0.95].flatMap((y) => pushMany(0.16, y, 0.46, y, 4));
+  const hero = roundRect(0.62, 0.15, 2.55, 1.15, 0.1);
+  const panelA = roundRect(0.62, -1.55, 1.15, 1.4, 0.1);
+  const panelB = roundRect(1.95, -1.55, 1.22, 1.4, 0.1);
+  const flow = cubic(2.4, 0.7, 2.9, 0.15, 2.2, -0.2, 2.55, -0.85, 28);
+  return [frame, top, nav, marks, hero, panelA, panelB, flow];
+}
+
+function pushMany(x1: number, y1: number, x2: number, y2: number, steps: number) {
+  const out: Vec[] = [];
+  pushLine(out, x1, y1, x2, y2, steps);
+  return out;
+}
+
+const PATH_SHIFT_X = 1.28;
+
+function sample(path: Vec[], t: number): Vec {
+  const wrapped = ((t % 1) + 1) % 1;
+  const index = wrapped * (path.length - 1);
+  const i = Math.floor(index);
+  const f = index - i;
+  const a = path[i] ?? path[0];
+  const b = path[Math.min(path.length - 1, i + 1)] ?? a;
+  return {
+    x: lerp(a?.x ?? 0, b?.x ?? 0, f) + PATH_SHIFT_X,
+    y: lerp(a?.y ?? 0, b?.y ?? 0, f),
+    z: lerp(a?.z ?? 0, b?.z ?? 0, f),
+  };
+}
+
+const RIBBON_VERT = `
+attribute vec4 color;
+varying vec4 vColor;
+void main() {
+  vColor = color;
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+}
+`;
+
+const RIBBON_FRAG = `
+varying vec4 vColor;
+void main() {
+  gl_FragColor = vColor;
+}
+`;
+
+const GLYPH_VERT = `
+attribute vec4 color;
+varying vec4 vColor;
 varying vec2 vUv;
-varying float vAlpha;
-varying float vHeat;
-varying float vGlyph;
-varying float vMode;
-
-vec3 mod289(vec3 x){return x-floor(x*(1.0/289.0))*289.0;}
-vec4 mod289(vec4 x){return x-floor(x*(1.0/289.0))*289.0;}
-vec4 permute(vec4 x){return mod289(((x*34.0)+1.0)*x);}
-vec4 taylorInvSqrt(vec4 r){return 1.79284291400159-0.85373472095314*r;}
-float snoise(vec3 v){
-  const vec2 C=vec2(1.0/6.0,1.0/3.0);
-  const vec4 D=vec4(0.0,0.5,1.0,2.0);
-  vec3 i=floor(v+dot(v,C.yyy));
-  vec3 x0=v-i+dot(i,C.xxx);
-  vec3 g=step(x0.yzx,x0.xyz);
-  vec3 l=1.0-g;
-  vec3 i1=min(g.xyz,l.zxy);
-  vec3 i2=max(g.xyz,l.zxy);
-  vec3 x1=x0-i1+C.xxx;
-  vec3 x2=x0-i2+C.yyy;
-  vec3 x3=x0-D.yyy;
-  i=mod289(i);
-  vec4 p=permute(permute(permute(i.z+vec4(0.0,i1.z,i2.z,1.0))+i.y+vec4(0.0,i1.y,i2.y,1.0))+i.x+vec4(0.0,i1.x,i2.x,1.0));
-  float n_=0.142857142857;
-  vec3 ns=n_*D.wyz-D.xzx;
-  vec4 j=p-49.0*floor(p*ns.z*ns.z);
-  vec4 x_=floor(j*ns.z);
-  vec4 y_=floor(j-7.0*x_);
-  vec4 x=x_*ns.x+ns.yyyy;
-  vec4 y=y_*ns.x+ns.yyyy;
-  vec4 h=1.0-abs(x)-abs(y);
-  vec4 b0=vec4(x.xy,y.xy);
-  vec4 b1=vec4(x.zw,y.zw);
-  vec4 s0=floor(b0)*2.0+1.0;
-  vec4 s1=floor(b1)*2.0+1.0;
-  vec4 sh=-step(h,vec4(0.0));
-  vec4 a0=b0.xzyw+s0.xzyw*sh.xxyy;
-  vec4 a1=b1.xzyw+s1.xzyw*sh.zzww;
-  vec3 p0=vec3(a0.xy,h.x);
-  vec3 p1=vec3(a0.zw,h.y);
-  vec3 p2=vec3(a1.xy,h.z);
-  vec3 p3=vec3(a1.zw,h.w);
-  vec4 norm=taylorInvSqrt(vec4(dot(p0,p0),dot(p1,p1),dot(p2,p2),dot(p3,p3)));
-  p0*=norm.x; p1*=norm.y; p2*=norm.z; p3*=norm.w;
-  vec4 m=max(0.6-vec4(dot(x0,x0),dot(x1,x1),dot(x2,x2),dot(x3,x3)),0.0);
-  m=m*m;
-  return 42.0*dot(m*m,vec4(dot(p0,x0),dot(p1,x1),dot(p2,x2),dot(p3,x3)));
-}
-vec3 curl(vec3 p){
-  float e=0.12;
-  float n1=snoise(p+vec3(0.0,e,0.0));
-  float n2=snoise(p-vec3(0.0,e,0.0));
-  float a=(n1-n2)/(2.0*e);
-  n1=snoise(p+vec3(0.0,0.0,e));
-  n2=snoise(p-vec3(0.0,0.0,e));
-  float b=(n1-n2)/(2.0*e);
-  n1=snoise(p+vec3(e,0.0,0.0));
-  n2=snoise(p-vec3(e,0.0,0.0));
-  float c=(n1-n2)/(2.0*e);
-  return vec3(b-a,c-b,a-c);
-}
-
-vec2 outlinePoint(float id){
-  float part=mod(floor(id/480.0), 7.0);
-  float t=fract(id/480.0);
-  if(part<1.0){
-    float p=fract(t)*4.0;
-    if(p<1.0) return vec2(mix(0.02,0.98,p), 0.04);
-    if(p<2.0) return vec2(0.98, mix(0.04,0.96,p-1.0));
-    if(p<3.0) return vec2(mix(0.98,0.02,p-2.0), 0.96);
-    return vec2(0.02, mix(0.96,0.04,p-3.0));
-  }
-  if(part<2.0) return vec2(0.12, mix(0.12,0.88,t));
-  if(part<3.0) return vec2(mix(0.24,0.94,t), 0.16);
-  if(part<4.0){
-    float p=t*4.0;
-    if(p<1.0) return vec2(mix(0.24,0.94,p), 0.26);
-    if(p<2.0) return vec2(0.94, mix(0.26,0.56,p-1.0));
-    if(p<3.0) return vec2(mix(0.94,0.24,p-2.0), 0.56);
-    return vec2(0.24, mix(0.56,0.26,p-3.0));
-  }
-  if(part<5.0) return vec2(mix(0.3,0.72,t), 0.34+mod(id,3.0)*0.055);
-  if(part<6.0){
-    float p=t*2.0;
-    if(p<1.0) return vec2(mix(0.24,0.56,p), 0.66+mod(floor(id),2.0)*0.22);
-    return vec2(mix(0.6,0.94,p-1.0), 0.72);
-  }
-  return vec2(0.74+sin(t*3.14159)*0.1, mix(0.34,0.82,t));
-}
-
-void main(){
-  float id=float(gl_InstanceID);
-  float seed=fract(sin(id*12.9898)*43758.5453);
-  vMode=uMode;
-  vGlyph=mod(id, 32.0);
-  vec2 view=max(uView, vec2(0.001));
-  float ang=id*0.618033;
-  vec2 looseN=vec2(fract(sin(id*91.7)*41.3), sin(ang)*0.5+0.5);
-  looseN+=0.04*vec2(sin(uTime*0.45+seed*6.28318), cos(uTime*0.32+seed*4.2));
-  vec2 pointerN=clamp(vec2(uPointer.x/view.x*0.5+0.5, uPointer.y/view.y*0.5+0.5), vec2(0.0), vec2(1.0));
-  vec2 delta=looseN-pointerN;
-  float dist=length(delta);
-  float influence=smoothstep(0.45, 0.05, dist);
-  looseN+=vec2(-delta.y, delta.x)*influence*0.18;
-  vec2 shapedN=outlinePoint(id);
-  vec3 loose=vec3(view.x*mix(uFit, 0.94, looseN.x), view.y*mix(0.75, -0.75, looseN.y), 0.0);
-  vec3 shaped=vec3(view.x*mix(uFit, 0.94, shapedN.x), view.y*mix(0.72, -0.72, shapedN.y), 0.0);
-  float cols=max(uGlyphGrid.x, 1.0);
-  float rowsG=max(uGlyphGrid.y, 1.0);
-  vec3 linePos=vec3(uPointer.x+(mod(id, cols)-cols*0.5)*0.055, uPointer.y+(mod(floor(id/cols), rowsG)-rowsG*0.5)*0.1, 0.0);
-  vec3 corePos=vec3(view.x*0.32, (fract(id*0.017)-0.5)*view.y*1.35, 0.0);
-  vec3 posed=uMode<0.5
-    ? mix(loose, shaped, uForm)
-    : mix(mix(loose, linePos, influence*(1.0-uForm)), corePos, uForm);
-  vec3 world=posed+vec3(position.x*2.2, position.y*0.55, 0.0)*0.02;
-  vAlpha=0.72;
-  vHeat=0.7;
-  vUv=uv;
-  gl_Position=projectionMatrix*viewMatrix*vec4(world, 1.0);
+void main() {
+  vColor = color;
+  vUv = uv;
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
 }
 `;
 
-const FRAG = /* glsl */ `
-uniform sampler2D uGlyphs;
-uniform vec2 uGlyphAtlas;
+const GLYPH_FRAG = `
+uniform sampler2D uMap;
+varying vec4 vColor;
 varying vec2 vUv;
-varying float vAlpha;
-varying float vHeat;
-varying float vGlyph;
-varying float vMode;
-
-void main(){
-  vec3 amber=vec3(0.851, 0.537, 0.231);
-  vec3 hot=vec3(0.98, 0.91, 0.78);
-  if(vMode<0.5){
-    float across=1.0-smoothstep(0.2, 0.5, abs(vUv.y-0.5));
-    float along=1.0-smoothstep(0.35, 0.5, abs(vUv.x-0.5));
-    float glow=across*along;
-    vec3 col=amber*glow*vAlpha*0.9;
-    gl_FragColor=vec4(col, glow*vAlpha);
-    return;
-  }
-  float cols=uGlyphAtlas.x;
-  float rows=uGlyphAtlas.y;
-  float index=floor(vGlyph+0.5);
-  float glyphCol=mod(index, cols);
-  float glyphRow=floor(index/cols);
-  vec2 uv=(vec2(glyphCol, glyphRow)+vUv)/vec2(cols, rows);
-  float mask=texture2D(uGlyphs, uv).r;
-  float body=smoothstep(0.2, 0.85, mask);
-  vec3 ink=mix(amber, hot, 0.35)*body*vAlpha*1.15;
-  gl_FragColor=vec4(ink, body*vAlpha);
+void main() {
+  float ink = texture2D(uMap, vUv).r;
+  float body = smoothstep(0.25, 0.8, ink);
+  gl_FragColor = vec4(vColor.rgb * body, vColor.a * body);
 }
 `;
-
-const CORE_VERT = /* glsl */ `
-varying vec3 vNormal;
-varying vec3 vWorld;
-varying vec3 vLocal;
-void main(){
-  vec4 world=modelMatrix*vec4(position, 1.0);
-  vWorld=world.xyz;
-  vLocal=position;
-  vNormal=normalize(mat3(modelMatrix)*normal);
-  gl_Position=projectionMatrix*viewMatrix*world;
-}
-`;
-
-const CORE_FRAG = /* glsl */ `
-uniform float uForm;
-varying vec3 vNormal;
-varying vec3 vWorld;
-varying vec3 vLocal;
-void main(){
-  vec3 viewDir=normalize(cameraPosition-vWorld);
-  float fres=pow(1.0-abs(dot(normalize(vNormal), viewDir)), 1.7);
-  float seamX=smoothstep(0.045, 0.0, abs(fract(vLocal.y*4.0)-0.5));
-  float seamY=smoothstep(0.04, 0.0, abs(fract(vLocal.x*3.0)-0.5));
-  float crack=smoothstep(0.06, 0.0, abs(vLocal.x));
-  float seam=max(max(seamX, seamY)*0.55, crack*0.35);
-  vec3 base=vec3(0.045, 0.038, 0.032);
-  vec3 amber=vec3(0.851, 0.45, 0.16);
-  vec3 col=base+amber*(fres*0.85+seam);
-  gl_FragColor=vec4(col, uForm);
-}
-`;
-
-function hash(index: number) {
-  const value = Math.sin(index * 127.1) * 43758.5453;
-  return value - Math.floor(value);
-}
 
 function makeGlyphTexture() {
   const canvas = document.createElement("canvas");
-  canvas.width = 512;
-  canvas.height = 256;
-  const ctx = canvas.getContext("2d");
-  const glyphs = "abcdefghijklmnopqrstuvwxyz{}[]();:=/<>";
-  if (!ctx) {
-    return { texture: new THREE.CanvasTexture(canvas), count: 1, cols: 1, rows: 1 };
-  }
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  ctx.fillStyle = "#f6efe4";
-  ctx.font = "500 40px ui-monospace, monospace";
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
   const cols = 8;
-  const rows = 4;
-  const cellX = canvas.width / cols;
-  const cellY = canvas.height / rows;
-  for (let i = 0; i < glyphs.length; i += 1) {
-    const col = i % cols;
-    const row = Math.floor(i / cols);
-    ctx.fillText(glyphs[i] ?? "", col * cellX + cellX / 2, row * cellY + cellY / 2 + 2);
+  const rows = 8;
+  const cell = 64;
+  canvas.width = cols * cell;
+  canvas.height = rows * cell;
+  const ctx = canvas.getContext("2d");
+  const glyphs = "abcdefghijklmnopqrstuvwxyz0123456789{}[]();:=/<>_+-.";
+  if (ctx) {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "#fff6ea";
+    ctx.font = "500 40px ui-monospace, SFMono-Regular, Menlo, monospace";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    for (let i = 0; i < glyphs.length; i += 1) {
+      const col = i % cols;
+      const row = Math.floor(i / cols);
+      ctx.fillText(glyphs[i] ?? "", col * cell + cell / 2, row * cell + cell / 2 + 1);
+    }
   }
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
+  texture.magFilter = THREE.LinearFilter;
+  texture.minFilter = THREE.LinearFilter;
   texture.needsUpdate = true;
-  return { texture, count: glyphs.length, cols, rows };
+  return { texture, glyphs, cols };
 }
+
+const CODE = ["function shape() {", "  return frame", "    .rail(nav)", "    .panels(3)", "    .flow(path)", "}"];
 
 export function mountField(
   canvas: HTMLCanvasElement,
@@ -248,114 +205,233 @@ export function mountField(
   },
 ) {
   const mobile = window.matchMedia("(max-width: 767px)").matches;
-  const count = mobile ? 640 : 2800;
+  const ribbonCount = options.mode === "compiler" ? (mobile ? 18 : 64) : mobile ? 28 : 96;
+  const trail = mobile ? 12 : 28;
+  const glyphCount = options.mode === "compiler" ? (mobile ? 90 : 220) : 0;
+
   const renderer = new THREE.WebGLRenderer({
     canvas,
-    antialias: false,
+    antialias: mobile ? false : true,
     alpha: false,
     powerPreference: "high-performance",
   });
   renderer.setClearColor(INK, 1);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.NoToneMapping;
-  const dpr = Math.min(mobile ? 1.5 : 1.75, window.devicePixelRatio || 1);
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
+  const dpr = Math.min(mobile ? 1.35 : 1.6, window.devicePixelRatio || 1);
   renderer.setPixelRatio(dpr);
 
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(INK);
-  const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 40);
-  camera.position.set(0, 0, 8.2);
+  scene.fog = new THREE.FogExp2(INK, 0.065);
 
-  const outline = systemOutline();
-  const cols = mobile ? 16 : 26;
-  const rows = 6;
+  let pmrem: THREE.PMREMGenerator | null = null;
+  let env: THREE.Texture | null = null;
+  if (options.mode === "compiler") {
+    pmrem = new THREE.PMREMGenerator(renderer);
+    env = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    scene.environment = env;
+  }
 
-  const glyphAtlas = makeGlyphTexture();
-  const uniforms = {
-    uTime: { value: 0 },
-    uForm: { value: 0 },
-    uView: { value: new THREE.Vector2(4, 2) },
-    uPointer: { value: new THREE.Vector2(1.2, 0.1) },
-    uMode: { value: options.mode === "compiler" ? 1 : 0 },
-    uFit: { value: mobile ? 0.34 : 0.08 },
-    uGlyphGrid: { value: new THREE.Vector2(cols, rows) },
-    uGlyphs: { value: glyphAtlas.texture },
-    uGlyphAtlas: { value: new THREE.Vector2(glyphAtlas.cols, glyphAtlas.rows) },
+  const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 50);
+  const look = new THREE.Vector3(1.15, 0, 0);
+  camera.position.set(-0.55, 0.22, 8.6);
+
+  scene.add(new THREE.AmbientLight(0x2a241e, 0.55));
+  const rim = new THREE.DirectionalLight(0xfff4e8, 2.4);
+  rim.position.set(-5, 4, 6);
+  scene.add(rim);
+  const fill = new THREE.DirectionalLight(0x88a0c0, 0.35);
+  fill.position.set(4, -2, 3);
+  scene.add(fill);
+  const amberLight = new THREE.PointLight(0xd9893b, 6, 9);
+  amberLight.position.set(2.2, -0.4, 1.4);
+  scene.add(amberLight);
+
+  const paths = appPaths();
+  type Ribbon = {
+    head: Vec;
+    flow: Vec[];
+    path: number;
+    phase: number;
+    speed: number;
+    width: number;
+    hot: number;
+    depth: number;
   };
+  const ribbons: Ribbon[] = [];
+  for (let i = 0; i < ribbonCount; i += 1) {
+    const path = i % paths.length;
+    const depth = (hash2(i, 3) - 0.5) * 1.6;
+    const head = {
+      x: -3.2 + hash2(i, 1) * 7.2,
+      y: (hash2(i, 2) - 0.5) * 4.4,
+      z: depth,
+    };
+    ribbons.push({
+      head,
+      flow: Array.from({ length: trail }, () => ({ ...head })),
+      path,
+      phase: hash2(i, 4),
+      speed: 0.05 + hash2(i, 5) * 0.12,
+      width: 0.006 + hash2(i, 6) * 0.01,
+      hot: hash2(i, 7),
+      depth,
+    });
+  }
 
-  const material = new THREE.ShaderMaterial({
-    uniforms,
-    vertexShader: VERT,
-    fragmentShader: FRAG,
+  const seg = trail - 1;
+  const vertCount = ribbonCount * seg * 6;
+  const positions = new Float32Array(vertCount * 3);
+  const colors = new Float32Array(vertCount * 4);
+  const ribbonGeometry = new THREE.BufferGeometry();
+  ribbonGeometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+  ribbonGeometry.setAttribute("color", new THREE.BufferAttribute(colors, 4));
+  const ribbonMaterial = new THREE.ShaderMaterial({
+    vertexShader: RIBBON_VERT,
+    fragmentShader: RIBBON_FRAG,
     transparent: true,
     depthWrite: false,
     blending: THREE.AdditiveBlending,
   });
-  const filaments = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1), material, count);
-  const packed = filaments.instanceMatrix.array;
-  for (let i = 0; i < count; i += 1) {
-    const bias = Math.pow(hash(i + 3), 0.55);
-    const point = outline[i % outline.length] ?? outline[0];
-    const jitter = (hash(i + 29) - 0.5) * 0.012;
-    const face = i % 6;
-    const coreX = face === 2 ? 1 : face === 3 ? -1 : hash(i + 41) * 2 - 1;
-    const coreY = face === 4 ? 1 : face === 5 ? -1 : hash(i + 53) * 2 - 1;
-    const coreZ = face < 2 ? (face === 0 ? 1 : -1) : hash(i) * 2 - 1;
-    const offset = i * 16;
-    packed[offset] = -0.15 + bias * 1.05;
-    packed[offset + 1] = (hash(i + 11) - 0.5) * 1.7;
-    packed[offset + 2] = (hash(i + 19) - 0.5) * 1.4;
-    packed[offset + 3] = hash(i + 7);
-    packed[offset + 4] = options.mode === "compiler" ? i % cols : (point?.x ?? 0.5) - (point?.ty ?? 0) * jitter;
-    packed[offset + 5] = options.mode === "compiler" ? Math.floor(i / cols) % rows : (point?.y ?? 0.5) + (point?.tx ?? 0) * jitter;
-    packed[offset + 6] = point?.tx ?? 1;
-    packed[offset + 7] = point?.ty ?? 0;
-    packed[offset + 8] = coreX;
-    packed[offset + 9] = coreY;
-    packed[offset + 10] = coreZ;
-    packed[offset + 11] = 0.28 + hash(i + 13) * 0.55;
-    packed[offset + 12] = hash(i + 17) > 0.1 ? 1 : 0;
-    packed[offset + 13] = point?.flow ?? 0;
-    packed[offset + 14] = Math.floor(hash(i + 23) * 32);
-    packed[offset + 15] = 1;
-  }
-  filaments.instanceMatrix.needsUpdate = true;
-  filaments.frustumCulled = false;
-  filaments.renderOrder = 1;
+  const ribbonMesh = new THREE.Mesh(ribbonGeometry, ribbonMaterial);
+  ribbonMesh.frustumCulled = false;
+  scene.add(ribbonMesh);
 
-  const coreUniforms = { uForm: { value: 0 } };
-  const coreMaterial = new THREE.ShaderMaterial({
-    uniforms: coreUniforms,
-    vertexShader: CORE_VERT,
-    fragmentShader: CORE_FRAG,
+  const specks = new THREE.BufferGeometry();
+  const speckCount = mobile ? 80 : 180;
+  const speckPos = new Float32Array(speckCount * 3);
+  for (let i = 0; i < speckCount; i += 1) {
+    speckPos[i * 3] = -4 + hash2(i, 9) * 8;
+    speckPos[i * 3 + 1] = (hash2(i, 10) - 0.5) * 5;
+    speckPos[i * 3 + 2] = (hash2(i, 11) - 0.5) * 2;
+  }
+  specks.setAttribute("position", new THREE.BufferAttribute(speckPos, 3));
+  const speckMaterial = new THREE.PointsMaterial({
+    color: 0xf0d2a4,
+    size: mobile ? 0.015 : 0.02,
     transparent: true,
+    opacity: 0.35,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+    sizeAttenuation: true,
+  });
+  scene.add(new THREE.Points(specks, speckMaterial));
+
+  const nodeGeometry = new THREE.SphereGeometry(0.035, 12, 12);
+  const nodeMaterial = new THREE.MeshBasicMaterial({
+    color: 0xfff1df,
+    transparent: true,
+    opacity: 0,
+    blending: THREE.AdditiveBlending,
     depthWrite: false,
   });
-  const core = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), coreMaterial);
-  core.visible = options.mode === "compiler";
-  core.renderOrder = 0;
-  scene.add(core);
-  scene.add(filaments);
+  const nodePoints = [
+    { x: -0.15 + PATH_SHIFT_X, y: 1.85 },
+    { x: 3.4 + PATH_SHIFT_X, y: 1.85 },
+    { x: 3.4 + PATH_SHIFT_X, y: -1.85 },
+    { x: -0.15 + PATH_SHIFT_X, y: -1.85 },
+    { x: 0.62 + PATH_SHIFT_X, y: 1.3 },
+    { x: 3.17 + PATH_SHIFT_X, y: 0.15 },
+    { x: 2.55 + PATH_SHIFT_X, y: -0.85 },
+  ];
+  for (const point of nodePoints) {
+    const mesh = new THREE.Mesh(nodeGeometry, nodeMaterial);
+    mesh.position.set(point.x, point.y, 0.02);
+    scene.add(mesh);
+  }
+
+  let core: THREE.Mesh | null = null;
+  let coreSeam: THREE.LineSegments | null = null;
+  if (options.mode === "compiler") {
+    core = new THREE.Mesh(
+      new RoundedBoxGeometry(1.25, 2.35, 0.78, 8, 0.16),
+      new THREE.MeshPhysicalMaterial({
+        color: 0x161311,
+        metalness: 0.25,
+        roughness: 0.18,
+        clearcoat: 1,
+        clearcoatRoughness: 0.06,
+        envMap: env ?? undefined,
+        envMapIntensity: 1.25,
+        emissive: new THREE.Color(0x3a2414),
+        emissiveIntensity: 0.18,
+      }),
+    );
+    core.position.set(1.7, 0, 0);
+    scene.add(core);
+    const edges = new THREE.EdgesGeometry(core.geometry, 28);
+    coreSeam = new THREE.LineSegments(
+      edges,
+      new THREE.LineBasicMaterial({ color: 0xe7a15a, transparent: true, opacity: 0.85 }),
+    );
+    core.add(coreSeam);
+  }
+
+  const glyphAtlas = makeGlyphTexture();
+  const glyphs: { ch: number; col: number; row: number; x: number; y: number; z: number }[] = [];
+  if (options.mode === "compiler") {
+    CODE.forEach((line, row) => {
+      for (let col = 0; col < line.length && glyphs.length < glyphCount; col += 1) {
+        const ch = glyphAtlas.glyphs.indexOf(line[col] ?? " ");
+        glyphs.push({
+          ch: ch < 0 ? 0 : ch,
+          col,
+          row,
+          x: -2 + hash2(glyphs.length, 2) * 6,
+          y: (hash2(glyphs.length, 3) - 0.5) * 3,
+          z: (hash2(glyphs.length, 4) - 0.5) * 0.8,
+        });
+      }
+    });
+    while (glyphs.length < glyphCount) {
+      const i = glyphs.length;
+      glyphs.push({
+        ch: Math.floor(hash2(i, 8) * 20),
+        col: i % 18,
+        row: 6 + Math.floor(i / 18) % 3,
+        x: -2 + hash2(i, 2) * 6,
+        y: (hash2(i, 3) - 0.5) * 3,
+        z: 0,
+      });
+    }
+  }
+  const glyphPositions = new Float32Array(Math.max(1, glyphs.length) * 6 * 3);
+  const glyphColors = new Float32Array(Math.max(1, glyphs.length) * 6 * 4);
+  const glyphUvs = new Float32Array(Math.max(1, glyphs.length) * 6 * 2);
+  const glyphGeometry = new THREE.BufferGeometry();
+  glyphGeometry.setAttribute("position", new THREE.BufferAttribute(glyphPositions, 3));
+  glyphGeometry.setAttribute("color", new THREE.BufferAttribute(glyphColors, 4));
+  glyphGeometry.setAttribute("uv", new THREE.BufferAttribute(glyphUvs, 2));
+  const glyphMaterial = new THREE.ShaderMaterial({
+    uniforms: { uMap: { value: glyphAtlas.texture } },
+    vertexShader: GLYPH_VERT,
+    fragmentShader: GLYPH_FRAG,
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+  });
+  const glyphMesh = new THREE.Mesh(glyphGeometry, glyphMaterial);
+  glyphMesh.frustumCulled = false;
+  glyphMesh.visible = options.mode === "compiler";
+  scene.add(glyphMesh);
 
   const composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
-  const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.28, 0.35, 0.72);
+  const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.24, 0.4, 0.78);
   if (!mobile) composer.addPass(bloom);
 
-  const pointerNdc = new THREE.Vector2(0.35, 0.05);
+  const pointer = new THREE.Vector2(1.4, 0.2);
+  const pointerNdc = new THREE.Vector2(0.2, 0);
   let userPointer = false;
   let touching = false;
   const onPointer = (event: PointerEvent) => {
     const rect = canvas.getBoundingClientRect();
-    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) {
-      return;
-    }
+    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) return;
     userPointer = true;
     touching = event.pointerType === "touch";
-    pointerNdc.set(
-      ((event.clientX - rect.left) / rect.width) * 2 - 1,
-      -(((event.clientY - rect.top) / rect.height) * 2 - 1),
-    );
+    pointerNdc.set(((event.clientX - rect.left) / rect.width) * 2 - 1, -(((event.clientY - rect.top) / rect.height) * 2 - 1));
   };
   const onPointerEnd = () => {
     touching = false;
@@ -368,27 +444,13 @@ export function mountField(
   let onScreen = true;
   let tabVisible = true;
   let running = true;
-  const syncRun = () => {
-    running = onScreen && tabVisible;
-    if (running) schedule();
-  };
-  const intersection = new IntersectionObserver(([entry]) => {
-    onScreen = entry?.isIntersecting === true;
-    syncRun();
-  });
-  const onVisibility = () => {
-    tabVisible = !document.hidden;
-    syncRun();
-  };
-  document.addEventListener("visibilitychange", onVisibility);
-
+  let raf = 0;
+  let disposed = false;
+  let readySent = false;
   let form = 0;
-  let accumulator = 0;
   let idle = 0;
   let seenScroll = false;
-  let readySent = false;
-  let disposed = false;
-  let raf = 0;
+  let accumulator = 0;
   const clock = new THREE.Clock();
   const ray = new THREE.Vector3();
 
@@ -396,53 +458,219 @@ export function mountField(
     const width = canvas.clientWidth || 1;
     const height = canvas.clientHeight || 1;
     const narrow = width < 800;
-    renderer.setPixelRatio(Math.min(narrow ? 1.5 : 1.75, window.devicePixelRatio || 1));
+    renderer.setPixelRatio(Math.min(narrow ? 1.35 : 1.6, window.devicePixelRatio || 1));
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
-    const halfH = Math.tan((camera.fov * Math.PI) / 180 / 2) * camera.position.z;
-    const halfW = halfH * camera.aspect;
-    uniforms.uView.value.set(halfW, halfH);
-    uniforms.uFit.value = narrow ? 0.58 : 0.16;
     composer.setSize(width, height);
-    const scale = narrow ? 0.45 : 0.62;
-    bloom.setSize(Math.max(128, Math.floor(width * scale)), Math.max(128, Math.floor(height * scale)));
-    core.position.set(halfW * 0.34, 0, 0);
-    core.scale.set(halfH * 0.7, halfH * 1.45, halfH * 0.32);
+    if (!mobile) bloom.setSize(Math.floor(width * 0.6), Math.floor(height * 0.6));
+  };
+
+  const writeRibbons = (amount: number, time: number, presence = 1) => {
+    const pos = ribbonGeometry.getAttribute("position") as THREE.BufferAttribute;
+    const col = ribbonGeometry.getAttribute("color") as THREE.BufferAttribute;
+    let v = 0;
+    let c = 0;
+    for (const ribbon of ribbons) {
+      const path = paths[ribbon.path] ?? paths[0];
+      for (let i = 0; i < trail - 1; i += 1) {
+        const a = ribbon.flow[i];
+        const b = ribbon.flow[i + 1];
+        if (!a || !b || !path) continue;
+        const alongA = ribbon.phase + (i / trail) * 0.18 + (ribbon.path === 7 ? time * ribbon.speed : 0);
+        const alongB = ribbon.phase + ((i + 1) / trail) * 0.18 + (ribbon.path === 7 ? time * ribbon.speed : 0);
+        const ta = sample(path, alongA);
+        const tb = sample(path, alongB);
+        const ax = lerp(a.x, ta.x, amount);
+        const ay = lerp(a.y, ta.y, amount);
+        const az = lerp(a.z, ta.z + ribbon.depth * (1 - amount) * 0.25, amount);
+        const bx = lerp(b.x, tb.x, amount);
+        const by = lerp(b.y, tb.y, amount);
+        const bz = lerp(b.z, tb.z + ribbon.depth * (1 - amount) * 0.25, amount);
+        const dx = bx - ax;
+        const dy = by - ay;
+        const len = Math.hypot(dx, dy) || 1;
+        const px = -dy / len;
+        const py = dx / len;
+        const fadeA = 1 - i / trail;
+        const fadeB = 1 - (i + 1) / trail;
+        const depthDim = 0.45 + 0.55 * (1 - Math.min(1, Math.abs(ribbon.depth) / 1.4));
+        const wa = ribbon.width * (0.35 + fadeA) * (mobile ? 0.7 : 1);
+        const wb = ribbon.width * (0.35 + fadeB) * (mobile ? 0.7 : 1);
+        const hot = ribbon.hot > 0.9 && i < 2 ? 0.55 : 0;
+        const r = lerp(0.78, 1, hot);
+        const g = lerp(0.42, 0.82, hot);
+        const bl = lerp(0.14, 0.55, hot);
+        const quad = [
+          [ax + px * wa, ay + py * wa, az, fadeA],
+          [ax - px * wa, ay - py * wa, az, fadeA],
+          [bx + px * wb, by + py * wb, bz, fadeB],
+          [ax - px * wa, ay - py * wa, az, fadeA],
+          [bx - px * wb, by - py * wb, bz, fadeB],
+          [bx + px * wb, by + py * wb, bz, fadeB],
+        ];
+        for (const vertex of quad) {
+          pos.setXYZ(v, vertex[0] ?? 0, vertex[1] ?? 0, vertex[2] ?? 0);
+          const stray = Math.hypot((vertex[0] ?? 0) - (i === 0 ? ta.x : tb.x), (vertex[1] ?? 0) - (i === 0 ? ta.y : tb.y));
+        const settle = amount < 0.04 ? 1 : Math.exp(-stray * amount * 2.4);
+        const alpha = (vertex[3] ?? 0) * depthDim * (0.45 + ribbon.hot * 0.4) * settle * presence;
+          col.setXYZW(c, r, g, bl, alpha);
+          v += 1;
+          c += 1;
+        }
+      }
+    }
+    pos.needsUpdate = true;
+    col.needsUpdate = true;
+  };
+
+  const writeGlyphs = (amount: number, time: number) => {
+    if (glyphs.length === 0) return;
+    const pos = glyphGeometry.getAttribute("position") as THREE.BufferAttribute;
+    const col = glyphGeometry.getAttribute("color") as THREE.BufferAttribute;
+    const uv = glyphGeometry.getAttribute("uv") as THREE.BufferAttribute;
+    const cell = 1 / glyphAtlas.cols;
+    let v = 0;
+    glyphs.forEach((glyph, index) => {
+      const curlForce = curl(glyph.x * 0.4 + time * 0.05, glyph.y * 0.4);
+      glyph.x += curlForce.x * 0.35 * (1 - amount);
+      glyph.y += curlForce.y * 0.35 * (1 - amount);
+      const lineX = pointer.x + (glyph.col - 8) * 0.075;
+      const lineY = pointer.y + (2.2 - glyph.row) * 0.16;
+      const dist = Math.hypot(glyph.x - pointer.x, glyph.y - pointer.y);
+      const snap = smooth(1 - dist / 2.4) * (1 - amount);
+      const coreAngle = index * 0.35 + time * 0.2;
+      const coreX = 1.7 + Math.cos(coreAngle) * 0.7;
+      const coreY = Math.sin(index * 0.2) * 1.05;
+      let x = lerp(glyph.x, lineX, snap);
+      let y = lerp(glyph.y, lineY, snap);
+      x = lerp(x, coreX, amount);
+      y = lerp(y, coreY, amount);
+      const s = 0.034 * (1 - amount * 0.45);
+      const corners = [
+        [-s, -s],
+        [s, -s],
+        [s, s],
+        [-s, -s],
+        [s, s],
+        [-s, s],
+      ];
+      const u0 = (glyph.ch % glyphAtlas.cols) * cell;
+      const v0 = 1 - Math.floor(glyph.ch / glyphAtlas.cols) * cell - cell;
+      const uvs = [
+        [u0, v0],
+        [u0 + cell, v0],
+        [u0 + cell, v0 + cell],
+        [u0, v0],
+        [u0 + cell, v0 + cell],
+        [u0, v0 + cell],
+      ];
+      const alpha = 0.85 * (1 - amount * 0.35);
+      corners.forEach((corner, cornerIndex) => {
+        pos.setXYZ(v, x + (corner[0] ?? 0), y + (corner[1] ?? 0), glyph.z);
+        col.setXYZW(v, 1, 0.86, 0.7, alpha);
+        const tex = uvs[cornerIndex] ?? [0, 0];
+        uv.setXY(v, tex[0] ?? 0, tex[1] ?? 0);
+        v += 1;
+      });
+    });
+    pos.needsUpdate = true;
+    col.needsUpdate = true;
+    uv.needsUpdate = true;
   };
 
   const render = () => {
     const dt = Math.min(0.05, clock.getDelta());
     if (mobile) {
       accumulator += dt;
-      if (accumulator < 0.042) return;
+      if (accumulator < 0.033) return;
       accumulator = 0;
     }
     const time = clock.elapsedTime;
     const scroll = options.scrollRef.current;
-    if (scroll > 0.025) seenScroll = true;
+    if (scroll > 0.03) seenScroll = true;
     let target = scroll;
     if (!seenScroll) {
       idle += dt;
-      const intro = idle < 2.2 ? 0 : Math.min(1, (idle - 2.2) / 3.6);
+      const intro = idle < 2.4 ? 0 : Math.min(1, (idle - 2.4) / 3.8);
       target = Math.max(scroll, intro);
     }
-    form += (target - form) * (1 - Math.exp(-3.1 * dt));
-    uniforms.uTime.value = time;
-    uniforms.uForm.value = form;
-    coreUniforms.uForm.value = form;
+    form += (target - form) * (1 - Math.exp(-2.6 * dt));
+    const amount = smooth(form);
 
-    const view = uniforms.uView.value;
     const auto = mobile ? !touching : !userPointer;
-    if (auto) {
-      pointerNdc.set(0.28 + Math.sin(time * 0.23) * 0.16, Math.cos(time * 0.19) * 0.18);
-    }
+    if (auto) pointerNdc.set(0.25 + Math.sin(time * 0.22) * 0.12, Math.cos(time * 0.18) * 0.1);
     ray.set(pointerNdc.x, pointerNdc.y, 0.5).unproject(camera);
     ray.sub(camera.position).normalize();
     const distance = ray.z !== 0 ? -camera.position.z / ray.z : 0;
-    const hitX = camera.position.x + ray.x * distance;
-    const hitY = camera.position.y + ray.y * distance;
-    uniforms.uPointer.value.set(Math.max(hitX, -view.x * 0.02), hitY);
+    pointer.set(camera.position.x + ray.x * distance, camera.position.y + ray.y * distance);
+
+    camera.position.x = -0.55 + pointerNdc.x * 0.18;
+    camera.position.y = 0.22 + pointerNdc.y * 0.1;
+    camera.lookAt(look);
+
+    for (const ribbon of ribbons) {
+      const force = curl(ribbon.head.x * 0.42 + time * 0.08, ribbon.head.y * 0.42);
+      const toX = pointer.x - ribbon.head.x;
+      const toY = pointer.y - ribbon.head.y;
+      const dist = Math.hypot(toX, toY) || 0.001;
+      const pull = smooth(1 - dist / 2.6) * (1 - amount);
+      const speed = (0.55 + ribbon.hot * 0.9) * (mobile ? 0.75 : 1);
+      ribbon.head.x += (force.x * speed + (-toY / dist) * pull * 1.6) * dt * 2.4;
+      ribbon.head.y += (force.y * speed + (toX / dist) * pull * 1.6) * dt * 2.4;
+      let wrapped = false;
+      if (ribbon.head.x > 4.6) {
+        ribbon.head.x = -3.6;
+        wrapped = true;
+      }
+      if (ribbon.head.x < -4.2) {
+        ribbon.head.x = 4.2;
+        wrapped = true;
+      }
+      if (ribbon.head.y > 2.8) {
+        ribbon.head.y = -2.6;
+        wrapped = true;
+      }
+      if (ribbon.head.y < -2.8) {
+        ribbon.head.y = 2.6;
+        wrapped = true;
+      }
+      if (wrapped) {
+        for (const point of ribbon.flow) {
+          point.x = ribbon.head.x;
+          point.y = ribbon.head.y;
+          point.z = ribbon.depth;
+        }
+      }
+      const headSlot = ribbon.flow[0];
+      const moved = headSlot ? Math.hypot(ribbon.head.x - headSlot.x, ribbon.head.y - headSlot.y) : 1;
+      if (moved > 0.04) {
+        for (let i = trail - 1; i > 0; i -= 1) {
+          const prev = ribbon.flow[i - 1];
+          const curr = ribbon.flow[i];
+          if (!prev || !curr) continue;
+          curr.x = prev.x;
+          curr.y = prev.y;
+          curr.z = prev.z;
+        }
+        if (headSlot) {
+          headSlot.x = ribbon.head.x;
+          headSlot.y = ribbon.head.y;
+          headSlot.z = ribbon.depth;
+        }
+      }
+    }
+    const ribbonAmount = options.mode === "compiler" ? 0 : amount;
+    writeRibbons(ribbonAmount, time, options.mode === "compiler" ? (1 - amount) * (1 - amount) : 1);
+    writeGlyphs(options.mode === "compiler" ? amount : 0, time);
+    nodeMaterial.opacity = amount * 0.95;
+    if (core) {
+      core.rotation.y = time * 0.18;
+      core.rotation.x = Math.sin(time * 0.12) * 0.08;
+      core.position.x = lerp(2.4, 1.55, amount);
+      const seam = coreSeam?.material;
+      if (seam && "opacity" in seam) seam.opacity = 0.35 + amount * 0.6;
+    }
 
     if (mobile) renderer.render(scene, camera);
     else composer.render();
@@ -461,9 +689,22 @@ export function mountField(
       schedule();
     });
   };
+  const syncRun = () => {
+    running = onScreen && tabVisible;
+    if (running) schedule();
+  };
+  const intersection = new IntersectionObserver(([entry]) => {
+    onScreen = entry?.isIntersecting === true;
+    syncRun();
+  });
+  const onVisibility = () => {
+    tabVisible = !document.hidden;
+    syncRun();
+  };
+  document.addEventListener("visibilitychange", onVisibility);
 
-  resize();
   const resizeObserver = new ResizeObserver(() => resize());
+  resize();
   resizeObserver.observe(canvas.parentElement ?? canvas);
   intersection.observe(canvas);
   schedule();
@@ -478,11 +719,19 @@ export function mountField(
     window.removeEventListener("pointermove", onPointer);
     window.removeEventListener("pointerup", onPointerEnd);
     window.removeEventListener("pointercancel", onPointerEnd);
-    filaments.geometry.dispose();
-    material.dispose();
+    ribbonGeometry.dispose();
+    ribbonMaterial.dispose();
+    specks.dispose();
+    speckMaterial.dispose();
+    nodeGeometry.dispose();
+    nodeMaterial.dispose();
+    glyphGeometry.dispose();
+    glyphMaterial.dispose();
     glyphAtlas.texture.dispose();
-    core.geometry.dispose();
-    coreMaterial.dispose();
+    core?.geometry.dispose();
+    if (core && core.material instanceof THREE.Material) core.material.dispose();
+    env?.dispose();
+    pmrem?.dispose();
     bloom.dispose();
     composer.dispose();
     renderer.dispose();

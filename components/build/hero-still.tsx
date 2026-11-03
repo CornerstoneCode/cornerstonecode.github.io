@@ -31,11 +31,23 @@ function SystemOutline() {
 
 function CompilerCore() {
   return (
-    <g stroke="#d9893b" strokeWidth="1.15" strokeLinecap="round">
-      <rect x="118" y="70" width="184" height="380" rx="8" opacity="0.9" />
-      <path d="M210 70v380" opacity="0.35" />
-      <path d="M118 160h184M118 250h184M118 340h184" opacity="0.45" />
-      <path d="M150 120h120M150 400h80" opacity="0.3" />
+    <g>
+      <defs>
+        <linearGradient id="core-face" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#2a241e" />
+          <stop offset="0.45" stopColor="#0e0c0b" />
+          <stop offset="1" stopColor="#3a3028" />
+        </linearGradient>
+        <filter id="core-glow" x="-40%" y="-40%" width="180%" height="180%">
+          <feGaussianBlur stdDeviation="3" result="blur" />
+          <feMerge>
+            <feMergeNode in="blur" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+      </defs>
+      <rect x="128" y="78" width="164" height="360" rx="28" fill="url(#core-face)" stroke="#e7a15a" strokeWidth="1.4" filter="url(#core-glow)" />
+      <path d="M210 96v324" stroke="#d9893b" strokeWidth="0.8" opacity="0.55" />
     </g>
   );
 }

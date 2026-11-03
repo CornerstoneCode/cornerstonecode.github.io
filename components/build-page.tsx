@@ -30,9 +30,9 @@ export function BuildPage({ hero, indexed = true }: { hero: ReactNode; indexed?:
       <section id="build-hero" className="on-ink relative h-[165vh] bg-ink text-bone" aria-labelledby="build-heading">
         <div className="sticky top-0 h-svh overflow-hidden">
           {hero}
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-ink from-0% via-ink/90 via-[68%] to-ink/25 md:via-ink/75 md:via-[34%] md:to-transparent" />
-          <div className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-ink/75 to-transparent" />
-          <div className="pointer-events-none absolute inset-x-8 bottom-0 h-px bg-gradient-to-r from-transparent via-amber/55 to-transparent" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-ink via-ink/90 via-[72%] to-transparent md:via-ink/68 md:via-[28%] md:to-[60%]" />
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-ink/80 to-transparent" />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-36 bg-gradient-to-b from-transparent to-ink" />
           <Container className="relative z-10 flex h-full items-center pt-24 pb-12">
           <div className="max-w-xl lg:max-w-[32rem]">
             <Breadcrumb items={crumbs} tone="light" />
