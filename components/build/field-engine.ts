@@ -96,13 +96,14 @@ function cubic(x0: number, y0: number, x1: number, y1: number, x2: number, y2: n
 function appPaths(): Vec[][] {
   const frame = roundRect(-0.15, -1.85, 3.55, 3.7, 0.22);
   const top = pushMany(0.35, 1.45, 3.05, 1.45, 16);
-  const nav = pushMany(0.28, -1.35, 0.28, 1.2, 20);
-  const marks = [1.05, 0.55, 0.05, -0.45, -0.95].flatMap((y) => pushMany(0.16, y, 0.46, y, 4));
+  const nav = pushMany(0.28, -1.32, 0.28, 1.18, 24);
+  const markYs = [0.92, 0.46, 0, -0.46, -0.92];
+  const marks = markYs.map((y) => pushMany(0.16, y, 0.4, y, 6));
   const hero = roundRect(0.62, 0.15, 2.55, 1.15, 0.1);
   const panelA = roundRect(0.62, -1.55, 1.15, 1.4, 0.1);
   const panelB = roundRect(1.95, -1.55, 1.22, 1.4, 0.1);
-  const flow = cubic(2.4, 0.7, 2.9, 0.15, 2.2, -0.2, 2.55, -0.85, 28);
-  return [frame, top, nav, marks, hero, panelA, panelB, flow];
+  const data = cubic(0.28, 0.22, 0.9, 0.38, 1.45, 0.7, 2.4, 0.72, 32);
+  return [frame, top, nav, ...marks, hero, panelA, panelB, data];
 }
 
 function pushMany(x1: number, y1: number, x2: number, y2: number, steps: number) {
@@ -113,8 +114,8 @@ function pushMany(x1: number, y1: number, x2: number, y2: number, steps: number)
 
 const PATH_SHIFT_X = 1.28;
 
-function sample(path: Vec[], t: number): Vec {
-  const wrapped = ((t % 1) + 1) % 1;
+function sample(path: Vec[], t: number, wrap = true): Vec {
+  const wrapped = wrap ? ((t % 1) + 1) % 1 : Math.min(1, Math.max(0, t));
   const index = wrapped * (path.length - 1);
   const i = Math.floor(index);
   const f = index - i;
@@ -255,14 +256,32 @@ export function mountField(
     flow: Vec[];
     path: number;
     phase: number;
+    span: number;
+    closed: boolean;
+    pulse: boolean;
+    ambient: boolean;
     speed: number;
     width: number;
     hot: number;
     depth: number;
   };
+  const slots: { path: number; phase: number; span: number; closed: boolean; pulse: boolean }[] = [];
+  const addSlots = (path: number, count: number, span: number, closed: boolean, pulse = false) => {
+    for (let i = 0; i < count; i += 1) {
+      slots.push({ path, phase: count === 1 ? 0 : i / count, span, closed, pulse });
+    }
+  };
+  addSlots(0, 4, 0.28, true);
+  addSlots(1, 1, 1, false);
+  addSlots(2, 1, 1, false);
+  for (let mark = 0; mark < 5; mark += 1) addSlots(3 + mark, 1, 1, false);
+  addSlots(8, 3, 0.38, true);
+  addSlots(9, 2, 0.55, true);
+  addSlots(10, 2, 0.55, true);
+  addSlots(11, 1, 1, false, true);
   const ribbons: Ribbon[] = [];
   for (let i = 0; i < ribbonCount; i += 1) {
-    const path = i % paths.length;
+    const slot = slots[i];
     const depth = (hash2(i, 3) - 0.5) * 1.6;
     const head = {
       x: -3.2 + hash2(i, 1) * 7.2,
@@ -272,8 +291,12 @@ export function mountField(
     ribbons.push({
       head,
       flow: Array.from({ length: trail }, () => ({ ...head })),
-      path,
-      phase: hash2(i, 4),
+      path: slot?.path ?? i % paths.length,
+      phase: slot?.phase ?? hash2(i, 4),
+      span: slot?.span ?? 0.18,
+      closed: slot?.closed ?? true,
+      pulse: slot?.pulse ?? false,
+      ambient: !slot,
       speed: 0.05 + hash2(i, 5) * 0.12,
       width: 0.006 + hash2(i, 6) * 0.01,
       hot: hash2(i, 7),
@@ -319,27 +342,26 @@ export function mountField(
   });
   scene.add(new THREE.Points(specks, speckMaterial));
 
-  const nodeGeometry = new THREE.SphereGeometry(0.035, 12, 12);
+  const nodeGeometry = new THREE.SphereGeometry(0.046, 16, 16);
   const nodeMaterial = new THREE.MeshBasicMaterial({
-    color: 0xfff1df,
+    color: 0xfff6ea,
     transparent: true,
     opacity: 0,
     blending: THREE.AdditiveBlending,
     depthWrite: false,
   });
-  const nodePoints = [
-    { x: -0.15 + PATH_SHIFT_X, y: 1.85 },
-    { x: 3.4 + PATH_SHIFT_X, y: 1.85 },
-    { x: 3.4 + PATH_SHIFT_X, y: -1.85 },
-    { x: -0.15 + PATH_SHIFT_X, y: -1.85 },
-    { x: 0.62 + PATH_SHIFT_X, y: 1.3 },
-    { x: 3.17 + PATH_SHIFT_X, y: 0.15 },
-    { x: 2.55 + PATH_SHIFT_X, y: -0.85 },
-  ];
-  for (const point of nodePoints) {
-    const mesh = new THREE.Mesh(nodeGeometry, nodeMaterial);
-    mesh.position.set(point.x, point.y, 0.02);
-    scene.add(mesh);
+  if (options.mode === "system") {
+    const nodePoints = [
+      { x: -0.15 + PATH_SHIFT_X, y: 1.85 },
+      { x: 3.4 + PATH_SHIFT_X, y: 1.85 },
+      { x: 3.4 + PATH_SHIFT_X, y: -1.85 },
+      { x: -0.15 + PATH_SHIFT_X, y: -1.85 },
+    ];
+    for (const point of nodePoints) {
+      const mesh = new THREE.Mesh(nodeGeometry, nodeMaterial);
+      mesh.position.set(point.x, point.y, 0.04);
+      scene.add(mesh);
+    }
   }
 
   let core: THREE.Mesh | null = null;
@@ -419,7 +441,7 @@ export function mountField(
 
   const composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
-  const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.24, 0.4, 0.78);
+  const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.32, 0.46, 0.66);
   if (!mobile) composer.addPass(bloom);
 
   const pointer = new THREE.Vector2(1.4, 0.2);
@@ -477,30 +499,42 @@ export function mountField(
         const a = ribbon.flow[i];
         const b = ribbon.flow[i + 1];
         if (!a || !b || !path) continue;
-        const alongA = ribbon.phase + (i / trail) * 0.18 + (ribbon.path === 7 ? time * ribbon.speed : 0);
-        const alongB = ribbon.phase + ((i + 1) / trail) * 0.18 + (ribbon.path === 7 ? time * ribbon.speed : 0);
-        const ta = sample(path, alongA);
-        const tb = sample(path, alongB);
-        const ax = lerp(a.x, ta.x, amount);
-        const ay = lerp(a.y, ta.y, amount);
-        const az = lerp(a.z, ta.z + ribbon.depth * (1 - amount) * 0.25, amount);
-        const bx = lerp(b.x, tb.x, amount);
-        const by = lerp(b.y, tb.y, amount);
-        const bz = lerp(b.z, tb.z + ribbon.depth * (1 - amount) * 0.25, amount);
+        const alongA = ribbon.phase + (i / Math.max(1, trail - 1)) * ribbon.span;
+        const alongB = ribbon.phase + ((i + 1) / Math.max(1, trail - 1)) * ribbon.span;
+        const ta = sample(path, alongA, ribbon.closed);
+        const tb = sample(path, alongB, ribbon.closed);
+        const place = amount > 0.9 ? 1 : amount;
+        const ax = lerp(a.x, ta.x, place);
+        const ay = lerp(a.y, ta.y, place);
+        const az = lerp(a.z, ta.z, place);
+        const bx = lerp(b.x, tb.x, place);
+        const by = lerp(b.y, tb.y, place);
+        const bz = lerp(b.z, tb.z, place);
         const dx = bx - ax;
         const dy = by - ay;
         const len = Math.hypot(dx, dy) || 1;
         const px = -dy / len;
         const py = dx / len;
-        const fadeA = 1 - i / trail;
-        const fadeB = 1 - (i + 1) / trail;
-        const depthDim = 0.45 + 0.55 * (1 - Math.min(1, Math.abs(ribbon.depth) / 1.4));
-        const wa = ribbon.width * (0.35 + fadeA) * (mobile ? 0.7 : 1);
-        const wb = ribbon.width * (0.35 + fadeB) * (mobile ? 0.7 : 1);
-        const hot = ribbon.hot > 0.9 && i < 2 ? 0.55 : 0;
+        const settled = smooth((amount - 0.62) / 0.38);
+        const taperA = 1 - i / trail;
+        const taperB = 1 - (i + 1) / trail;
+        const fadeA = lerp(taperA, 1, settled);
+        const fadeB = lerp(taperB, 1, settled);
+        const depthDim = lerp(0.45 + 0.55 * (1 - Math.min(1, Math.abs(ribbon.depth) / 1.4)), 1, settled);
+        const formedWidth = 0.0085 * (mobile ? 0.85 : 1);
+        const wa = lerp(ribbon.width * (0.35 + taperA) * (mobile ? 0.7 : 1), formedWidth, settled);
+        const wb = lerp(ribbon.width * (0.35 + taperB) * (mobile ? 0.7 : 1), formedWidth, settled);
+        let pulse = 0;
+        if (ribbon.pulse) {
+          const u = ribbon.phase + (i / Math.max(1, trail - 1)) * ribbon.span;
+          const center = (time * 0.22) % 1;
+          const delta = Math.abs(u - center);
+          pulse = Math.exp(-delta * delta * 70);
+        }
+        const hot = ribbon.ambient && ribbon.hot > 0.9 && i < 2 ? 0.55 : pulse;
         const r = lerp(0.78, 1, hot);
-        const g = lerp(0.42, 0.82, hot);
-        const bl = lerp(0.14, 0.55, hot);
+        const g = lerp(0.42, 0.9, hot);
+        const bl = lerp(0.14, 0.62, hot);
         const quad = [
           [ax + px * wa, ay + py * wa, az, fadeA],
           [ax - px * wa, ay - py * wa, az, fadeA],
@@ -512,8 +546,11 @@ export function mountField(
         for (const vertex of quad) {
           pos.setXYZ(v, vertex[0] ?? 0, vertex[1] ?? 0, vertex[2] ?? 0);
           const stray = Math.hypot((vertex[0] ?? 0) - (i === 0 ? ta.x : tb.x), (vertex[1] ?? 0) - (i === 0 ? ta.y : tb.y));
-        const settle = amount < 0.04 ? 1 : Math.exp(-stray * amount * 2.4);
-        const alpha = (vertex[3] ?? 0) * depthDim * (0.45 + ribbon.hot * 0.4) * settle * presence;
+          const settle = amount < 0.04 || !ribbon.ambient ? 1 : Math.exp(-stray * amount * 2.4);
+          const role = ribbon.ambient ? Math.max(0, 1 - amount / 0.72) : 1;
+          const loose = (vertex[3] ?? 0) * depthDim * (0.45 + ribbon.hot * 0.4) * settle * role;
+          const formed = (vertex[3] ?? 0) * (0.92 + pulse * 0.45);
+          const alpha = lerp(loose, formed, ribbon.ambient ? 0 : settled) * presence;
           col.setXYZW(c, r, g, bl, alpha);
           v += 1;
           c += 1;
@@ -663,7 +700,7 @@ export function mountField(
     const ribbonAmount = options.mode === "compiler" ? 0 : amount;
     writeRibbons(ribbonAmount, time, options.mode === "compiler" ? (1 - amount) * (1 - amount) : 1);
     writeGlyphs(options.mode === "compiler" ? amount : 0, time);
-    nodeMaterial.opacity = amount * 0.95;
+    if (options.mode === "system") nodeMaterial.opacity = smooth(amount) * 1;
     if (core) {
       core.rotation.y = time * 0.18;
       core.rotation.x = Math.sin(time * 0.12) * 0.08;
