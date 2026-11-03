@@ -16,6 +16,25 @@ export const CONNECT_H1 = "We connect the software your business runs on.";
 export const CONNECT_SUBHEAD =
   "System and API integrations, data sync, workflow automation, and AI added to the systems you already use. Senior US-based developers, at competitive rates.";
 
+export const everydayProblems = [
+  {
+    problem: "Orders get typed into accounting a second time.",
+    fix: "The order moves on its own. A person looks at the exceptions, not every line.",
+  },
+  {
+    problem: "The systems disagree, so nobody trusts the numbers.",
+    fix: "One record, and a written rule for which system wins when both change.",
+  },
+  {
+    problem: "A Zapier or iPaaS setup keeps breaking, or the bill got expensive.",
+    fix: "A path you own, with a log and an alert. If the simpler tool is enough, we say so.",
+  },
+  {
+    problem: "You want AI in the systems you already run.",
+    fix: "It can read them. It cannot change a record until a person approves.",
+  },
+] as const;
+
 export type Problem = {
   id: string;
   kicker: string;
@@ -203,7 +222,7 @@ export const connectFaqs: readonly Faq[] = [
   {
     question: "Which systems can you connect?",
     answer:
-      "Any system your company runs: SaaS, ERP, a custom or homegrown app, a database, a legacy or on-prem system, files and SFTP, webhooks, and AI. The catalog on this page is a set of examples with public APIs, not a menu you have to order from, and not a list of partnerships. If it has an API, a database, or a file export, we can connect it.",
+      "Any system your company runs: SaaS, ERP, a custom or homegrown app, a database, a legacy or on-prem system, files and SFTP, webhooks, and AI. Names lower on this page are examples, not a menu and not partnerships. If it has an API, a database, or a file export, we can connect it.",
   },
   {
     question: "Can you connect a legacy or on-prem system?",

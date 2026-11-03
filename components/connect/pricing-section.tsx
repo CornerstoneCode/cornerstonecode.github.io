@@ -1,6 +1,6 @@
 import Link from "next/link";
+import { CtaLink } from "@/components/brief-link";
 import { Container } from "@/components/container";
-import { QuoteLink } from "@/components/connect/quote-link";
 import { costDrivers } from "@/lib/connect";
 import { FEE_CREDIT } from "@/lib/offers";
 
@@ -20,9 +20,9 @@ export function PricingSection() {
             Software license fees are separate. You pay the vendor for the product. The quote is the integration work.
           </p>
           <div className="mt-8">
-            <QuoteLink intent="quote" tone="ink">
+            <CtaLink href="/contact" tone="ink">
               Get a quote
-            </QuoteLink>
+            </CtaLink>
           </div>
         </div>
         <div className="lg:col-span-6 lg:col-start-7">

@@ -24,16 +24,6 @@ export type SystemCategory = {
 export const TRADEMARK_NOTE =
   "Product names are trademarks of their owners; listed to show systems we work with, not partnerships.";
 
-/** Kinds of systems, shown in the picker ahead of any product name. */
-export const anySystems: readonly ListedSystem[] = [
-  { id: "kind-homegrown", name: "Homegrown app", mark: "Hg" },
-  { id: "kind-database", name: "Database", mark: "Da" },
-  { id: "kind-files", name: "Files or SFTP", mark: "Ft" },
-  { id: "kind-webhook", name: "Webhook", mark: "Wh" },
-  { id: "kind-spreadsheet", name: "Spreadsheet", mark: "Xl" },
-  { id: "kind-onprem", name: "On-prem system", mark: "On" },
-];
-
 export const systemCategories: readonly SystemCategory[] = [
   {
     id: "crm",
@@ -169,12 +159,12 @@ export const systemCategories: readonly SystemCategory[] = [
     label: "Data & analytics",
     systems: [
       { id: "snowflake", name: "Snowflake", mark: "So" },
-      { id: "databricks", name: "Databricks", mark: "Db" },
       { id: "bigquery", name: "BigQuery", mark: "Bq" },
-      { id: "power-bi", name: "Power BI", mark: "Pb" },
-      { id: "tableau", name: "Tableau", mark: "Ta" },
       { id: "sql-server", name: "SQL Server", mark: "Sq", via: "database" },
       { id: "postgresql", name: "PostgreSQL", mark: "Pg", via: "database" },
+      { id: "databricks", name: "Databricks", mark: "Db" },
+      { id: "power-bi", name: "Power BI", mark: "Pb" },
+      { id: "tableau", name: "Tableau", mark: "Ta" },
     ],
   },
   {
@@ -190,39 +180,10 @@ export const systemCategories: readonly SystemCategory[] = [
   },
 ];
 
-export type PickerGroup = {
-  id: string;
-  label: string;
-  systems: readonly ListedSystem[];
-};
-
-export const pickerGroups: readonly PickerGroup[] = [
-  { id: "any", label: "Any system", systems: anySystems },
-  ...systemCategories,
-];
-
-const byName = new Map<string, ListedSystem>();
-for (const system of pickerGroups.flatMap((group) => group.systems)) {
-  byName.set(system.name.toLowerCase(), system);
-}
-
-export function findSystemByName(name: string): ListedSystem | undefined {
-  return byName.get(name.trim().toLowerCase());
-}
-
-export function markFor(name: string): string {
-  const words = name
-    .replace(/[^A-Za-z0-9]+/g, " ")
-    .trim()
-    .split(/\s+/)
-    .filter((word) => word.length > 0);
-  const first = words[0] ?? "";
-  const second = words[1];
-  const raw = second ? `${first.slice(0, 1)}${second.slice(0, 1)}` : first.slice(0, 2);
-  const mark = raw.toUpperCase();
-  return mark.length > 0 ? mark : "Sy";
-}
-
-export function catalogCount(): number {
-  return systemCategories.reduce((total, category) => total + category.systems.length, 0);
+/** A short example list for the quiet “works with” section. Not a catalog UI. */
+export function exampleNames(category: SystemCategory, count = 4): string {
+  return category.systems
+    .slice(0, count)
+    .map((system) => system.name)
+    .join(", ");
 }
