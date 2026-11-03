@@ -17,7 +17,10 @@ export const BUILD_SUBHEAD =
   "Web, desktop, and mobile applications, internal tools, APIs, and AI features inside the product. Senior US-based developers, at competitive rates.";
 
 export const BUILD_VISUAL_TEXT =
-  "Decorative illustration of software being built: a wireframe draws, then resolves into a dashboard and a mobile screen, on a faint grid with a thin amber light. Not a live system.";
+  "Decorative field of amber light on black. Loose filaments gather into the outline of a custom application: a frame, a navigation rail, panels, and one line of flow. Not a live product.";
+
+export const COMPILER_VISUAL_TEXT =
+  "Decorative field of amber characters on black. Near the pointer they line up, then gather into a dark core edged in amber light. Not a live product.";
 
 export const buildCapabilities = [
   {

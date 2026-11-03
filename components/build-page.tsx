@@ -1,7 +1,7 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { Capabilities } from "@/components/build/capabilities";
 import { BuiltSection } from "@/components/build/built-section";
-import { HeroVisual } from "@/components/build/hero-visual";
 import { PricingSection } from "@/components/build/pricing-section";
 import { Breadcrumb } from "@/components/breadcrumb";
 import { CtaLink, TextLink } from "@/components/brief-link";
@@ -19,17 +19,22 @@ const crumbs = [
   { name: "Build", path: "/build" },
 ];
 
-export function BuildPage() {
+export function BuildPage({ hero, indexed = true }: { hero: ReactNode; indexed?: boolean }) {
   const offer = getOffer("build-blueprint");
   const updated = formatContentDate();
 
   return (
     <>
-      <JsonLd data={buildJsonLd(buildFaqs, offer)} />
+      {indexed ? <JsonLd data={buildJsonLd(buildFaqs, offer)} /> : null}
 
-      <section className="on-ink relative overflow-hidden bg-ink text-bone" aria-labelledby="build-heading">
-        <Container className="relative z-20 pt-28 pb-8 lg:flex lg:min-h-[92svh] lg:items-center lg:py-24">
-          <div className="max-w-xl lg:max-w-[30rem]">
+      <section id="build-hero" className="on-ink relative h-[165vh] bg-ink text-bone" aria-labelledby="build-heading">
+        <div className="sticky top-0 h-svh overflow-hidden">
+          {hero}
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-ink from-0% via-ink/90 via-[68%] to-ink/25 md:via-ink/75 md:via-[34%] md:to-transparent" />
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-ink/75 to-transparent" />
+          <div className="pointer-events-none absolute inset-x-8 bottom-0 h-px bg-gradient-to-r from-transparent via-amber/55 to-transparent" />
+          <Container className="relative z-10 flex h-full items-center pt-24 pb-12">
+          <div className="max-w-xl lg:max-w-[32rem]">
             <Breadcrumb items={crumbs} tone="light" />
             <p className="kicker mt-8 text-bone/80">01 — Build</p>
             <h1 id="build-heading" className="display mt-4 text-[clamp(2.5rem,5vw,4.5rem)]">
@@ -49,9 +54,7 @@ export function BuildPage() {
               {LOCATION} · Nationwide and remote
             </p>
           </div>
-        </Container>
-        <div className="relative z-10 h-[68svh] min-h-[440px] w-full lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:min-h-0 lg:w-[46%]">
-          <HeroVisual />
+          </Container>
         </div>
       </section>
 
