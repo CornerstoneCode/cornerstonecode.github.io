@@ -5,21 +5,27 @@ export const BUILD_TITLE =
   "Custom Software Development | Birmingham, AL & Remote | CornerstoneCode";
 
 export const BUILD_META_DESCRIPTION =
-  "Custom web, desktop, and mobile software a company owns. Senior US developers. Birmingham, AL and remote. Fixed quote after a free call.";
+  "Bespoke software for any platform, any device, any complexity. A straight answer on build versus buy. Senior US developers. Birmingham, AL and remote.";
 
 /** A sentence answer engines can quote. */
 export const BUILD_DEFINITION =
-  "CornerstoneCode builds software a company owns: web, desktop, and mobile applications, the APIs behind them, and AI features inside the product.";
+  "CornerstoneCode builds bespoke software for any platform, any device, and any complexity: web, desktop, and mobile applications, the APIs behind them, and AI features inside the product.";
 
 export const BUILD_H1 = "We build custom software for your business.";
 
-export const BUILD_LINE = "Any platform, any device. You own it.";
+export const BUILD_LINE = "Bespoke software for any platform, any device, any complexity.";
 
 export const BUILD_SUBHEAD =
   "Web, desktop, and mobile applications, internal tools, APIs, and AI features inside the product. Senior US-based developers, at competitive rates.";
 
 export const BUILD_VISUAL_TEXT =
-  "A sample operations app on a desktop monitor, a tablet, and a phone, with glass labels for web, mobile, desktop, and APIs. Sample job names and statuses, not company metrics.";
+  "A field of identical graphite blocks. One block is cut into a faceted cornerstone, lit from within, and set into the corner of a foundation. Sample software on the stones that follow: a web operations view, a phone checklist, an event stream, and an assistant that waits for a person.";
+
+export const buyWhen = [
+  "The job is commodity. Email and payroll are in this group.",
+  "A product already matches the workflow, and the seat count stays small.",
+  "The business will not outgrow what it buys.",
+] as const;
 
 export const buildComparison = [
   {

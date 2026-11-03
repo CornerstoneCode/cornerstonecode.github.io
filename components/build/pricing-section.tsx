@@ -13,7 +13,7 @@ export function PricingSection() {
           <h2 id="pricing-heading" className="display mt-4 text-[clamp(2.2rem,4.5vw,4rem)]">
             How pricing works
           </h2>
-          <p className="mt-6 max-w-sm text-lg leading-relaxed">A free call. A fixed written quote.</p>
+          <p className="mt-6 max-w-sm text-lg leading-relaxed">Competitive rates. Senior US-based developers. A free call, then a fixed written quote.</p>
           <div className="mt-8">
             <CtaLink href="/contact" tone="ink">
               Get a quote

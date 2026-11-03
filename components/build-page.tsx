@@ -1,16 +1,16 @@
 import Link from "next/link";
 import { BuildVsBuy } from "@/components/build/build-vs-buy";
-import { BuiltSection } from "@/components/build/built-section";
-import { PlatformShowcase } from "@/components/build/platform-showcase";
+import { CornerstoneCanvas } from "@/components/build/cornerstone-canvas";
+import { CornerstonePoster } from "@/components/build/cornerstone-poster";
+import { HowWeBuild } from "@/components/build/how-we-build";
 import { PricingSection } from "@/components/build/pricing-section";
-import { ProductStage } from "@/components/build/product-stage";
+import { StructureChapter } from "@/components/build/structure-chapter";
 import { Breadcrumb } from "@/components/breadcrumb";
-import { CtaLink, TextLink } from "@/components/brief-link";
+import { CtaLink } from "@/components/brief-link";
 import { Container } from "@/components/container";
-import { EngagementPath } from "@/components/engagement-path";
 import { FaqList } from "@/components/faq-list";
 import { JsonLd } from "@/components/json-ld";
-import { BUILD_H1, BUILD_LINE, BUILD_VISUAL_TEXT, buildFaqs } from "@/lib/build";
+import { BUILD_LINE, BUILD_VISUAL_TEXT, buildFaqs } from "@/lib/build";
 import { buildJsonLd } from "@/lib/json-ld";
 import { getOffer } from "@/lib/offers";
 import { CONTENT_UPDATED, formatContentDate, LOCATION } from "@/lib/site";
@@ -28,44 +28,50 @@ export function BuildPage() {
     <>
       <JsonLd data={buildJsonLd(buildFaqs, offer)} />
 
-      <section id="build-hero" className="on-ink bg-ink text-bone" aria-labelledby="build-heading">
-        <Container className="grid items-center gap-12 py-28 lg:min-h-svh lg:grid-cols-12 lg:py-24">
-          <div className="relative z-10 bg-ink lg:col-span-5">
+      <section id="build-hero" className="on-ink relative overflow-hidden bg-ink text-bone" aria-labelledby="build-heading">
+        <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-[62%] lg:block" aria-hidden="true">
+          <div className="absolute inset-0 [mask-image:linear-gradient(90deg,transparent,black_16%)]">
+            <CornerstonePoster />
+            <CornerstoneCanvas />
+          </div>
+        </div>
+        <Container className="relative z-10 grid items-center lg:min-h-svh lg:grid-cols-12">
+          <div className="bg-ink py-28 lg:col-span-5 lg:py-24">
             <Breadcrumb items={crumbs} tone="light" />
-            <p className="kicker mt-8 text-bone/80">01 — Build</p>
-            <h1 id="build-heading" className="display mt-4 text-[clamp(2.6rem,4.6vw,4.25rem)]">
-              {BUILD_H1}
+            <p className="mt-8 font-mono text-[12px] tracking-[0.1em] text-bone/70 uppercase">01 / Build · Custom software</p>
+            <h1 id="build-heading" className="mt-5 font-[family-name:var(--font-display)] text-[clamp(2.5rem,4.4vw,4.15rem)] leading-[0.94] font-medium tracking-[-0.04em] text-bone">
+              Buy what everyone has.
+              <br />
+              Build what only you have.
             </h1>
-            <p className="mt-8 max-w-md border-l border-amber pl-4 text-lg leading-relaxed text-bone">{BUILD_LINE}</p>
-            <p className="kicker mt-8 text-bone/75">Senior US-based developers · Competitive rates</p>
-            <div className="mt-10 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
-              <CtaLink href="/contact">Get a quote</CtaLink>
-              <TextLink href="#build-vs-buy" tone="light">
-                Build vs buy
-              </TextLink>
+            <p className="mt-8 max-w-lg text-lg leading-relaxed text-bone">{BUILD_LINE}</p>
+            <div className="mt-10 flex flex-col items-start gap-4">
+              <CtaLink href="/contact">Get a straight answer on build vs buy</CtaLink>
+              <Link href="#structure" className="group inline-flex min-h-11 items-center gap-3 text-sm font-semibold text-bone">
+                See how we build
+                <span className="transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden="true">
+                  →
+                </span>
+              </Link>
             </div>
-            <p className="kicker mt-8 text-bone/60">
+            <p className="mt-8 font-mono text-[12px] tracking-[0.1em] text-bone/60 uppercase">
               <time dateTime={CONTENT_UPDATED}>Last updated {updated}</time>
               <span aria-hidden="true"> · </span>
-              {LOCATION} · Nationwide and remote
+              {LOCATION}
             </p>
           </div>
-          <div className="lg:col-span-7" aria-hidden="true">
-            <div className="hidden lg:block">
-              <ProductStage />
-            </div>
-            <div className="lg:hidden">
-              <ProductStage compact />
-            </div>
-          </div>
         </Container>
+        <div className="px-5 pb-16 lg:hidden" aria-hidden="true">
+          <div className="mx-auto max-w-md">
+            <CornerstonePoster />
+          </div>
+        </div>
         <p className="sr-only">{BUILD_VISUAL_TEXT}</p>
       </section>
 
+      <StructureChapter />
       <BuildVsBuy />
-      <PlatformShowcase />
-      <EngagementPath />
-      <BuiltSection />
+      <HowWeBuild />
       <PricingSection />
 
       <section id="faq" aria-labelledby="faq-heading" className="scroll-mt-24 border-t border-stone bg-bone">
@@ -113,11 +119,11 @@ export function BuildPage() {
       <section className="bg-amber text-ink" aria-labelledby="close-heading">
         <Container className="py-16 lg:py-24">
           <h2 id="close-heading" className="display max-w-3xl text-[clamp(2.4rem,5vw,4.5rem)]">
-            Get a quote.
+            A straight answer.
           </h2>
           <div className="mt-8">
             <CtaLink href="/contact" tone="ink">
-              Get a quote
+              Get a straight answer on build vs buy
             </CtaLink>
           </div>
         </Container>
