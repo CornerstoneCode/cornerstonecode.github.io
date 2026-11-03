@@ -1,8 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Container } from "@/components/container";
-
 const chapters = [
   { n: "02", line: "Any platform.", detail: "Web" },
   { n: "03", line: "Any device.", detail: "Mobile" },
@@ -38,8 +36,8 @@ export function StructureChapter() {
   return (
     <section id="structure" ref={section} className="relative bg-ink text-bone lg:h-[340vh]" aria-labelledby="structure-heading">
       <div className="lg:sticky lg:top-0 lg:flex lg:h-svh lg:items-center">
-        <Container className="grid items-center gap-10 py-20 lg:grid-cols-12 lg:py-0">
-          <div className="lg:col-span-4">
+        <div className="grid items-center gap-8 py-16 lg:h-svh lg:grid-cols-[minmax(16rem,28vw)_60vw] lg:py-0">
+          <div className="px-5 sm:px-8">
             <p className="hidden font-mono text-[12px] tracking-[0.1em] text-amber uppercase lg:block">{current.n} / Build</p>
             <h2 id="structure-heading" className="mt-4 font-[family-name:var(--font-display)] text-[clamp(2.4rem,4.4vw,4rem)] leading-[0.94] font-medium tracking-[-0.04em]">
               The structure.
@@ -54,10 +52,10 @@ export function StructureChapter() {
               ))}
             </ol>
           </div>
-          <div className="relative hidden h-[560px] lg:col-span-8 lg:block" aria-hidden="true">
+          <div className="hidden h-[78vh] pr-8 lg:block" aria-hidden="true">
             <Stage step={step} />
           </div>
-          <div className="grid gap-8 lg:hidden">
+          <div className="grid gap-8 px-5 sm:px-8 lg:hidden">
             {chapters.map((chapter) => (
               <article key={chapter.n}>
                 <p className="font-mono text-[12px] tracking-[0.1em] text-amber uppercase">{chapter.n}</p>
@@ -66,51 +64,49 @@ export function StructureChapter() {
               </article>
             ))}
           </div>
-        </Container>
+        </div>
       </div>
     </section>
   );
 }
 
 function Stage({ step }: { step: number }) {
-  const finale = step === 3;
+  const webWide = step === 0;
   return (
-    <div className="absolute inset-0 [perspective:1200px]">
-      <div
-        className="absolute top-[12%] left-[8%] h-64 w-[26rem] transition-all duration-700 ease-[cubic-bezier(0.2,0.7,0.2,1)]"
-        style={pose(0, step, finale, "-8%, -6%, 0px")}
-      >
+    <div className="relative grid h-full grid-cols-[1.4fr_0.78fr] grid-rows-[1.05fr_0.78fr_0.82fr] gap-3">
+      <div className={webWide ? "col-span-2 row-span-3 min-h-0" : "col-span-1 row-span-2 min-h-0"}>
         <WebPanel />
       </div>
-      <div
-        className="absolute top-[14%] left-[28%] w-52 transition-all duration-700 ease-[cubic-bezier(0.2,0.7,0.2,1)]"
-        style={pose(1, step, finale, "22%, 16%, 0px")}
-      >
-        <MobilePanel />
-      </div>
-      <div
-        className="absolute top-[10%] right-[6%] h-48 w-72 transition-all duration-700 ease-[cubic-bezier(0.2,0.7,0.2,1)]"
-        style={pose(2, step, finale, "10%, -18%, 0px")}
-      >
-        <ApiPanel />
-      </div>
-      <div
-        className="absolute right-[8%] bottom-[12%] h-44 w-80 transition-all duration-700 ease-[cubic-bezier(0.2,0.7,0.2,1)]"
-        style={pose(2, step, finale, "2%, 24%, 0px")}
-      >
-        <AiPanel />
-      </div>
-      <div className={`absolute bottom-[10%] left-[42%] transition-transform duration-700 ${finale ? "scale-100" : "scale-75"}`}>
-        <span className="block h-8 w-16 border border-amber/70 bg-[#14110f] shadow-[0_0_24px_rgba(217,137,59,0.25)]" />
-      </div>
+      {step >= 1 ? (
+        <div className="min-h-0">
+          <MobilePanel />
+        </div>
+      ) : null}
+      {step >= 2 ? (
+        <div className="min-h-0">
+          <ApiPanel />
+        </div>
+      ) : null}
+      {step >= 3 ? (
+        <div className="col-span-2 min-h-0">
+          <AiPanel />
+        </div>
+      ) : null}
+      {step >= 3 ? <Connectors /> : null}
     </div>
   );
 }
 
-function pose(index: number, step: number, finale: boolean, finaleAt: string) {
-  if (finale) return { transform: `translate3d(${finaleAt}) scale(0.86)`, opacity: 1 };
-  if (index === step) return { transform: "translate3d(0,0,40px) scale(1)", opacity: 1 };
-  return { transform: "translate3d(0,12px,-80px) scale(0.96)", opacity: 0 };
+function Connectors() {
+  return (
+    <svg className="pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <g fill="none" stroke="#d9893b" strokeWidth="0.35">
+        <path d="M58 28 H 66" />
+        <path d="M78 42 V 50" />
+        <path d="M40 68 V 76" />
+      </g>
+    </svg>
+  );
 }
 
 function panelFor(detail: string) {
@@ -135,25 +131,27 @@ function Shell({ children, className = "" }: { children: ReactNode; className?: 
 
 function WebPanel() {
   return (
-    <Shell className="p-4">
-      <p className="font-mono text-[10px] tracking-[0.14em] text-bone/50 uppercase">Web · North yard</p>
-      <div className="mt-3 grid grid-cols-3 gap-2">
+    <Shell className="p-5">
+      <p className="font-mono text-[11px] tracking-[0.14em] text-bone/60 uppercase">Web · North yard</p>
+      <div className="mt-4 grid grid-cols-3 gap-3">
         {[
           ["14", "Open"],
           ["6", "On site"],
           ["3", "Waiting"],
         ].map(([value, label]) => (
           <div key={label} className="border border-bone/10 px-2 py-1.5">
-            <p className="text-lg tabular-nums">{value}</p>
-            <p className="text-[10px] text-bone/55">{label}</p>
+            <p className="text-2xl tabular-nums">{value}</p>
+            <p className="text-xs text-bone/60">{label}</p>
           </div>
         ))}
       </div>
-      <div className="mt-3 space-y-1.5 text-xs">
+      <div className="mt-4 space-y-1 text-sm">
         {[
           ["Harbor dock", "On site"],
           ["HVAC swap", "Scheduled"],
           ["Panel check", "Waiting"],
+          ["Roof leak", "On site"],
+          ["Valve swap", "Scheduled"],
         ].map(([name, status]) => (
           <div key={name} className="flex items-center justify-between border-t border-bone/10 py-1.5">
             <span>{name}</span>

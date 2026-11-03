@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { BuildVsBuy } from "@/components/build/build-vs-buy";
-import { CornerstoneCanvas } from "@/components/build/cornerstone-canvas";
-import { CornerstonePoster } from "@/components/build/cornerstone-poster";
+import { CornerstoneFilm } from "@/components/build/cornerstone-film";
 import { HowWeBuild } from "@/components/build/how-we-build";
 import { PricingSection } from "@/components/build/pricing-section";
 import { StructureChapter } from "@/components/build/structure-chapter";
@@ -29,10 +28,9 @@ export function BuildPage() {
       <JsonLd data={buildJsonLd(buildFaqs, offer)} />
 
       <section id="build-hero" className="on-ink relative overflow-hidden bg-ink text-bone" aria-labelledby="build-heading">
-        <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-[62%] lg:block" aria-hidden="true">
-          <div className="absolute inset-0 [mask-image:linear-gradient(90deg,transparent,black_16%)]">
-            <CornerstonePoster />
-            <CornerstoneCanvas />
+        <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-[58%] lg:block" aria-hidden="true">
+          <div className="absolute inset-0 [mask-image:linear-gradient(90deg,transparent,black_18%)]">
+            <CornerstoneFilm />
           </div>
         </div>
         <Container className="relative z-10 grid items-center lg:min-h-svh lg:grid-cols-12">
@@ -61,9 +59,9 @@ export function BuildPage() {
             </p>
           </div>
         </Container>
-        <div className="px-5 pb-16 lg:hidden" aria-hidden="true">
-          <div className="mx-auto max-w-md">
-            <CornerstonePoster />
+        <div className="px-5 pb-12 lg:hidden" aria-hidden="true">
+          <div className="mx-auto aspect-[9/14] max-w-sm overflow-hidden">
+            <CornerstoneFilm portrait />
           </div>
         </div>
         <p className="sr-only">{BUILD_VISUAL_TEXT}</p>

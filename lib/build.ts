@@ -19,7 +19,7 @@ export const BUILD_SUBHEAD =
   "Web, desktop, and mobile applications, internal tools, APIs, and AI features inside the product. Senior US-based developers, at competitive rates.";
 
 export const BUILD_VISUAL_TEXT =
-  "A field of identical graphite blocks. One block is cut into a faceted cornerstone, lit from within, and set into the corner of a foundation. Sample software on the stones that follow: a web operations view, a phone checklist, an event stream, and an assistant that waits for a person.";
+  "A rendered shot of identical graphite blocks. One block lifts, is cut with amber light along the seams, and sets into the corner of a foundation. Later, a web operations view, a phone checklist, an event stream, and an assistant that waits for a person lock into one grid.";
 
 export const buyWhen = [
   "The job is commodity. Email and payroll are in this group.",
