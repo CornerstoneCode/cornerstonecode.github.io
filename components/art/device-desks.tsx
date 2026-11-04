@@ -93,7 +93,6 @@ export function LaptopDesk() {
           </div>
         </section>
       </div>
-      <div className="pointer-events-none absolute inset-y-0 w-px bg-[#f0c48a]" style={{ left: "38%", boxShadow: "0 0 16px 2px rgba(217,137,59,0.9)" }} />
     </div>
   );
 }
@@ -133,7 +132,6 @@ export function PhoneDesk() {
           <span className="bg-amber px-3 py-1.5 text-[12px] font-semibold text-ink">Approve</span>
         </div>
       </div>
-      <div className="pointer-events-none absolute inset-y-0 w-px bg-[#f0c48a]" style={{ left: "38%", boxShadow: "0 0 14px 2px rgba(217,137,59,0.85)" }} />
     </div>
   );
 }

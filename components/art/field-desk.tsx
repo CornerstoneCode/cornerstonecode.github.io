@@ -1,52 +1,73 @@
 import { SitePlan } from "@/components/art/site-plan";
-import { deskApprovals, deskBlocks, deskHours, deskOrders, deskStats } from "@/lib/art/field-desk";
+import { deskApprovals, deskBlocks, deskHours, deskOrders, deskStats, navItems } from "@/lib/art/field-desk";
+
+function Spark({ points, blueprint }: { points: string; blueprint: boolean }) {
+  return (
+    <svg viewBox="0 0 44 18" className="mt-1 h-4 w-11" aria-hidden="true">
+      <polyline points={points} fill="none" stroke={blueprint ? "#e7c49a" : "#d9893b"} strokeWidth="1.4" />
+    </svg>
+  );
+}
 
 export function FieldDesk({ mode }: { mode: "ui" | "blueprint" }) {
   const blueprint = mode === "blueprint";
-  const shell = blueprint
-    ? "border border-[#e7c49a]/70 bg-[#100e0c] text-[#f4f1ec]"
-    : "border border-bone/10 bg-[#161311] text-bone";
-  const hair = blueprint ? "border-[#e7c49a]/45" : "border-bone/10";
-  const mute = blueprint ? "text-[#e7c49a]" : "text-bone/60";
-  const label = "font-mono text-[10px] tracking-[0.14em] uppercase";
+  const shell = blueprint ? "bg-[#100e0c] text-[#f4f1ec]" : "bg-[#161311] text-bone";
+  const hair = blueprint ? "border-[#e7c49a]/50" : "border-bone/10";
+  const mute = blueprint ? "text-[#e7c49a]" : "text-bone/65";
+  const label = "font-mono text-[9px] tracking-[0.14em] uppercase";
+  const dim = blueprint ? "text-[#f0c48a]" : "text-bone/45";
 
   return (
-    <div className={`flex h-full w-full flex-col ${shell}`}>
-      <header className={`flex h-11 shrink-0 items-center justify-between border-b px-4 ${hair}`}>
-        <div className="flex items-center gap-3">
-          <span className={`h-2 w-2 ${blueprint ? "border border-[#e7c49a]" : "bg-amber"}`} />
-          <span className={`${label} ${mute}`}>Field desk</span>
-        </div>
-        <span className={`${label} ${mute}`}>Tue · 14:02</span>
-        <span className={`text-[12px] ${blueprint ? "text-[#f4f1ec]" : "text-bone/80"}`}>North yard</span>
-      </header>
-      <div className="grid min-h-0 flex-1" style={{ gridTemplateColumns: "38% 1fr" }}>
-        <section className={`flex min-h-0 flex-col border-r p-3 ${hair}`}>
+    <div className={`grid h-full w-full ${shell}`} style={{ gridTemplateColumns: "38% 1fr" }}>
+      <div className={`flex min-h-0 border-r ${hair}`}>
+      <nav className="flex w-11 shrink-0 flex-col items-center gap-2 py-3">
+        <span className={`mb-1 h-2 w-2 ${blueprint ? "border border-[#e7c49a]" : "bg-amber"}`} />
+        {navItems.map((item, index) => (
+          <span
+            key={item}
+            className={`flex h-7 w-7 items-center justify-center border text-[9px] ${index === 0 ? (blueprint ? "border-[#e7c49a] text-[#e7c49a]" : "border-amber text-amber") : `${hair} ${mute}`}`}
+          >
+            {item.slice(0, 1)}
+          </span>
+        ))}
+        <span className={`${label} mt-auto ${dim}`}>44</span>
+      </nav>
+        <section className="flex min-h-0 min-w-0 flex-1 flex-col p-2.5">
           <div className="flex items-baseline justify-between">
             <p className={`${label} ${mute}`}>Site plan</p>
-            <p className={`${label} ${mute}`}>6 zones</p>
+            <p className={`${label} ${dim}`}>6 zones</p>
           </div>
-          <div className="mt-2 min-h-0 flex-1">
+          <div className="mt-1.5 min-h-0 flex-1">
             <SitePlan mode={mode} />
           </div>
-          {blueprint ? <p className={`${label} mt-2 text-[#e7c49a]`}>site plan: 6 zones · 1:200</p> : null}
         </section>
-        <section className="flex min-h-0 flex-col gap-3 p-3">
-          <div className="grid grid-cols-4 gap-2">
+      </div>
+        <section className="flex min-h-0 flex-col gap-2 p-2.5">
+          <header className="flex items-center gap-2">
+            <p className="text-[13px] tracking-[-0.03em]">Field desk</p>
+            <div className={`flex h-7 min-w-0 flex-1 items-center border px-2 ${hair}`}>
+              <span className={`${label} ${mute}`}>Search orders, crews, bins</span>
+            </div>
+            <span className={`${label} ${mute}`}>14:02</span>
+          </header>
+          <div className="grid grid-cols-4 gap-1.5">
             {deskStats.map((stat) => (
-              <div key={stat.label} className={`border px-2.5 py-1.5 ${hair} ${blueprint ? "" : "bg-[#1c1916]"}`}>
-                <p className={`text-[22px] leading-none tracking-[-0.04em] ${blueprint ? "text-[#f4f1ec]" : "text-bone"}`}>{stat.value}</p>
+              <div key={stat.label} className={`border px-2 py-1.5 ${hair} ${blueprint ? "" : "bg-[#1c1916]"}`}>
+                <div className="flex items-start justify-between">
+                  <p className="text-[18px] leading-none tracking-[-0.04em]">{stat.value}</p>
+                  <Spark points={stat.spark} blueprint={blueprint} />
+                </div>
                 <p className={`${label} mt-1 ${mute}`}>{stat.label}</p>
               </div>
             ))}
           </div>
-          <div className={`border px-2.5 py-2 ${hair}`}>
+          <div className={`border px-2 py-1.5 ${hair}`}>
             <div className="flex items-baseline justify-between">
               <p className={`${label} ${mute}`}>Today</p>
-              {blueprint ? <p className={`${label} text-[#e7c49a]`}>window: 6 hours</p> : <p className={`${label} ${mute}`}>07:00–15:00</p>}
+              <p className={`${label} ${dim}`}>window: 6 h</p>
             </div>
-            <div className="mt-2 grid grid-cols-[52px_1fr] gap-2">
-              <div />
+            <div className="mt-1.5 grid grid-cols-[44px_1fr] gap-1.5">
+              <span />
               <div className={`grid grid-cols-5 ${label} ${mute}`}>
                 {deskHours.map((hour) => (
                   <span key={hour}>{hour}</span>
@@ -54,45 +75,43 @@ export function FieldDesk({ mode }: { mode: "ui" | "blueprint" }) {
               </div>
               {deskBlocks.map((row) => (
                 <div key={row.crew} className="contents">
-                  <span className={`${label} ${mute}`}>{row.crew}</span>
+                  <span className={`flex items-center gap-1 ${label} ${mute}`}>
+                    <span className={`h-1.5 w-1.5 rounded-full ${blueprint ? "border border-[#e7c49a]" : "bg-amber"}`} />
+                    {row.crew.slice(2)}
+                  </span>
                   <div className="grid grid-cols-5 gap-1">
                     {row.jobs.map((on, index) => (
-                      <span key={`${row.crew}-${index}`} className={`h-3 ${on ? (blueprint ? "border border-[#e7c49a]" : "bg-amber/80") : blueprint ? "border border-bone/15" : "bg-bone/10"}`} />
+                      <span key={`${row.crew}-${index}`} className={`h-2.5 ${on ? (blueprint ? "border border-[#e7c49a]" : "bg-amber/85") : blueprint ? "border border-bone/20" : "bg-bone/10"}`} />
                     ))}
                   </div>
                 </div>
               ))}
             </div>
           </div>
-          <div className={`min-h-0 flex-1 border ${hair}`}>
-            <div className={`flex items-center justify-between border-b px-2.5 py-1.5 ${hair}`}>
+          <div className={`min-h-0 border ${hair}`}>
+            <div className={`flex items-center justify-between border-b px-2 py-1 ${hair}`}>
               <p className={`${label} ${mute}`}>Work orders</p>
-              {blueprint ? <p className={`${label} text-[#e7c49a]`}>crew roster: 14 fields</p> : <p className={`${label} ${mute}`}>5 shown</p>}
+              <p className={`${label} ${dim}`}>roster: 14 fields</p>
             </div>
-            <table className="w-full text-left text-[12px]">
-              <tbody>
-                {deskOrders.map((order) => (
-                  <tr key={order.id} className={`border-b last:border-0 ${hair}`}>
-                    <td className={`px-2.5 py-1.5 font-mono text-[10px] ${mute}`}>{order.id}</td>
-                    <td className="px-2 py-1.5">{order.place}</td>
-                    <td className={`px-2 py-1.5 ${blueprint ? "text-[#f4f1ec]/80" : "text-bone/75"}`}>{order.task}</td>
-                    <td className={`px-2 py-1.5 font-mono text-[10px] ${mute}`}>{order.crew}</td>
-                    <td className="px-2.5 py-1.5 text-right">
-                      <span className={order.state === "On site" ? (blueprint ? "text-[#e7c49a]" : "bg-amber px-1.5 py-0.5 text-[10px] text-ink") : `text-[10px] ${mute}`}>{order.state}</span>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+            {deskOrders.map((order) => (
+              <div key={order.id} className={`grid grid-cols-[62px_16px_1fr_1.1fr_36px_72px] items-center border-b px-2 py-[3px] text-[11px] last:border-0 ${hair}`}>
+                <span className={`font-mono text-[9px] ${mute}`}>{order.id}</span>
+                <span className={`h-1.5 w-1.5 rounded-full ${order.state === "On site" ? "bg-amber" : order.state === "Waiting" ? "border border-bone/40" : "bg-bone/40"}`} />
+                <span>{order.place}</span>
+                <span className={blueprint ? "text-[#f4f1ec]/80" : "text-bone/75"}>{order.task}</span>
+                <span className={`flex h-4 w-4 items-center justify-center rounded-full border text-[8px] ${hair}`}>{order.crew.slice(2)}</span>
+                <span className={`text-right text-[10px] ${order.state === "On site" ? "text-amber" : mute}`}>{order.state}</span>
+              </div>
+            ))}
           </div>
           <div className={`border ${hair}`}>
-            <div className={`flex items-center justify-between border-b px-2.5 py-1.5 ${hair}`}>
+            <div className={`flex items-center justify-between border-b px-2 py-1 ${hair}`}>
               <p className={`${label} ${mute}`}>Approvals</p>
-              <p className={`${label} ${blueprint ? "text-[#e7c49a]" : mute}`}>approval rule: &gt;$5k</p>
+              <p className={`${label} ${dim}`}>rule: &gt;$5k</p>
             </div>
             {deskApprovals.map((row) => (
-              <div key={row.id} className={`grid grid-cols-[64px_1fr_72px_88px] items-center border-b px-2.5 py-1.5 text-[12px] last:border-0 ${hair}`}>
-                <span className={`font-mono text-[10px] ${mute}`}>{row.id}</span>
+              <div key={row.id} className={`grid grid-cols-[52px_1fr_64px_92px] items-center border-b px-2 py-1 text-[11px] last:border-0 ${hair}`}>
+                <span className={`font-mono text-[9px] ${mute}`}>{row.id}</span>
                 <span>{row.item}</span>
                 <span className="tabular-nums">{row.amount}</span>
                 <span className={`text-right text-[10px] ${row.state === "Needs a person" ? "text-amber" : mute}`}>{row.state}</span>
@@ -100,25 +119,30 @@ export function FieldDesk({ mode }: { mode: "ui" | "blueprint" }) {
             ))}
           </div>
         </section>
-      </div>
     </div>
   );
 }
 
-export function DeskSlab() {
+export function DeskFace() {
   return (
-    <div className="relative h-full w-full overflow-hidden bg-[#100e0c] shadow-[0_30px_80px_rgba(0,0,0,0.55)]">
+    <div className="relative h-full w-full overflow-hidden bg-[#100e0c]">
       <FieldDesk mode="ui" />
       <div className="absolute inset-0" style={{ clipPath: "inset(0 62% 0 0)" }}>
         <FieldDesk mode="blueprint" />
       </div>
       <div
-        className="absolute top-0 bottom-0 w-px bg-[#f0c48a]"
+        className="absolute top-0 bottom-0"
         style={{
           left: "38%",
-          boxShadow: "0 0 12px 2px rgba(217,137,59,0.85), 0 0 28px 6px rgba(217,137,59,0.35)",
+          width: 2,
+          background: "#f6d7a8",
+          boxShadow: "0 0 10px 2px rgba(217,137,59,0.95), 0 0 28px 8px rgba(217,137,59,0.45)",
         }}
       />
     </div>
   );
+}
+
+export function DeskSlab() {
+  return <DeskFace />;
 }

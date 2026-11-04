@@ -1,12 +1,13 @@
 import Image from "next/image";
 import { LaptopDesk, PhoneDesk } from "@/components/art/device-desks";
+import { DevicesStage } from "@/components/art/devices-stage";
 import { DeskSlab, FieldDesk } from "@/components/art/field-desk";
 import { HeroStage } from "@/components/art/hero-stage";
 import { WallStage } from "@/components/art/wall-stage";
 import { wallScreens } from "@/components/art/wall-screens";
 import Link from "next/link";
 
-const frames = ["hero", "desk", "blueprint", "laptop", "phone", "wall", ...wallScreens.map((screen) => screen.id)] as const;
+const frames = ["hero", "desk", "blueprint", "devices", "laptop", "phone", "wall", ...wallScreens.map((screen) => screen.id)] as const;
 
 export function ArtPreview({ frame }: { frame: string }) {
   if (frame === "hero") {
@@ -31,6 +32,13 @@ export function ArtPreview({ frame }: { frame: string }) {
         <div style={{ width: 1080, height: 640 }}>
           <DeskSlab />
         </div>
+      </div>
+    );
+  }
+  if (frame === "devices") {
+    return (
+      <div className="fixed inset-0 z-[80] bg-[#100e0c]">
+        <DevicesStage />
       </div>
     );
   }
