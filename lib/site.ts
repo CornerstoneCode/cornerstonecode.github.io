@@ -1,15 +1,12 @@
 /**
  * Canonical site URL.
- * TODO: Mike — confirm the production domain before launch.
+ * TODO: Mike — cornerstonecode.com is not owned (it is parked for sale). A real domain is needed.
  * app/llms.txt/route.ts repeats this URL and CONTACT_EMAIL.
  */
 export const SITE_URL = "https://cornerstonecode.com";
 
-/**
- * Public inbox used by the brief form's mailto fallback.
- * TODO: Mike — replace with the real CornerstoneCode address.
- */
-export const CONTACT_EMAIL = "hello@example.com";
+/** Inbox for the brief form and public contact links. */
+export const CONTACT_EMAIL = "mike.gotfryd@icloud.com";
 
 export const SITE_NAME = "CornerstoneCode";
 
