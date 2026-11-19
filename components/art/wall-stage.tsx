@@ -1,18 +1,18 @@
 import Image from "next/image";
 
 const shots = [
-  { src: "map", x: 280, y: 20, w: 420, h: 250, z: 30 },
-  { src: "schedule", x: 720, y: 0, w: 360, h: 230, z: 10 },
-  { src: "model", x: 1100, y: 30, w: 300, h: 190, z: 50 },
-  { src: "inspect", x: 180, y: 250, w: 170, h: 280, z: 20 },
-  { src: "crew", x: 380, y: 290, w: 300, h: 220, z: 0 },
-  { src: "flow", x: 700, y: 250, w: 340, h: 160, z: 40 },
-  { src: "inventory", x: 1060, y: 240, w: 280, h: 210, z: 15 },
-  { src: "watch", x: 200, y: 560, w: 150, h: 150, z: 60 },
-  { src: "kiosk", x: 380, y: 530, w: 200, h: 250, z: 25 },
-  { src: "analytics", x: 610, y: 450, w: 280, h: 200, z: 5 },
-  { src: "approve", x: 910, y: 470, w: 250, h: 170, z: 35 },
-  { src: "pick", x: 1180, y: 480, w: 220, h: 170, z: 8 },
+  { src: "map", x: 250, y: 8, w: 440, h: 272, z: 30 },
+  { src: "schedule", x: 710, y: 0, w: 380, h: 235, z: 12 },
+  { src: "model", x: 1110, y: 24, w: 300, h: 188, z: 48 },
+  { src: "inspect", x: 150, y: 250, w: 168, h: 268, z: 22 },
+  { src: "crew", x: 340, y: 300, w: 300, h: 232, z: 4 },
+  { src: "flow", x: 660, y: 250, w: 400, h: 186, z: 40 },
+  { src: "inventory", x: 1080, y: 230, w: 270, h: 198, z: 16 },
+  { src: "watch", x: 130, y: 540, w: 118, h: 190, z: 64 },
+  { src: "kiosk", x: 270, y: 530, w: 168, h: 274, z: 28 },
+  { src: "analytics", x: 460, y: 530, w: 280, h: 184, z: 8 },
+  { src: "approve", x: 760, y: 470, w: 280, h: 175, z: 36 },
+  { src: "pick", x: 1060, y: 460, w: 250, h: 190, z: 10 },
 ] as const;
 
 export function WallStage({ images }: { images: Record<string, string> }) {
