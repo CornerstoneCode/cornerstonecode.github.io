@@ -1,3 +1,4 @@
+import { buildFaqs, BUILD_H1, BUILD_META_DESCRIPTION, BUILD_SUBHEAD } from "@/lib/build";
 import { connectFaqs, CONNECT_H1, CONNECT_META_DESCRIPTION, CONNECT_SUBHEAD } from "@/lib/connect";
 import type { Faq } from "@/lib/faqs";
 import { FEE_CREDIT, getOffer, startingFeeSentence, type OfferSlug } from "@/lib/offers";
@@ -64,37 +65,35 @@ export const pillars: readonly Pillar[] = [
     slug: "build",
     name: "Build",
     summary: "Custom software for web, desktop, and mobile when the spreadsheet or the off-the-shelf tool is the real system.",
-    heroLine: "You have a spec, a sketch, or a spreadsheet nobody else can run.",
-    subhead:
-      "We design and build the software you own: web, desktop, and mobile, plus internal tools, portals, and field apps. The first release is something people can use.",
-    fit: "Startups and companies whose tools do not fit",
+    heroLine: BUILD_H1,
+    subhead: BUILD_SUBHEAD,
+    fit: "Companies that need software of their own",
     seoTitle: "Custom Software for Web, Desktop, and Mobile",
-    metaDescription:
-      "Custom software for web, desktop, and mobile, plus internal tools and interface design. A Build Blueprint in about two weeks, then a fixed-price build. Birmingham, working nationwide.",
+    metaDescription: BUILD_META_DESCRIPTION,
     llmsLine:
-      "Custom web, desktop, and mobile software, internal tools, portals, field apps, and interface design, for startups and for companies whose off-the-shelf tools do not fit.",
+      "Custom software a company owns: web apps, desktop apps, mobile apps, internal tools and portals, APIs and backends, and AI features built into the product. Senior US-based developers. A fixed written quote after a free call.",
     pains: [
-      "The off-the-shelf tool covers the demo. The exception on the floor is the actual job.",
-      "The process lives in a spreadsheet one person maintains.",
-      "You can describe the product. Nobody has turned that into screens and a build plan.",
-      "Field crews, a warehouse, or the office work around the software instead of in it.",
-      "A vendor quote assumed a workflow your people do not follow.",
+      "Web applications",
+      "Desktop applications",
+      "Mobile applications",
+      "Internal tools and portals",
+      "APIs, backends, and AI features inside the product",
     ],
     deliverables: [
-      "Custom software for web, desktop, and mobile",
-      "Internal tools, portals, and field or operations apps",
-      "Interface design: the flows and the screens, built against, not handed off as a picture",
-      "A first release people can use",
-      "A fixed price for the next slice, when you start from a Build Blueprint",
+      "Web, desktop, and mobile software",
+      "Internal tools and portals",
+      "APIs and backends",
+      "AI features inside the product, with a person approving a change",
+      "A first release people can use, and the code that runs it",
     ],
     audiences: [
       {
-        name: "Startups",
-        detail: "You can already describe the product. You need the interface and a first release you own.",
+        name: "A product to ship",
+        detail: "Web, desktop, or mobile. The first release is software people can use.",
       },
       {
-        name: "Operating companies",
-        detail: "The packaged tool misses the exception that is the work. You need software shaped to that operation.",
+        name: "A tool for the operation",
+        detail: "Internal software and portals, with the API behind them.",
       },
     ],
     offerSlugs: ["build-blueprint"],
@@ -112,38 +111,9 @@ export const pillars: readonly Pillar[] = [
         items: ["Flows", "Screens", "A clickable prototype"],
       },
     ],
-    faqs: [
-      {
-        question: "What does a Build Blueprint cost, and how long does it take?",
-        answer: `A Build Blueprint takes about two weeks. ${startingFeeSentence("build-blueprint")} ${FEE_CREDIT} You leave with a specification, a clickable prototype, and a fixed price for the build.`,
-      },
-      {
-        question: "What is included in a custom software build?",
-        answer:
-          "The interface, the software behind it, and a first release people can use. That can be a web app, a desktop app, a mobile app, an internal tool, a portal, or a field app. The blueprint names which of those are in the first release.",
-      },
-      {
-        question: "Do you design the interface as well as build the software?",
-        answer:
-          "Yes. Flows and screens are part of the engagement. The prototype in a Build Blueprint is something you can click through before build work is priced.",
-      },
-      {
-        question: "Who is this for?",
-        answer:
-          "Startups building the product they can already describe, and companies whose off-the-shelf tools do not fit the operation. If a packaged product already does the job, we will say so.",
-      },
-      {
-        question: "Who does the work?",
-        answer: whoWorks,
-      },
-      {
-        question: "What happens after the first release?",
-        answer:
-          "You can stop, with the software and the notes. Or a monthly retainer covers maintenance and the next change. Hosting is part of Modernize when the application needs a home.",
-      },
-    ],
+    faqs: buildFaqs,
     related: ["connect", "modernize"],
-    close: "Bring the sketch, the spreadsheet, or the workflow the current tool cannot hold.",
+    close: "Tell us what the software needs to do.",
   },
   {
     slug: "connect",

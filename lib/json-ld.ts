@@ -1,3 +1,4 @@
+import { BUILD_DEFINITION, BUILD_TITLE } from "@/lib/build";
 import { CONNECT_DEFINITION, CONNECT_TITLE } from "@/lib/connect";
 import type { Faq } from "@/lib/faqs";
 import { SHOW_PRICES, type Offer } from "@/lib/offers";
@@ -260,6 +261,35 @@ export function connectJsonLd(faqs: readonly Faq[], offer: Offer) {
         { name: "Connect", path: "/connect" },
       ]),
       ...services,
+      faqPageNode(faqs, `${url}#faq`),
+    ],
+  };
+}
+
+export function buildJsonLd(faqs: readonly Faq[], offer: Offer) {
+  const url = `${SITE_URL}/build`;
+  const service: Record<string, unknown> = {
+    "@type": "Service",
+    "@id": `${url}#service`,
+    name: BUILD_TITLE,
+    serviceType: "Custom software development",
+    description: BUILD_DEFINITION,
+    url,
+    provider: { "@id": orgId },
+    areaServed: areaServed(),
+    dateModified: CONTENT_UPDATED,
+    offers: offerNode(offer),
+  };
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      organizationNode(),
+      breadcrumbNode([
+        { name: "Home", path: "/" },
+        { name: "Build", path: "/build" },
+      ]),
+      service,
       faqPageNode(faqs, `${url}#faq`),
     ],
   };
