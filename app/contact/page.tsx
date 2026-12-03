@@ -1,12 +1,13 @@
 import Image from "next/image";
 import { Breadcrumb } from "@/components/breadcrumb";
 import { BriefForm } from "@/components/brief-form";
+import { ObfuscatedEmail } from "@/components/obfuscated-email";
 import { Container } from "@/components/container";
 import { JsonLd } from "@/components/json-ld";
 import { pageJsonLd } from "@/lib/json-ld";
 import { cornerstoneStill } from "@/lib/media";
 import { pageMetadata } from "@/lib/metadata";
-import { CONTACT_EMAIL, LOCATION, PRINCIPAL_NAME } from "@/lib/site";
+import { LOCATION, PRINCIPAL_NAME } from "@/lib/site";
 
 const crumbs = [
   { name: "Home", path: "/" },
@@ -16,7 +17,7 @@ const crumbs = [
 export const metadata = pageMetadata({
   title: "Book a 30-minute call",
   description:
-    "Book a 30-minute call with Mike Gotfryd at CornerstoneCode in Birmingham, Alabama. The form opens your email app. Clients nationwide and remote.",
+    "Book a 30-minute call with Mike Gotfryd at CornerstoneCode in Birmingham, Alabama. Clients nationwide and remote.",
   path: "/contact",
 });
 
@@ -37,15 +38,13 @@ export default function ContactPage() {
         <Container className="grid grid-cols-12 gap-x-6 gap-y-12 py-16 lg:py-24">
           <div className="col-span-12 lg:col-span-5">
             <p className="max-w-md text-lg leading-relaxed text-body">
-              Thirty minutes with {PRINCIPAL_NAME}. Bring the systems, the application, or the decision. The form opens an email. Nothing is sent from this website. If it is not a fit, you will hear that.
+              Thirty minutes with {PRINCIPAL_NAME}. Bring the systems, the application, or the decision. If it is not a fit, you will hear that.
             </p>
             <dl className="mt-10 border-t border-stone">
               <div className="border-b border-stone py-4">
                 <dt className="kicker text-body">Email</dt>
                 <dd className="mt-2">
-                  <a className="text-ink underline underline-offset-4" href={`mailto:${CONTACT_EMAIL}`}>
-                    {CONTACT_EMAIL}
-                  </a>
+                  <ObfuscatedEmail className="text-ink underline underline-offset-4" />
                 </dd>
               </div>
               <div className="border-b border-stone py-4">
@@ -60,7 +59,7 @@ export default function ContactPage() {
           </div>
           <div className="col-span-12 lg:col-span-6 lg:col-start-7">
             <h2 className="sr-only">Request the call</h2>
-            <BriefForm email={CONTACT_EMAIL} />
+            <BriefForm />
           </div>
         </Container>
       </section>

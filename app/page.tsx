@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { BriefForm } from "@/components/brief-form";
+import { ObfuscatedEmail } from "@/components/obfuscated-email";
 import { BriefLink, CtaLink, TextLink } from "@/components/brief-link";
 import { Container } from "@/components/container";
 import { EngagementPath } from "@/components/engagement-path";
@@ -17,7 +18,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { offers } from "@/lib/offers";
 import { tilePillars } from "@/lib/services";
 import { pillarCode, pillarPath, type PillarSlug } from "@/lib/slugs";
-import { CONTACT_EMAIL, HERO_HEADLINE, HERO_SUBHEAD, HERO_SUBLINE, LOCATION, SITE_DESCRIPTION } from "@/lib/site";
+import { HERO_HEADLINE, HERO_SUBHEAD, HERO_SUBLINE, LOCATION, SITE_DESCRIPTION } from "@/lib/site";
 
 const pillarClips: Record<Exclude<PillarSlug, "ai">, (typeof clips)[Exclude<PillarSlug, "ai">]> = {
   build: clips.build,
@@ -181,15 +182,11 @@ export default function HomePage() {
               Book a 30-minute call
             </h2>
             <p className="mt-5 text-base leading-relaxed">
-              Or write directly to{" "}
-              <a className="font-semibold underline underline-offset-4" href={`mailto:${CONTACT_EMAIL}`}>
-                {CONTACT_EMAIL}
-              </a>
-              .
+              Or write directly to <ObfuscatedEmail className="font-semibold underline underline-offset-4" />.
             </p>
           </div>
           <div className="col-span-12 lg:col-span-7 lg:col-start-6">
-            <BriefForm email={CONTACT_EMAIL} tone="amber" />
+            <BriefForm tone="amber" />
           </div>
         </Container>
       </section>

@@ -1,10 +1,11 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { Container } from "@/components/container";
+import { ObfuscatedEmail } from "@/components/obfuscated-email";
 import { Wordmark } from "@/components/mark";
 import { pillars } from "@/lib/services";
 import { pillarPath } from "@/lib/slugs";
-import { BIRMINGHAM_PATH, CONTACT_EMAIL, LOCATION, SITE_NAME } from "@/lib/site";
+import { BIRMINGHAM_PATH, LOCATION, SITE_NAME } from "@/lib/site";
 
 export function SiteFooter() {
   const year = new Date().getFullYear();
@@ -56,9 +57,7 @@ export function SiteFooter() {
           <p className="kicker text-bone/60">
             © {year} {SITE_NAME}
           </p>
-          <a href={`mailto:${CONTACT_EMAIL}`} className="inline-flex min-h-11 items-center text-sm text-bone/80 hover:text-bone">
-            {CONTACT_EMAIL}
-          </a>
+          <ObfuscatedEmail className="inline-flex min-h-11 items-center text-sm text-bone/80 hover:text-bone" />
         </Container>
       </div>
     </footer>
