@@ -295,6 +295,43 @@ export function buildJsonLd(faqs: readonly Faq[], offer: Offer) {
   };
 }
 
+export function practiceJsonLd({
+  path,
+  name,
+  serviceType,
+  description,
+  crumbs,
+  faqs,
+  offers,
+}: {
+  path: string;
+  name: string;
+  serviceType: string;
+  description: string;
+  crumbs: readonly Crumb[];
+  faqs: readonly Faq[];
+  offers: readonly Offer[];
+}) {
+  const url = `${SITE_URL}${path}`;
+  const service: Record<string, unknown> = {
+    "@type": "Service",
+    "@id": `${url}#service`,
+    name,
+    serviceType,
+    description,
+    url,
+    provider: { "@id": orgId },
+    areaServed: areaServed(),
+    dateModified: CONTENT_UPDATED,
+    offers: offers.map((offer) => offerNode(offer)),
+  };
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [organizationNode(), breadcrumbNode(crumbs), service, faqPageNode(faqs, `${url}#faq`)],
+  };
+}
+
 export function birminghamPlaceNode() {
   return {
     "@type": "ProfessionalService",

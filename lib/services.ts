@@ -1,7 +1,10 @@
+import { AI_LLMS, AI_META_DESCRIPTION } from "@/lib/ai";
 import { buildFaqs, BUILD_H1, BUILD_META_DESCRIPTION, BUILD_SUBHEAD } from "@/lib/build";
 import { connectFaqs, CONNECT_H1, CONNECT_META_DESCRIPTION, CONNECT_SUBHEAD } from "@/lib/connect";
+import { LEAD_LLMS, LEAD_META_DESCRIPTION } from "@/lib/lead";
+import { MODERNIZE_LLMS, MODERNIZE_META_DESCRIPTION } from "@/lib/modernize";
 import type { Faq } from "@/lib/faqs";
-import { FEE_CREDIT, getOffer, startingFeeSentence, type OfferSlug } from "@/lib/offers";
+import { FEE_CREDIT, startingFeeSentence, type OfferSlug } from "@/lib/offers";
 import { pillarCode, pillarPath, pillarSlugs, type PillarSlug } from "@/lib/slugs";
 
 export type { PillarSlug };
@@ -51,11 +54,6 @@ export type Pillar = {
   bridge?: Bridge;
   close: string;
 };
-
-const systemsNote =
-  "A name on this list is a system we can work with. It is not a client claim and not a partnership.";
-
-export { systemsNote };
 
 const whoWorks =
   "Mike Gotfryd does the work. The person who scopes it is the person who builds it. There is no handoff to a junior bench.";
@@ -178,10 +176,8 @@ export const pillars: readonly Pillar[] = [
       "We rebuild or replace the application people still depend on, while the business keeps running. Then we host it and maintain it.",
     fit: "Applications the business still runs",
     seoTitle: "Legacy Application Modernization and Hosting",
-    metaDescription:
-      "Rebuild or replace a legacy application without stopping the business, then host and maintain it. Start with a Legacy App Health Check of one to two weeks.",
-    llmsLine:
-      "Legacy application modernization: rebuild or replace an aging app without stopping the business, then host and maintain it, including a repeatable release.",
+    metaDescription: MODERNIZE_META_DESCRIPTION,
+    llmsLine: MODERNIZE_LLMS,
     pains: [
       "One person knows how the nightly job works.",
       "A small change takes weeks because nobody trusts the side effects.",
@@ -260,10 +256,8 @@ export const pillars: readonly Pillar[] = [
       "Fractional CTO, architecture reviews, technical roadmaps, and a practical way for a team to use AI coding agents: written specs, review capacity, standards, and reusable skills.",
     fit: "Companies without a full-time CTO",
     seoTitle: "Fractional CTO and Agentic SDLC",
-    metaDescription:
-      "Fractional CTO, architecture reviews, technical roadmaps, and governed AI coding. An Architecture Review takes one to two weeks. Based in Birmingham, working nationwide.",
-    llmsLine:
-      "Fractional CTO, architecture reviews, technical roadmaps, team and process design, and Agentic SDLC: governance, review capacity, standards, reusable skills, and spec-driven development for AI coding agents.",
+    metaDescription: LEAD_META_DESCRIPTION,
+    llmsLine: LEAD_LLMS,
     pains: [
       "Architecture decisions are happening in pull requests, and nobody owns the whole.",
       "Three teams picked three stacks. None of them wrote down why.",
@@ -346,10 +340,8 @@ export const pillars: readonly Pillar[] = [
       "We build assistants, applied AI, and agents that take a real action inside your systems, with evaluations, human approval, and an audit trail. We also say when the first step is a plan, not a build.",
     fit: "Teams with a stalled pilot, or a decision to make",
     seoTitle: "AI Agents, Applied AI, and AI Strategy",
-    metaDescription:
-      "AI agents and applied AI wired into the systems you already run, plus strategy and readiness when a build is premature. The hard part of an agent is the integration.",
-    llmsLine:
-      "Two doors: we build generative AI, applied AI, and agents with guardrails, evaluations, human approval, audit trails, and cost controls; we advise on strategy, readiness, use cases, model choice, governance, token cost, and training.",
+    metaDescription: AI_META_DESCRIPTION,
+    llmsLine: AI_LLMS,
     pains: [
       "A chatbot demo impressed the room. It cannot see the order, the invoice, or the policy.",
       "Nobody can say what the model is allowed to do, or who approves an action.",
@@ -474,7 +466,3 @@ export function isPillarSlug(slug: string): slug is PillarSlug {
 export const tilePillars = pillars.filter(
   (pillar): pillar is Pillar & { slug: Exclude<PillarSlug, "ai"> } => pillar.slug !== "ai",
 );
-
-export function offersOnPillar(pillar: Pillar) {
-  return pillar.offerSlugs.map((slug) => getOffer(slug));
-}
