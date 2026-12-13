@@ -21,7 +21,7 @@ export function SiteFooter() {
             <p className="display mt-6 max-w-xl text-[clamp(1.8rem,3vw,2.6rem)]">We earn your business one project at a time.</p>
           </div>
           <p className="max-w-xs text-sm leading-relaxed text-bone/75">
-            Senior, US-based. {LOCATION}. Nationwide and remote. Competitive, fair rates, quoted after a free call.
+            A senior-led firm in {LOCATION}, working with companies across the country.
           </p>
         </div>
         <ul className="mt-12 grid gap-2 border-t border-bone/15 pt-8 sm:grid-cols-2 lg:grid-cols-5">

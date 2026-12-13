@@ -4,7 +4,6 @@ import { Container } from "@/components/container";
 import { FaqList } from "@/components/faq-list";
 import { JsonLd } from "@/components/json-ld";
 import { OfferDetail } from "@/components/offer-card";
-import { PracticeValue } from "@/components/practice-value";
 import { offerFaqs } from "@/lib/faqs";
 import { pageJsonLd } from "@/lib/json-ld";
 import { pageMetadata } from "@/lib/metadata";
@@ -36,7 +35,6 @@ export default function OffersPage() {
           <BriefLink />
         </div>
       </Container>
-      <PracticeValue tone="ink" />
       <Container className="py-8 lg:py-12">
         {offers.map((offer, index) => (
           <OfferDetail key={offer.slug} offer={offer} heading="h2" index={index} />

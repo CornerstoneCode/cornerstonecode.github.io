@@ -1,7 +1,6 @@
-import { BUILD_DEFINITION, BUILD_TITLE } from "@/lib/build";
-import { CONNECT_DEFINITION, CONNECT_TITLE } from "@/lib/connect";
 import type { Faq } from "@/lib/faqs";
 import { SHOW_PRICES, type Offer } from "@/lib/offers";
+import { getPillar } from "@/lib/services";
 import {
   HEYPOCKET_INSTALL_URL,
   HEYPOCKET_SYNC_DESCRIPTION,
@@ -18,13 +17,17 @@ import {
   CONTACT_EMAIL,
   CONTENT_UPDATED,
   HEYPOCKET_SYNC_PATH,
+  GITHUB_URL,
+  LINKEDIN_URL,
   LOCATION,
   METRO_CITIES,
   PRINCIPAL_NAME,
+  PRINCIPAL_ROLE,
   REACH_CITIES,
   SITE_DESCRIPTION,
   SITE_NAME,
   SITE_URL,
+  pageUrl,
 } from "@/lib/site";
 
 export type Crumb = {
@@ -70,6 +73,7 @@ function organizationNode() {
     email: CONTACT_EMAIL,
     description: SITE_DESCRIPTION,
     founder: { "@id": personId },
+    sameAs: [GITHUB_URL],
     address: postalAddress(),
     areaServed: areaServed(),
   };
@@ -80,7 +84,10 @@ function personNode() {
     "@type": "Person",
     "@id": personId,
     name: PRINCIPAL_NAME,
-    jobTitle: "Principal, senior engineer and engineering leader",
+    jobTitle: PRINCIPAL_ROLE,
+    url: pageUrl("/about"),
+    sameAs: [LINKEDIN_URL, GITHUB_URL],
+    worksFor: { "@id": orgId },
     workLocation: {
       "@type": "Place",
       name: LOCATION,
@@ -101,7 +108,7 @@ function personNode() {
       },
       {
         "@type": "EducationalOccupationalCredential",
-        name: "Professional Certificate in Applied Leadership, Brent Consulting",
+        name: "Applied Leadership certificate, Brent Consulting",
       },
     ],
   };
@@ -123,7 +130,7 @@ function professionalServiceNode() {
 }
 
 export function offerNode(offer: Offer) {
-  const url = `${SITE_URL}/offers#${offer.slug}`;
+  const url = `${pageUrl("/offers")}#${offer.slug}`;
   const node: Record<string, unknown> = {
     "@type": "Offer",
     "@id": url,
@@ -161,7 +168,7 @@ export function breadcrumbNode(crumbs: readonly Crumb[]) {
       "@type": "ListItem",
       position: index + 1,
       name: crumb.name,
-      item: `${SITE_URL}${crumb.path === "/" ? "" : crumb.path}`,
+      item: pageUrl(crumb.path),
     })),
   };
 }
@@ -190,17 +197,23 @@ export function pageJsonLd({
   offers,
   faqs,
   extra,
+  firm = false,
 }: {
   crumbs: readonly Crumb[];
   pillar?: Pillar;
   offers?: readonly Offer[];
   faqs?: readonly Faq[];
   extra?: Record<string, unknown>[];
+  firm?: boolean;
 }) {
   const graph: Record<string, unknown>[] = [breadcrumbNode(crumbs)];
 
+  if (firm && !pillar) {
+    graph.push(organizationNode(), personNode());
+  }
+
   if (pillar) {
-    const url = `${SITE_URL}${pillarPath(pillar.slug)}`;
+    const url = pageUrl(pillarPath(pillar.slug));
     const service: Record<string, unknown> = {
       "@type": "Service",
       "@id": `${url}#service`,
@@ -227,7 +240,7 @@ export function pageJsonLd({
 
   if (faqs && faqs.length > 0) {
     const path = crumbs[crumbs.length - 1]?.path ?? "/";
-    graph.push(faqPageNode(faqs, `${SITE_URL}${path === "/" ? "" : path}#faq`));
+    graph.push(faqPageNode(faqs, `${pageUrl(path)}#faq`));
   }
 
   if (extra) {
@@ -243,14 +256,15 @@ export function pageJsonLd({
 const connectServiceTypes = ["System integration", "API integration", "AI integration"] as const;
 
 export function connectJsonLd(faqs: readonly Faq[], offer: Offer) {
-  const url = `${SITE_URL}/connect`;
+  const pillar = getPillar("connect");
+  const url = pageUrl("/connect");
   const services = connectServiceTypes.map((serviceType, index) => {
     const node: Record<string, unknown> = {
       "@type": "Service",
       "@id": `${url}#${serviceType.toLowerCase().replace(/\s+/g, "-")}`,
-      name: index === 0 ? CONNECT_TITLE : serviceType,
+      name: index === 0 ? (pillar?.heroLine ?? "Connect") : serviceType,
       serviceType,
-      description: CONNECT_DEFINITION,
+      description: pillar ? `${pillar.heroLine} ${pillar.subhead}` : serviceType,
       url,
       provider: { "@id": orgId },
       areaServed: areaServed(),
@@ -266,6 +280,7 @@ export function connectJsonLd(faqs: readonly Faq[], offer: Offer) {
     "@context": "https://schema.org",
     "@graph": [
       organizationNode(),
+      personNode(),
       breadcrumbNode([
         { name: "Home", path: "/" },
         { name: "Connect", path: "/connect" },
@@ -277,13 +292,14 @@ export function connectJsonLd(faqs: readonly Faq[], offer: Offer) {
 }
 
 export function buildJsonLd(faqs: readonly Faq[], offer: Offer) {
-  const url = `${SITE_URL}/build`;
+  const pillar = getPillar("build");
+  const url = pageUrl("/build");
   const service: Record<string, unknown> = {
     "@type": "Service",
     "@id": `${url}#service`,
-    name: BUILD_TITLE,
+    name: pillar?.heroLine ?? "Build",
     serviceType: "Custom software development",
-    description: BUILD_DEFINITION,
+    description: pillar ? `${pillar.heroLine} ${pillar.subhead}` : "Custom software.",
     url,
     provider: { "@id": orgId },
     areaServed: areaServed(),
@@ -295,6 +311,7 @@ export function buildJsonLd(faqs: readonly Faq[], offer: Offer) {
     "@context": "https://schema.org",
     "@graph": [
       organizationNode(),
+      personNode(),
       breadcrumbNode([
         { name: "Home", path: "/" },
         { name: "Build", path: "/build" },
@@ -346,8 +363,8 @@ export function birminghamPlaceNode() {
   return {
     "@type": "ProfessionalService",
     "@id": `${SITE_URL}${BIRMINGHAM_PATH}#local`,
-    name: `${SITE_NAME} — Birmingham`,
-    url: `${SITE_URL}${BIRMINGHAM_PATH}`,
+    name: `${SITE_NAME}, Birmingham`,
+    url: pageUrl(BIRMINGHAM_PATH),
     description: `Software consulting based in Birmingham, Alabama, meeting across the metro and working nationwide.`,
     provider: { "@id": orgId },
     address: postalAddress(),

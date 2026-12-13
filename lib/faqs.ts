@@ -59,7 +59,7 @@ export const offerFaqs: readonly Faq[] = [
   },
   {
     question: "Who does the assessment?",
-    answer: "Mike Gotfryd. The call, the assessment, and the work that follows are the same person.",
+    answer: "CornerstoneCode is led by Mike Gotfryd, Founder & Principal. He leads the assessment and is accountable for the result.",
   },
   {
     question: "How do we start?",

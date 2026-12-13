@@ -1,14 +1,19 @@
+import Link from "next/link";
 import { Breadcrumb } from "@/components/breadcrumb";
-import { PracticeValue } from "@/components/practice-value";
-import { BriefLink } from "@/components/brief-link";
+import { ClosingCta } from "@/components/closing-cta";
 import { Container } from "@/components/container";
 import { JsonLd } from "@/components/json-ld";
-import { MediaLoop } from "@/components/media-loop";
 import { pageJsonLd } from "@/lib/json-ld";
-import { clips } from "@/lib/media";
 import { pageMetadata } from "@/lib/metadata";
-import { BIRMINGHAM_PATH, HEYPOCKET_SYNC_PATH, LOCATION, PRINCIPAL_NAME, SITE_NAME, SUPPORT_NOTE } from "@/lib/site";
-import Link from "next/link";
+import {
+  BIRMINGHAM_PATH,
+  HEYPOCKET_SYNC_PATH,
+  LINKEDIN_URL,
+  LOCATION,
+  PRINCIPAL_CREDENTIALS,
+  PRINCIPAL_NAME,
+  PRINCIPAL_ROLE,
+} from "@/lib/site";
 
 const crumbs = [
   { name: "Home", path: "/" },
@@ -16,52 +21,103 @@ const crumbs = [
 ];
 
 export const metadata = pageMetadata({
-  title: "About Mike Gotfryd",
+  title: "About",
   description:
-    "CornerstoneCode is Mike Gotfryd’s founder-led software practice in Birmingham, Alabama. He designs the system and he builds it. Clients nationwide and remote.",
+    "CornerstoneCode is a senior-led software firm in Birmingham, Alabama, working with companies across the country. Led by Mike Gotfryd, Founder & Principal.",
   path: "/about",
 });
-
-const facts = [
-  ["Principal", PRINCIPAL_NAME],
-  ["Role", "Senior engineer and engineering leader"],
-  ["Location", LOCATION],
-  ["Degree", "B.S. Computer Science, University of Alabama at Birmingham"],
-  ["Credentials", "Certified ScrumMaster (CSM). Professional Certificate in Applied Leadership, Brent Consulting."],
-  ["How the work runs", "The person who designs it builds it"],
-] as const;
 
 export default function AboutPage() {
   return (
     <>
-      <JsonLd data={pageJsonLd({ crumbs })} />
-      <section className="on-ink relative flex min-h-[68svh] items-end text-bone">
-        <MediaLoop clip={clips.about} priority />
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-ink/75 to-transparent" />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-transparent" />
-        <Container className="relative pb-12 pt-32">
+      <JsonLd data={pageJsonLd({ crumbs, firm: true })} />
+      <section className="on-ink bg-ink text-bone">
+        <Container className="pb-20 pt-32 lg:pb-28 lg:pt-40">
           <Breadcrumb items={crumbs} tone="light" />
-          <p className="kicker mt-8 text-bone/70">About</p>
-          <h1 className="display mt-4 max-w-4xl text-[clamp(2.8rem,6vw,5.5rem)]">A founder-led practice in {LOCATION}</h1>
+          <p className="kicker mt-10 text-amber">About</p>
+          <h1 className="display mt-6 max-w-4xl text-[clamp(2.7rem,6vw,5.5rem)] text-balance">
+            We build, connect and lead the software a business depends on.
+          </h1>
+          <p className="mt-8 max-w-2xl text-xl leading-relaxed text-pretty text-bone/80">
+            CornerstoneCode is a senior-led software firm in{" "}
+            <Link href={BIRMINGHAM_PATH} className="underline decoration-bone/30 underline-offset-4 hover:decoration-amber">
+              {LOCATION}
+            </Link>
+            , working with companies across the country.
+          </p>
         </Container>
       </section>
-      <section className="bg-bone">
-        <Container className="grid grid-cols-12 gap-x-6 gap-y-12 py-16 lg:py-24">
-          <div className="col-span-12 max-w-xl space-y-5 text-lg leading-relaxed text-body lg:col-span-7">
+
+      <section className="bg-bone" aria-labelledby="leads-heading">
+        <Container className="grid gap-12 py-20 lg:grid-cols-12 lg:items-end lg:py-28">
+          <div className="lg:col-span-5">
+            <p className="kicker text-body">Who leads us</p>
+            <h2 id="leads-heading" className="display mt-6 text-[clamp(3rem,6vw,5.25rem)] text-balance">
+              {PRINCIPAL_NAME}
+            </h2>
+            <p className="mt-5 text-lg">{PRINCIPAL_ROLE}</p>
+            <a
+              href={LINKEDIN_URL}
+              className="mt-6 inline-flex min-h-11 items-center text-sm font-semibold underline decoration-stone underline-offset-4 hover:decoration-amber"
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              LinkedIn
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </div>
+          <div className="lg:col-span-6 lg:col-start-7">
+            <p className="text-lg leading-relaxed text-pretty text-body">
+              CornerstoneCode is led by our founder and principal, {PRINCIPAL_NAME}. Mike has spent more than a decade leading enterprise software, much of it in construction and field operations. He led an engineering organization of sixteen across three distributed teams and kept building alongside them, so he knows the difference between a plan that looks good and one that ships. He leads every engagement and is accountable for it.
+            </p>
+          </div>
+        </Container>
+      </section>
+
+      <section className="border-t border-stone bg-bone" aria-labelledby="built-heading">
+        <Container className="grid gap-10 py-20 lg:grid-cols-12 lg:py-28">
+          <div className="lg:col-span-4">
+            <h2 id="built-heading" className="display text-[clamp(2.1rem,4vw,3.4rem)] text-balance">
+              What our founder has built
+            </h2>
+          </div>
+          <div className="space-y-6 text-lg leading-relaxed text-pretty text-body lg:col-span-7 lg:col-start-6">
             <p>
-              {SITE_NAME} is the practice of {PRINCIPAL_NAME}, based in {LOCATION}. He is a senior engineer and an engineering leader. Clients are in the Birmingham metro, nationwide, and remote.
+              It started with a single custom system, because commercial software didn&apos;t fit how the business actually operated. That system made the next integration easier, and the one after that. Over time it became hundreds of integrations across more than thirty SaaS products, including Procore with an ERP, and Salesforce with JD Edwards and SAP SuccessFactors. Nobody set out to build an integration platform. Each piece simply made the next one cheaper.
             </p>
             <p>
-              He designs the system and he builds it. Engagements are not handed to a junior bench. A first step is a fixed fee with a written scope. The build or integration that follows is fixed-scope too. If the work does not make sense, he says so, and you keep the scoping notes.
+              AI followed the same path. It began as a safe place for people to use generative models on data the company owned. That led to a knowledge layer, so answers reflected how the business really works, and then to agents connected to live systems. The result was a production agent platform running hundreds of agents across dozens of applications, with human approval, audit trails and automated evaluation. An AI-assisted way of engineering, spec first with review kept in step, delivered 2.3 times the throughput.
             </p>
             <p>
-              The practice has five parts. Build is custom software for web, desktop, and mobile, including internal tools and the interface. Connect joins the SaaS a company already pays for, with APIs and MCP servers where an agent needs a boundary. Modernize rebuilds or replaces an aging application, then hosts and maintains it. Lead is fractional CTO work, architecture, roadmaps, and a governed way for a team to use AI coding agents. AI is assistants, applied models, and agents that take a real action, or the advice to wait.
+              Before that came field and operations software, including a crisis-reporting system on iOS and web, and a legacy intranet replaced with a custom platform.
             </p>
-            <p>{SUPPORT_NOTE}</p>
+          </div>
+        </Container>
+      </section>
+
+      <section className="border-t border-stone bg-bone" aria-labelledby="work-heading">
+        <Container className="grid gap-10 py-20 lg:grid-cols-12 lg:py-28">
+          <div className="lg:col-span-4">
+            <h2 id="work-heading" className="display text-[clamp(2.1rem,4vw,3.4rem)]">
+              How we work
+            </h2>
+          </div>
+          <p className="text-lg leading-relaxed text-pretty text-body lg:col-span-7 lg:col-start-6">
+            We give you a straight recommendation, including when the right answer is to buy something or to leave a system alone. Every engagement starts with a small, fixed first step, so you can see how we think before committing to more. The work is senior-led from the first call to the day the software is running. You own the code, the documentation and the accounts at the end.
+          </p>
+        </Container>
+      </section>
+
+      <section className="border-t border-stone bg-bone" aria-labelledby="do-heading">
+        <Container className="grid gap-10 py-20 lg:grid-cols-12 lg:py-28">
+          <div className="lg:col-span-4">
+            <h2 id="do-heading" className="display text-[clamp(2.1rem,4vw,3.4rem)]">
+              What we do
+            </h2>
+          </div>
+          <div className="space-y-6 text-lg leading-relaxed text-pretty text-body lg:col-span-7 lg:col-start-6">
             <p>
-              <Link href={BIRMINGHAM_PATH} className="font-semibold text-ink underline decoration-stone underline-offset-4 hover:decoration-amber">
-                How the practice works in Birmingham
-              </Link>
+              We build custom software, connect the systems you already use, modernize applications that have aged, provide fractional technical leadership, and bring in AI where it&apos;s worth it, with limits.
             </p>
             <p>
               We also publish open source.{" "}
@@ -70,21 +126,15 @@ export default function AboutPage() {
               </Link>{" "}
               is a free Obsidian community plugin that writes HeyPocket voice recorder summaries, action items, transcripts, People and Topics hubs, Bases views, and Canvas into local Markdown notes.
             </p>
-            <BriefLink />
           </div>
-          <aside className="col-span-12 lg:col-span-4 lg:col-start-9">
-            <dl className="border-t border-stone">
-              {facts.map(([term, detail]) => (
-                <div key={term} className="border-b border-stone py-4">
-                  <dt className="kicker text-body">{term}</dt>
-                  <dd className="mt-2 text-base text-ink">{detail}</dd>
-                </div>
-              ))}
-            </dl>
-          </aside>
         </Container>
       </section>
-      <PracticeValue tone="ink" />
+
+      <Container className="pb-16">
+        <p className="max-w-3xl text-sm leading-relaxed text-body">{PRINCIPAL_CREDENTIALS}</p>
+      </Container>
+
+      <ClosingCta title="If you're weighing a project, we're glad to talk it through." />
     </>
   );
 }

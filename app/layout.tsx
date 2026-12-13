@@ -1,8 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Inter, JetBrains_Mono } from "next/font/google";
-import { Analytics } from "@vercel/analytics/react";
-import { SpeedInsights } from "@vercel/speed-insights/next";
 import { PageFade } from "@/components/page-fade";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -28,7 +26,7 @@ const jetbrains = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${SITE_NAME} — Software consultancy`,
+    default: `${SITE_NAME}: Software consultancy`,
     template: `%s · ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,
@@ -36,6 +34,20 @@ export const metadata: Metadata = {
   authors: [{ name: PRINCIPAL_NAME, url: SITE_URL }],
   creator: PRINCIPAL_NAME,
   robots: { index: true, follow: true },
+  openGraph: {
+    images: [
+      {
+        url: "/og.png",
+        width: 1200,
+        height: 630,
+        alt: "CornerstoneCode: we build, connect, and modernize the software your business runs on. Birmingham, Alabama.",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: ["/og.png"],
+  },
 };
 
 export const viewport: Viewport = {
@@ -57,8 +69,6 @@ export default function RootLayout({
           <PageFade>{children}</PageFade>
         </main>
         <SiteFooter />
-        <Analytics />
-        <SpeedInsights />
       </body>
     </html>
   );

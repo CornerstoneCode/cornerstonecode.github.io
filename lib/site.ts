@@ -1,9 +1,9 @@
 /**
- * Canonical site URL.
- * TODO: Mike — cornerstonecode.com is not owned (it is parked for sale). A real domain is needed.
+ * Canonical site URL. GitHub Pages serves the static export at this host.
+ * A custom domain is not configured yet.
  * app/llms.txt/route.ts repeats this URL and CONTACT_EMAIL.
  */
-export const SITE_URL = "https://cornerstonecode.com";
+export const SITE_URL = "https://cornerstonecode.github.io";
 
 /** Inbox for the brief form and public contact links. */
 export const CONTACT_EMAIL = "mike.gotfryd@icloud.com";
@@ -11,6 +11,15 @@ export const CONTACT_EMAIL = "mike.gotfryd@icloud.com";
 export const SITE_NAME = "CornerstoneCode";
 
 export const PRINCIPAL_NAME = "Mike Gotfryd";
+
+export const PRINCIPAL_ROLE = "Founder & Principal";
+
+export const GITHUB_URL = "https://github.com/CornerstoneCode";
+
+export const LINKEDIN_URL = "https://www.linkedin.com/in/mikegotfryd";
+
+export const PRINCIPAL_CREDENTIALS =
+  "B.S. in Computer Science, University of Alabama at Birmingham · Certified ScrumMaster · Applied Leadership certificate, Brent Consulting.";
 
 export const LOCATION = "Birmingham, Alabama";
 
@@ -23,7 +32,7 @@ export const HERO_SUBLINE =
   "Founder-led in Birmingham: the person who designs the system is the person who builds it.";
 
 export const SITE_DESCRIPTION =
-  "Birmingham, Alabama consultancy for clients nationwide and remote. We build custom software, connect the systems you already run, modernize aging applications, and put AI to work with a senior engineer on the job.";
+  "CornerstoneCode is a senior-led software firm in Birmingham, Alabama, working with companies across the country. We build custom software, connect the systems you already use, modernize applications, provide fractional technical leadership, and bring in AI where it is worth it.";
 
 export const SUPPORT_NOTE =
   "After a release, a monthly retainer covers hosting and maintenance, or managed care for an integration.";
@@ -56,6 +65,7 @@ const darkHeroPaths = new Set([
   "/",
   "/about",
   "/contact",
+  "/services",
   "/build",
   "/connect",
   "/modernize",
@@ -65,11 +75,24 @@ const darkHeroPaths = new Set([
   HEYPOCKET_SYNC_PATH,
 ]);
 
-export function isDarkHero(pathname: string): boolean {
-  return darkHeroPaths.has(pathname);
+/** usePathname includes a trailing slash when trailingSlash is enabled. */
+export function normalizePath(pathname: string): string {
+  if (pathname.length > 1 && pathname.endsWith("/")) return pathname.slice(0, -1);
+  return pathname;
 }
 
-export const CONTENT_UPDATED = "2026-11-03";
+export function isDarkHero(pathname: string): boolean {
+  return darkHeroPaths.has(normalizePath(pathname));
+}
+
+export function pageUrl(path: string): string {
+  if (!path || path === "/") return `${SITE_URL}/`;
+  const withLeading = path.startsWith("/") ? path : `/${path}`;
+  if (/\.[a-z0-9]+$/i.test(withLeading)) return `${SITE_URL}${withLeading}`;
+  return `${SITE_URL}${withLeading.endsWith("/") ? withLeading : `${withLeading}/`}`;
+}
+
+export const CONTENT_UPDATED = "2026-12-13";
 
 export function formatContentDate(iso: string = CONTENT_UPDATED): string {
   const [year, month, day] = iso.split("-").map(Number);

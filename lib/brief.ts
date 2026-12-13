@@ -46,8 +46,12 @@ function invalid(message: string): Assessed {
   return { ok: false, state: { status: "error", message } };
 }
 
+export function briefSubject(name: string): string {
+  return `30-minute call: ${name}`;
+}
+
 export function briefMailto(recipient: string, brief: Brief): string {
-  const subject = `30-minute call — ${brief.name}`;
+  const subject = briefSubject(brief.name);
   const body = [`Name: ${brief.name}`, `Email: ${brief.email}`, "", brief.need].join("\n");
   return `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
@@ -129,7 +133,7 @@ export async function sendBrief(options: {
         from: options.from,
         to: [options.to],
         reply_to: options.brief.email,
-        subject: `30-minute call — ${options.brief.name}`,
+        subject: briefSubject(options.brief.name),
         text: [`Name: ${options.brief.name}`, `Email: ${options.brief.email}`, "", options.brief.need].join("\n"),
       }),
       cache: "no-store",

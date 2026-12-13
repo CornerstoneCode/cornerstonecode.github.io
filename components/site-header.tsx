@@ -5,10 +5,12 @@ import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { BriefLink } from "@/components/brief-link";
 import { Wordmark } from "@/components/mark";
-import { HEYPOCKET_SYNC_PATH, isDarkHero, primaryNav } from "@/lib/site";
+import { HEYPOCKET_SYNC_PATH, isDarkHero, normalizePath, primaryNav } from "@/lib/site";
 
 function isCurrent(pathname: string, href: string) {
-  return pathname === href || pathname.startsWith(`${href}/`);
+  const current = normalizePath(pathname);
+  const target = normalizePath(href);
+  return current === target || current.startsWith(`${target}/`);
 }
 
 export function SiteHeader() {
@@ -95,7 +97,8 @@ export function SiteHeader() {
         id={mobileId}
         aria-label="Mobile"
         hidden={!mobileOpen}
-        className="max-h-[calc(100svh-4.25rem)] min-h-[calc(100svh-4.25rem)] overflow-y-auto border-t border-bone/15 bg-ink text-bone lg:hidden"
+        tabIndex={mobileOpen ? 0 : undefined}
+        className="max-h-[calc(100svh-4.25rem)] overflow-y-auto border-t border-bone/15 bg-ink text-bone lg:hidden"
       >
         <ul className="mx-auto flex w-full max-w-[1280px] flex-col px-5 py-4 sm:px-8">
           {primaryNav.map((item, index) => (
