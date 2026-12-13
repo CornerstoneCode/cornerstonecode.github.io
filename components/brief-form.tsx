@@ -2,19 +2,20 @@
 
 import { useState, type ChangeEvent, type FormEvent } from "react";
 import { ObfuscatedEmail } from "@/components/obfuscated-email";
-import { assessSubmission, briefMailto } from "@/lib/brief";
+import { assessSubmission, readyBrief, type BriefState } from "@/lib/brief";
 import { CONTACT_EMAIL } from "@/lib/site";
 
+const initialState: BriefState = { status: "idle", message: "" };
+
 export function BriefForm({ tone = "bone" }: { tone?: "bone" | "amber" }) {
+  const [state, setState] = useState<BriefState>(initialState);
   const [startedAt, setStartedAt] = useState("");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [need, setNeed] = useState("");
-  const [message, setMessage] = useState("");
-  const [mailto, setMailto] = useState<string | undefined>();
-  const [alert, setAlert] = useState(false);
   const field = tone === "amber" ? "border-ink/20 bg-bone text-ink" : "border-stone bg-bone text-ink";
   const quiet = tone === "amber" ? "text-ink" : "text-body";
+  const liveRole = state.status === "error" || state.status === "fallback" ? "alert" : "status";
 
   function rememberStart() {
     setStartedAt((current) => (current === "" ? String(Date.now()) : current));
@@ -22,38 +23,41 @@ export function BriefForm({ tone = "bone" }: { tone?: "bone" | "amber" }) {
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const data = new FormData(event.currentTarget);
+    const formData = new FormData(event.currentTarget);
     const assessed = assessSubmission(
       {
-        name: data.get("name"),
-        email: data.get("email"),
-        need: data.get("need"),
-        honeypot: data.get("fax_number"),
-        startedAt: data.get("started_at"),
+        name: formData.get("name"),
+        email: formData.get("email"),
+        need: formData.get("need"),
+        honeypot: formData.get("fax_number"),
+        startedAt: formData.get("started_at"),
       },
       Date.now(),
       CONTACT_EMAIL,
     );
 
     if (!assessed.ok) {
-      setMessage(assessed.state.message);
-      setMailto(assessed.state.mailto);
-      setAlert(assessed.state.status === "error");
+      setState(assessed.state);
       return;
     }
 
-    const href = briefMailto(CONTACT_EMAIL, assessed.brief);
-    setMailto(href);
-    setAlert(false);
-    setMessage("Your email app should open with this brief. If it does not, use the link.");
-    window.location.href = href;
+    const next = readyBrief(CONTACT_EMAIL, assessed.brief);
+    setState(next);
+    if (next.mailto) {
+      const opener = document.createElement("a");
+      opener.href = next.mailto;
+      opener.rel = "noopener";
+      document.body.appendChild(opener);
+      opener.click();
+      opener.remove();
+    }
   }
 
   return (
     <form onSubmit={onSubmit} aria-describedby="brief-note" className="relative space-y-5 text-ink">
       <p id="brief-note" className={`text-sm leading-relaxed ${quiet}`}>
-        Name, email, and what you need are required. This opens an email to{" "}
-        <ObfuscatedEmail className="font-medium text-ink underline underline-offset-4" /> with your brief.
+        Name, email, and what you need are required. This opens your email app with the brief addressed to{" "}
+        <ObfuscatedEmail className="font-medium text-ink underline underline-offset-4" />.
       </p>
       <Field
         id="name"
@@ -109,15 +113,18 @@ export function BriefForm({ tone = "bone" }: { tone?: "bone" | "amber" }) {
       </div>
       <input type="hidden" name="started_at" value={startedAt} readOnly />
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-        <button type="submit" className={`${tone === "amber" ? "btn-ink" : "btn-amber"} inline-flex min-h-11 items-center justify-center px-5 text-sm font-semibold`}>
+        <button
+          type="submit"
+          className={`${tone === "amber" ? "btn-ink" : "btn-amber"} inline-flex min-h-11 items-center justify-center px-5 text-sm font-semibold`}
+        >
           Request the call
         </button>
-        <p role={alert ? "alert" : "status"} aria-live={alert ? "assertive" : "polite"} className={`text-sm leading-relaxed ${quiet}`}>
-          {message}
-          {mailto ? (
+        <p role={liveRole} aria-live={liveRole === "alert" ? "assertive" : "polite"} className={`text-sm leading-relaxed ${quiet}`}>
+          {state.message}
+          {state.mailto ? (
             <>
               {" "}
-              <a className="font-medium text-ink underline underline-offset-4" href={mailto}>
+              <a className="font-medium text-ink underline underline-offset-4" href={state.mailto}>
                 Email this brief
               </a>
               .

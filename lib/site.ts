@@ -1,9 +1,19 @@
-/**
- * Canonical site URL. GitHub Pages serves the static export at this host.
- * A custom domain is not configured yet.
- * app/llms.txt/route.ts repeats this URL and CONTACT_EMAIL.
- */
+/** Canonical site URL. Published on GitHub Pages. */
 export const SITE_URL = "https://cornerstonecode.github.io";
+
+const FILE_PATH = /\/[^/]+\.[a-z0-9]+$/i;
+
+/** Absolute URL for a site path. Pages use a trailing slash. Files do not. */
+export function absoluteUrl(path = "/"): string {
+  const hashAt = path.indexOf("#");
+  const hash = hashAt === -1 ? "" : path.slice(hashAt);
+  const bare = hashAt === -1 ? path : path.slice(0, hashAt);
+  const normalized = bare.startsWith("/") ? bare : `/${bare}`;
+  if (normalized === "/") return `${SITE_URL}/${hash}`;
+  if (FILE_PATH.test(normalized)) return `${SITE_URL}${normalized}${hash}`;
+  const slashed = normalized.endsWith("/") ? normalized : `${normalized}/`;
+  return `${SITE_URL}${slashed}${hash}`;
+}
 
 /** Inbox for the brief form and public contact links. */
 export const CONTACT_EMAIL = "mike.gotfryd@icloud.com";
@@ -83,13 +93,6 @@ export function normalizePath(pathname: string): string {
 
 export function isDarkHero(pathname: string): boolean {
   return darkHeroPaths.has(normalizePath(pathname));
-}
-
-export function pageUrl(path: string): string {
-  if (!path || path === "/") return `${SITE_URL}/`;
-  const withLeading = path.startsWith("/") ? path : `/${path}`;
-  if (/\.[a-z0-9]+$/i.test(withLeading)) return `${SITE_URL}${withLeading}`;
-  return `${SITE_URL}${withLeading.endsWith("/") ? withLeading : `${withLeading}/`}`;
 }
 
 export const CONTENT_UPDATED = "2026-12-13";

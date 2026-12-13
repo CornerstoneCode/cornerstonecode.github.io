@@ -6,8 +6,9 @@ export const MAX_SUBMIT_AGE_MS = 12 * 60 * 60 * 1000;
 
 export const SENT_MESSAGE = "Sent. You will get a reply by email.";
 export const FALLBACK_MESSAGE = "This could not be sent from the site.";
+export const MAILTO_READY_MESSAGE =
+  "Your email app should open with this brief. If it does not, send it from the link.";
 
-const DEFAULT_FROM = "CornerstoneCode <onboarding@resend.dev>";
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const FUTURE_SKEW_MS = 60_000;
 
@@ -24,8 +25,6 @@ export type BriefState = {
 };
 
 export type Assessed = { ok: true; brief: Brief } | { ok: false; state: BriefState };
-
-type SendFetch = (input: Parameters<typeof fetch>[0], init?: RequestInit) => Promise<Response>;
 
 function asText(value: unknown): string {
   return typeof value === "string" ? value : "";
@@ -54,6 +53,14 @@ export function briefMailto(recipient: string, brief: Brief): string {
   const subject = briefSubject(brief.name);
   const body = [`Name: ${brief.name}`, `Email: ${brief.email}`, "", brief.need].join("\n");
   return `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
+export function readyBrief(recipient: string, brief: Brief): BriefState {
+  return {
+    status: "sent",
+    message: MAILTO_READY_MESSAGE,
+    mailto: briefMailto(recipient, brief),
+  };
 }
 
 function blocked(message: string, recipient: string, brief: Brief): Assessed {
@@ -97,50 +104,3 @@ export function assessSubmission(
   return { ok: true, brief };
 }
 
-export function briefDeliveryConfig(
-  env: { CONTACT_TO?: string; CONTACT_FROM?: string; RESEND_API_KEY?: string },
-  fallbackTo: string,
-): { to: string; from: string; apiKey: string | undefined } {
-  return {
-    to: env.CONTACT_TO?.trim() || fallbackTo,
-    from: env.CONTACT_FROM?.trim() || DEFAULT_FROM,
-    apiKey: env.RESEND_API_KEY,
-  };
-}
-
-function fallback(to: string, brief: Brief): BriefState {
-  return { status: "fallback", message: FALLBACK_MESSAGE, mailto: briefMailto(to, brief) };
-}
-
-export async function sendBrief(options: {
-  brief: Brief;
-  apiKey: string | undefined;
-  to: string;
-  from: string;
-  fetchImpl?: SendFetch;
-}): Promise<BriefState> {
-  const apiKey = options.apiKey?.trim();
-  if (!apiKey) return fallback(options.to, options.brief);
-
-  try {
-    const response = await (options.fetchImpl ?? fetch)("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        from: options.from,
-        to: [options.to],
-        reply_to: options.brief.email,
-        subject: briefSubject(options.brief.name),
-        text: [`Name: ${options.brief.name}`, `Email: ${options.brief.email}`, "", options.brief.need].join("\n"),
-      }),
-      cache: "no-store",
-    });
-    if (!response.ok) return fallback(options.to, options.brief);
-    return { status: "sent", message: SENT_MESSAGE };
-  } catch {
-    return fallback(options.to, options.brief);
-  }
-}
