@@ -1,3 +1,6 @@
+"use client";
+
+import { useSearchParams } from "next/navigation";
 import Image from "next/image";
 import { LaptopDesk, PhoneDesk } from "@/components/art/device-desks";
 import { DevicesStage } from "@/components/art/devices-stage";
@@ -9,7 +12,9 @@ import Link from "next/link";
 
 const frames = ["hero", "desk", "blueprint", "devices", "laptop", "phone", "wall", ...wallScreens.map((screen) => screen.id)] as const;
 
-export function ArtPreview({ frame }: { frame: string }) {
+export function ArtPreview() {
+  const frame = useSearchParams().get("frame") ?? "gallery";
+
   if (frame === "hero") {
     return (
       <div className="fixed inset-0 z-[80] bg-[#14110f]">
