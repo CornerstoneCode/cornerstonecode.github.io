@@ -2,16 +2,16 @@ import { Container } from "@/components/container";
 
 const points = [
   {
-    title: "Senior, US-based developers.",
-    detail: "The person who designs the system is the person who builds it, in the United States.",
+    title: "Senior-led work.",
+    detail: "The person who designs the system is the person who builds it.",
   },
   {
-    title: "Competitive, fair rates — often well below agency pricing.",
-    detail: "You get a fixed quote after a free call. The number depends on the scope.",
+    title: "A named scope, then a quote.",
+    detail: "Each starter offer is a fixed scope. The quote depends on the systems and the work, and you receive it after a call.",
   },
   {
-    title: "We earn your business one project at a time.",
-    detail: "You approve each scope. Nothing carries you past the work you said yes to.",
+    title: "You approve the next step.",
+    detail: "Nothing continues past the work you agreed to. If you continue within 60 days, the fee for that step is credited toward the next phase.",
   },
 ] as const;
 
@@ -23,9 +23,9 @@ export function PracticeValue({ tone = "bone" }: { tone?: "bone" | "ink" }) {
   return (
     <section aria-labelledby="value-heading" className={shell}>
       <Container className="py-16 lg:py-24">
-        <p className="kicker">How we charge</p>
-        <h2 id="value-heading" className="display mt-4 max-w-3xl text-[clamp(2.2rem,4.5vw,4rem)]">
-          Plain terms.
+        <p className="kicker">Fees</p>
+        <h2 id="value-heading" className="display mt-4 max-w-3xl text-[clamp(2.2rem,4.5vw,4rem)] text-balance">
+          A fixed scope, then a quote.
         </h2>
         <ul className="mt-10 grid gap-8 lg:grid-cols-3">
           {points.map((point, index) => (

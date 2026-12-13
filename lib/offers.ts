@@ -51,7 +51,7 @@ export const offers: readonly Offer[] = [
     pillar: "connect",
     length: "2 weeks",
     // TODO(Mike): confirm price
-    // Research low end of $5,000–$7,500.
+    // Research low end of $5,000-$7,500.
     priceFrom: 5000,
     summary: "A map of the systems, the places records are typed twice, and a fixed price to connect them.",
     included: [
@@ -71,7 +71,7 @@ export const offers: readonly Offer[] = [
     alsoOn: ["lead"],
     length: "2 weeks",
     // TODO(Mike): confirm price
-    // Research low end of $5,000–$7,500.
+    // Research low end of $5,000-$7,500.
     priceFrom: 5000,
     summary: "A ranked list of uses, the data and integration gaps, and a 90-day plan you can act on.",
     included: [
@@ -90,7 +90,7 @@ export const offers: readonly Offer[] = [
     pillar: "ai",
     length: "About 4 weeks",
     // TODO(Mike): confirm price
-    // Research listed a fixed fee and a 3–4 week length, with no published number.
+    // Research listed a fixed fee and a 3-4 week length, with no published number.
     // $12,000 is a low-end build fee, just above published integration builds that start at $10,000.
     priceFrom: 12000,
     summary: "One agent working in a production-like setting, with guardrails, evaluations, and an audit trail.",
@@ -110,7 +110,7 @@ export const offers: readonly Offer[] = [
     pillar: "modernize",
     length: "1 to 2 weeks",
     // TODO(Mike): confirm price
-    // Research low end of $4,000–$6,000.
+    // Research low end of $4,000-$6,000.
     priceFrom: 4000,
     summary: "What the application does, what would break, and a path that does not stop the business.",
     included: [
@@ -129,7 +129,7 @@ export const offers: readonly Offer[] = [
     pillar: "build",
     length: "About 2 weeks",
     // TODO(Mike): confirm price
-    // Research listed a fixed fee and a 1–2 week length, with no published number.
+    // Research listed a fixed fee and a 1-2 week length, with no published number.
     // $7,500 matches a two-week senior teardown and covers a scoped spec plus a clickable prototype.
     priceFrom: 7500,
     summary: "A scoped spec, a clickable prototype of the main flows, and a fixed price to build the first release.",

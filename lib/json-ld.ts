@@ -413,7 +413,7 @@ export function birminghamPlaceNode() {
   return {
     "@type": "ProfessionalService",
     "@id": absoluteUrl(`${BIRMINGHAM_PATH}#local`),
-    name: `${SITE_NAME} — Birmingham`,
+    name: `${SITE_NAME}, Birmingham`,
     url: absoluteUrl(BIRMINGHAM_PATH),
     description: `Software consulting based in Birmingham, Alabama, meeting across the metro and working nationwide.`,
     provider: { "@id": orgId },

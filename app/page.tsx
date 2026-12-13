@@ -11,14 +11,25 @@ import { MediaLoop } from "@/components/media-loop";
 import { OfferSummary } from "@/components/offer-card";
 import { PracticeValue } from "@/components/practice-value";
 import { SmallBusinessTeaser } from "@/components/small-business";
+import { SoftName } from "@/components/soft-name";
 import { homeFaqs } from "@/lib/faqs";
 import { homeJsonLd } from "@/lib/json-ld";
 import { clips, cornerstoneStill } from "@/lib/media";
 import { pageMetadata } from "@/lib/metadata";
 import { offers } from "@/lib/offers";
+import { openSourceProjects } from "@/lib/open-source";
 import { tilePillars } from "@/lib/services";
 import { pillarCode, pillarPath, type PillarSlug } from "@/lib/slugs";
-import { HERO_HEADLINE, HERO_SUBHEAD, HERO_SUBLINE, LOCATION, SITE_DESCRIPTION } from "@/lib/site";
+import {
+  HERO_HEADLINE,
+  HERO_SUBHEAD,
+  HERO_SUBLINE,
+  LOCATION,
+  OPEN_SOURCE_PATH,
+  PRINCIPAL_NAME,
+  PRINCIPAL_ROLE,
+  SITE_DESCRIPTION,
+} from "@/lib/site";
 
 const pillarClips: Record<Exclude<PillarSlug, "ai">, (typeof clips)[Exclude<PillarSlug, "ai">]> = {
   build: clips.build,
@@ -78,7 +89,7 @@ export default function HomePage() {
                 </div>
                 <div className="flex flex-col justify-end px-5 py-10 sm:px-8 lg:col-span-5 lg:px-14 lg:py-16">
                   <p className="kicker">
-                    {pillarCode(pillar.slug)} — {pillar.name}
+                    {pillarCode(pillar.slug)} {pillar.name}
                   </p>
                   <h3 className="display mt-4 text-[clamp(2rem,4vw,3.5rem)] group-hover:underline group-hover:decoration-bronze group-hover:underline-offset-8">
                     {pillar.seoTitle}
@@ -91,6 +102,39 @@ export default function HomePage() {
         </ul>
       </section>
 
+      <section className="border-t border-line bg-stone" aria-labelledby="open-source-heading">
+        <Container className="py-16 lg:py-24">
+          <p className="kicker">Open source</p>
+          <h2 id="open-source-heading" className="display mt-4 max-w-3xl text-[clamp(2.4rem,5vw,4.5rem)] text-balance">
+            Tools we maintain in the open.
+          </h2>
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-pretty text-body">
+            Consulting is one sector of CornerstoneCode. The other is MIT-licensed developer tools, libraries, and plugins we build and maintain in public.
+          </p>
+          <ol className="mt-12 border-t border-line">
+            {openSourceProjects.map((project, index) => (
+              <li key={project.path} className="border-b border-line py-8">
+                <div className="grid grid-cols-12 gap-x-6 gap-y-3">
+                  <p className="kicker kicker-quiet col-span-12 lg:col-span-2">{String(index + 1).padStart(2, "0")}</p>
+                  <div className="col-span-12 min-w-0 lg:col-span-10">
+                    <p className="text-sm font-semibold text-bronze">{project.stack}</p>
+                    <h3 className="display mt-3 text-[clamp(1.6rem,2.6vw,2.3rem)] text-balance break-words">
+                      <Link href={project.path} className="underline decoration-line underline-offset-8 hover:decoration-bronze">
+                        <SoftName name={project.name} />
+                      </Link>
+                    </h3>
+                    <p className="mt-4 max-w-2xl text-base leading-relaxed text-pretty text-body">{project.summary}</p>
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-8">
+            <TextLink href={OPEN_SOURCE_PATH}>See open source</TextLink>
+          </div>
+        </Container>
+      </section>
+
       <SmallBusinessTeaser />
 
       <section aria-labelledby="offers-heading" className="border-t border-line bg-bone">
@@ -100,7 +144,7 @@ export default function HomePage() {
             Named first steps
           </h2>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-body">
-            Six fixed scopes. Each has a length and a written outcome. You get the quote after a free call. If you continue within 60 days, that fee is credited toward the next phase.
+            Six named scopes. Each has a length and a written outcome. The quote depends on the systems and the work. If you continue within 60 days, that fee is credited toward the next phase.
           </p>
           <ol className="mt-12 border-t border-line">
             {offers.map((offer, index) => (
@@ -127,14 +171,22 @@ export default function HomePage() {
             Why a senior-led practice
           </h2>
           <ul className="mt-10 max-w-3xl border-t border-ink-line">
-            <li className="border-b border-ink-line py-4 text-lg leading-relaxed text-mist">Founder-led. Mike Gotfryd is the principal on the work.</li>
-            <li className="border-b border-ink-line py-4 text-lg leading-relaxed text-mist">The person who designs it builds it. There is no handoff to juniors.</li>
-            <li className="border-b border-ink-line py-4 text-lg leading-relaxed text-mist">Scopes are plain, with a fixed fee for the first step and a fixed price for the build that follows.</li>
-            <li className="border-b border-ink-line py-4 text-lg leading-relaxed text-mist">If it does not make sense, we will tell you, and you keep the scoping notes.</li>
+            <li className="border-b border-ink-line py-4 text-lg leading-relaxed text-mist">
+              CornerstoneCode is led by {PRINCIPAL_NAME}, {PRINCIPAL_ROLE}. He leads every engagement and is accountable for it.
+            </li>
+            <li className="border-b border-ink-line py-4 text-lg leading-relaxed text-mist">
+              The person who designs the system is the person who builds it.
+            </li>
+            <li className="border-b border-ink-line py-4 text-lg leading-relaxed text-mist">
+              Every engagement starts with a small, fixed first step, so you can see how we work before a larger scope.
+            </li>
+            <li className="border-b border-ink-line py-4 text-lg leading-relaxed text-mist">
+              If the work does not make sense, we say so, and you keep the scoping notes.
+            </li>
           </ul>
           <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
             <BriefLink />
-            <TextLink href="/about" tone="light">About Mike</TextLink>
+            <TextLink href="/about" tone="light">About</TextLink>
           </div>
         </Container>
       </section>
@@ -148,11 +200,11 @@ export default function HomePage() {
           </div>
           <div className="lg:col-span-5 lg:col-start-8">
             <p className="kicker">AI</p>
-            <h2 id="ai-heading" className="display mt-4 text-[clamp(2.4rem,5vw,4.25rem)]">
-              Pilots that never reach production.
+            <h2 id="ai-heading" className="display mt-4 text-[clamp(2.4rem,5vw,4.25rem)] text-balance">
+              AI that works inside your business.
             </h2>
-            <p className="mt-5 text-lg leading-relaxed text-mist">
-              The hard part of an agent is the integration. We build assistants and agents that can see your systems, with a person in the approval path. We also tell you when the first step is a plan, not a build.
+            <p className="mt-5 text-lg leading-relaxed text-pretty text-mist">
+              We build assistants and agents connected to the systems you already use, with clear limits and a person approving what matters. We also say when the first step is a plan, not a build.
             </p>
             <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
               <CtaLink href="/ai">See the AI practice</CtaLink>
@@ -177,14 +229,15 @@ export default function HomePage() {
 
       <section aria-labelledby="brief-heading" className="on-ink relative overflow-hidden border-t border-amber-seam bg-ink text-bone">
         <div aria-hidden="true" className="bronze-wash pointer-events-none absolute inset-0" />
-        <Container className="relative grid grid-cols-12 gap-x-6 gap-y-10 py-16 lg:py-24">
+        <Container className="relative grid grid-cols-12 gap-x-6 gap-y-10 py-20 lg:py-28">
           <div className="col-span-12 lg:col-span-4">
             <p className="kicker">Contact</p>
-            <h2 id="brief-heading" className="display mt-4 text-[clamp(2.4rem,4.5vw,4rem)]">
-              Book a 30-minute call
+            <h2 id="brief-heading" className="display mt-4 text-[clamp(2.4rem,5vw,4.5rem)] text-balance">
+              If you&apos;re weighing a project, we&apos;re glad to talk it through.
             </h2>
-            <p className="mt-5 text-base leading-relaxed text-mist">
-              Or write directly to <ObfuscatedEmail className="font-semibold text-bone underline decoration-ash underline-offset-4 hover:decoration-amber" />.
+            <p className="mt-5 text-lg leading-relaxed text-pretty text-mist">
+              Tell us what you are working on. If we are not the right fit, we will say so. Or write directly to{" "}
+              <ObfuscatedEmail className="font-semibold text-bone underline decoration-ash underline-offset-4 hover:decoration-amber" />.
             </p>
           </div>
           <div className="col-span-12 lg:col-span-7 lg:col-start-6">

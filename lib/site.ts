@@ -125,7 +125,7 @@ export type EngagementStep = {
 export const engagementSteps: readonly EngagementStep[] = [
   {
     title: "Free 30-minute call",
-    detail: "With Mike, not a salesperson. Bring the systems, the application, or the decision. If it is not a fit, you hear that on the call.",
+    detail: "Bring the systems, the application, or the decision. If we are not the right fit, you hear that on the call.",
   },
   {
     title: "Fixed-fee assessment",
