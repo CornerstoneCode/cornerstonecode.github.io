@@ -8,6 +8,7 @@ import { pageMetadata } from "@/lib/metadata";
 import {
   BIRMINGHAM_PATH,
   HEYPOCKET_SYNC_PATH,
+  OPEN_SOURCE_PATH,
   LINKEDIN_URL,
   LOCATION,
   PRINCIPAL_CREDENTIALS,
@@ -120,7 +121,11 @@ export default function AboutPage() {
               We build custom software, connect the systems you already use, modernize applications that have aged, provide fractional technical leadership, and bring in AI where it&apos;s worth it, with limits.
             </p>
             <p>
-              We also publish open source.{" "}
+              We also publish open source. The{" "}
+              <Link href={OPEN_SOURCE_PATH} className="font-semibold text-bronze underline decoration-bronze/40 underline-offset-4 hover:text-bronze-hover hover:decoration-bronze">
+                open-source sector
+              </Link>{" "}
+              is where we maintain MIT-licensed developer tools, libraries, and plugins in public.{" "}
               <Link href={HEYPOCKET_SYNC_PATH} className="font-semibold text-bronze underline decoration-bronze/40 underline-offset-4 hover:text-bronze-hover hover:decoration-bronze">
                 HeyPocket Sync
               </Link>{" "}

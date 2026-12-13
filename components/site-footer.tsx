@@ -3,9 +3,10 @@ import Link from "next/link";
 import { Container } from "@/components/container";
 import { ObfuscatedEmail } from "@/components/obfuscated-email";
 import { Wordmark } from "@/components/mark";
+import { openSourceProjects } from "@/lib/open-source";
 import { pillars } from "@/lib/services";
 import { pillarPath } from "@/lib/slugs";
-import { BIRMINGHAM_PATH, HEYPOCKET_SYNC_PATH, LOCATION, SITE_NAME } from "@/lib/site";
+import { BIRMINGHAM_PATH, LOCATION, OPEN_SOURCE_PATH, SITE_NAME } from "@/lib/site";
 
 export function SiteFooter() {
   const year = new Date().getFullYear();
@@ -24,13 +25,31 @@ export function SiteFooter() {
             A senior-led firm in {LOCATION}, working with companies across the country.
           </p>
         </div>
-        <ul className="mt-12 grid gap-2 border-t border-ink-line pt-8 sm:grid-cols-2 lg:grid-cols-5">
-          {pillars.map((pillar) => (
-            <li key={pillar.slug}>
-              <FooterLink href={pillarPath(pillar.slug)}>{pillar.name}</FooterLink>
-            </li>
-          ))}
-        </ul>
+        <div className="mt-12 grid gap-10 border-t border-ink-line pt-8 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <p className="kicker kicker-quiet">Practices</p>
+            <ul className="mt-2 grid sm:grid-cols-2">
+              {pillars.map((pillar) => (
+                <li key={pillar.slug}>
+                  <FooterLink href={pillarPath(pillar.slug)}>{pillar.name}</FooterLink>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="lg:col-span-5">
+            <p className="kicker kicker-quiet">Open source</p>
+            <ul className="mt-2">
+              <li>
+                <FooterLink href={OPEN_SOURCE_PATH}>Open Source</FooterLink>
+              </li>
+              {openSourceProjects.map((project) => (
+                <li key={project.path}>
+                  <FooterLink href={project.path}>{project.navLabel}</FooterLink>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
         <ul className="mt-4 flex flex-wrap gap-x-6">
           <li>
             <FooterLink href="/offers">Offers</FooterLink>
@@ -46,9 +65,6 @@ export function SiteFooter() {
           </li>
           <li>
             <FooterLink href="/about">About</FooterLink>
-          </li>
-          <li>
-            <FooterLink href={HEYPOCKET_SYNC_PATH}>HeyPocket Sync</FooterLink>
           </li>
           <li>
             <FooterLink href="/contact">Book a call</FooterLink>

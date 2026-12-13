@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { BriefLink } from "@/components/brief-link";
 import { Wordmark } from "@/components/mark";
-import { HEYPOCKET_SYNC_PATH, isDarkHero, normalizePath, primaryNav } from "@/lib/site";
+import { isDarkHero, normalizePath, primaryNav } from "@/lib/site";
 
 function isCurrent(pathname: string, href: string) {
   const current = normalizePath(pathname);
@@ -123,11 +123,6 @@ export function SiteHeader() {
           <li>
             <Link href="/birmingham-software-consulting" className="flex min-h-12 items-center text-lg text-mist">
               Birmingham
-            </Link>
-          </li>
-          <li>
-            <Link href={HEYPOCKET_SYNC_PATH} className="flex min-h-12 items-center text-lg text-mist">
-              HeyPocket Sync
             </Link>
           </li>
           <li className="py-3">

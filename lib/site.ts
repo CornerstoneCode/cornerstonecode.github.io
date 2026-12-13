@@ -49,7 +49,13 @@ export const SUPPORT_NOTE =
 
 export const BIRMINGHAM_PATH = "/birmingham-software-consulting";
 
+export const OPEN_SOURCE_PATH = "/open-source";
+
 export const HEYPOCKET_SYNC_PATH = "/open-source/heypocket-sync";
+
+export const EFCORE_SQLITE_PATH = "/open-source/efcore-sqlite-concurrency";
+
+export const DEPLOYSLIM_PATH = "/open-source/deployslim";
 
 export const METRO_CITIES = [
   "Hoover",
@@ -68,6 +74,7 @@ export const primaryNav = [
   { href: "/modernize", label: "Modernize" },
   { href: "/lead", label: "Lead" },
   { href: "/ai", label: "AI" },
+  { href: OPEN_SOURCE_PATH, label: "Open Source" },
   { href: "/about", label: "About" },
 ] as const;
 
@@ -82,7 +89,10 @@ const darkHeroPaths = new Set([
   "/lead",
   "/ai",
   BIRMINGHAM_PATH,
+  OPEN_SOURCE_PATH,
   HEYPOCKET_SYNC_PATH,
+  EFCORE_SQLITE_PATH,
+  DEPLOYSLIM_PATH,
 ]);
 
 /** usePathname includes a trailing slash when trailingSlash is enabled. */

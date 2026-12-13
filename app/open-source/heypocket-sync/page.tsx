@@ -2,6 +2,7 @@ import Image from "next/image";
 import { Breadcrumb } from "@/components/breadcrumb";
 import { TextLink } from "@/components/brief-link";
 import { Container } from "@/components/container";
+import { ExternalLinks } from "@/components/external-links";
 import { JsonLd } from "@/components/json-ld";
 import { heypocketSyncNodes, pageJsonLd } from "@/lib/json-ld";
 import { pageMetadata } from "@/lib/metadata";
@@ -9,13 +10,14 @@ import {
   HEYPOCKET_SYNC_DESCRIPTION,
   HEYPOCKET_SYNC_TITLE,
   heypocketCrumb,
-  heypocketLinks,
+  heypocketProject,
   heypocketShots,
   heypocketWrites,
+  openSourceCrumb,
 } from "@/lib/open-source";
-import { HEYPOCKET_SYNC_PATH, SITE_NAME } from "@/lib/site";
+import { HEYPOCKET_SYNC_PATH, OPEN_SOURCE_PATH, SITE_NAME } from "@/lib/site";
 
-const crumbs = [{ name: "Home", path: "/" }, heypocketCrumb];
+const crumbs = [{ name: "Home", path: "/" }, openSourceCrumb, heypocketCrumb];
 
 export const metadata = pageMetadata({
   title: HEYPOCKET_SYNC_TITLE,
@@ -30,13 +32,13 @@ export default function HeyPocketSyncPage() {
       <section className="on-ink bg-ink text-bone">
         <Container className="pb-16 pt-32 lg:pb-20">
           <Breadcrumb items={crumbs} tone="light" />
-          <p className="kicker mt-8">Open source</p>
+          <p className="kicker mt-8">{heypocketProject.stack}</p>
           <h1 className="display mt-4 max-w-4xl text-[clamp(2.8rem,6vw,5.5rem)]">{HEYPOCKET_SYNC_TITLE}</h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-mist">{HEYPOCKET_SYNC_DESCRIPTION}</p>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-mist">
             The files are ordinary Markdown in the local vault. They link, search, and show up in graph view with the rest of the library.
           </p>
-          <LinkList tone="light" />
+          <ExternalLinks links={heypocketProject.links} tone="light" />
         </Container>
       </section>
 
@@ -97,36 +99,16 @@ export default function HeyPocketSyncPage() {
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-body">
             {HEYPOCKET_SYNC_TITLE} is free under the MIT license. We maintain the repository, the project site, and the listing in the Obsidian community plugin directory.
           </p>
-          <LinkList tone="dark" />
+          <ExternalLinks links={heypocketProject.links} tone="dark" />
           <p className="mt-12 max-w-xl text-base leading-relaxed text-body">
             {SITE_NAME} is a founder-led software consultancy in Birmingham, Alabama, working with clients nationwide and remote.
           </p>
-          <div className="mt-2">
+          <div className="mt-2 flex flex-col items-start">
+            <TextLink href={OPEN_SOURCE_PATH}>Open source</TextLink>
             <TextLink href="/about">About the practice</TextLink>
           </div>
         </Container>
       </section>
     </>
-  );
-}
-
-function LinkList({ tone }: { tone: "light" | "dark" }) {
-  const color =
-    tone === "light"
-      ? "text-bone decoration-ash hover:decoration-amber"
-      : "text-copy decoration-line hover:text-bronze hover:decoration-bronze";
-  return (
-    <ul className="mt-8 max-w-xl">
-      {heypocketLinks.map((link) => (
-        <li key={link.href}>
-          <a
-            href={link.href}
-            className={`block min-h-11 py-2 text-sm font-semibold leading-snug underline underline-offset-4 ${color}`}
-          >
-            {link.label}
-          </a>
-        </li>
-      ))}
-    </ul>
   );
 }
