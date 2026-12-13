@@ -16,6 +16,7 @@ Open [http://localhost:3000](http://localhost:3000).
 - Practice copy: `lib/services.ts`
 - Starter-offer prices: `lib/offers.ts` (`SHOW_PRICES`, and a `TODO(Mike): confirm price` on each fee)
 - Site URL and contact address: `lib/site.ts` (the domain is still a TODO; the inbox is `CONTACT_EMAIL`)
+- Open source spotlight: `app/open-source/heypocket-sync/page.tsx` and `lib/open-source.ts`
 
 ## Contact form
 

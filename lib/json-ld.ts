@@ -2,12 +2,22 @@ import { BUILD_DEFINITION, BUILD_TITLE } from "@/lib/build";
 import { CONNECT_DEFINITION, CONNECT_TITLE } from "@/lib/connect";
 import type { Faq } from "@/lib/faqs";
 import { SHOW_PRICES, type Offer } from "@/lib/offers";
+import {
+  HEYPOCKET_INSTALL_URL,
+  HEYPOCKET_SYNC_DESCRIPTION,
+  HEYPOCKET_SYNC_LICENSE,
+  HEYPOCKET_SYNC_TITLE,
+  heypocketFeatures,
+  heypocketLinks,
+  heypocketShots,
+} from "@/lib/open-source";
 import type { Pillar } from "@/lib/services";
 import { pillarPath } from "@/lib/slugs";
 import {
   BIRMINGHAM_PATH,
   CONTACT_EMAIL,
   CONTENT_UPDATED,
+  HEYPOCKET_SYNC_PATH,
   LOCATION,
   METRO_CITIES,
   PRINCIPAL_NAME,
@@ -293,6 +303,43 @@ export function buildJsonLd(faqs: readonly Faq[], offer: Offer) {
       faqPageNode(faqs, `${url}#faq`),
     ],
   };
+}
+
+export function heypocketSyncNodes(): Record<string, unknown>[] {
+  const url = `${SITE_URL}${HEYPOCKET_SYNC_PATH}`;
+  return [
+    organizationNode(),
+    {
+      "@type": "SoftwareApplication",
+      "@id": `${url}#software`,
+      name: HEYPOCKET_SYNC_TITLE,
+      description: HEYPOCKET_SYNC_DESCRIPTION,
+      url,
+      applicationCategory: "BusinessApplication",
+      operatingSystem: "Obsidian",
+      isAccessibleForFree: true,
+      license: HEYPOCKET_SYNC_LICENSE,
+      featureList: [...heypocketFeatures],
+      installUrl: HEYPOCKET_INSTALL_URL,
+      sameAs: heypocketLinks.map((link) => link.href),
+      author: { "@id": orgId },
+      publisher: { "@id": orgId },
+      creator: { "@id": orgId },
+      offers: {
+        "@type": "Offer",
+        price: "0",
+        priceCurrency: "USD",
+      },
+      screenshot: heypocketShots.map((shot) => ({
+        "@type": "ImageObject",
+        url: `${SITE_URL}${shot.src}`,
+        width: shot.width,
+        height: shot.height,
+        caption: shot.caption,
+        description: shot.alt,
+      })),
+    },
+  ];
 }
 
 export function birminghamPlaceNode() {

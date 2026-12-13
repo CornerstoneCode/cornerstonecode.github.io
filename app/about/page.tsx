@@ -7,7 +7,7 @@ import { MediaLoop } from "@/components/media-loop";
 import { pageJsonLd } from "@/lib/json-ld";
 import { clips } from "@/lib/media";
 import { pageMetadata } from "@/lib/metadata";
-import { BIRMINGHAM_PATH, LOCATION, PRINCIPAL_NAME, SITE_NAME, SUPPORT_NOTE } from "@/lib/site";
+import { BIRMINGHAM_PATH, HEYPOCKET_SYNC_PATH, LOCATION, PRINCIPAL_NAME, SITE_NAME, SUPPORT_NOTE } from "@/lib/site";
 import Link from "next/link";
 
 const crumbs = [
@@ -62,6 +62,13 @@ export default function AboutPage() {
               <Link href={BIRMINGHAM_PATH} className="font-semibold text-ink underline decoration-stone underline-offset-4 hover:decoration-amber">
                 How the practice works in Birmingham
               </Link>
+            </p>
+            <p>
+              We also publish open source.{" "}
+              <Link href={HEYPOCKET_SYNC_PATH} className="font-semibold text-ink underline decoration-stone underline-offset-4 hover:decoration-amber">
+                HeyPocket Sync
+              </Link>{" "}
+              is a free Obsidian community plugin that writes HeyPocket voice recorder summaries, action items, transcripts, People and Topics hubs, Bases views, and Canvas into local Markdown notes.
             </p>
             <BriefLink />
           </div>
