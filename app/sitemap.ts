@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next";
 import { pillars } from "@/lib/services";
 import { pillarPath } from "@/lib/slugs";
-import { BIRMINGHAM_PATH, CONTENT_UPDATED, SITE_URL } from "@/lib/site";
+import { HEYPOCKET_SYNC_UPDATED } from "@/lib/open-source";
+import { BIRMINGHAM_PATH, CONTENT_UPDATED, HEYPOCKET_SYNC_PATH, SITE_URL } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = CONTENT_UPDATED;
@@ -12,6 +13,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/about`, lastModified, changeFrequency: "yearly", priority: 0.6 },
     { url: `${SITE_URL}${BIRMINGHAM_PATH}`, lastModified, changeFrequency: "yearly", priority: 0.7 },
     { url: `${SITE_URL}/contact`, lastModified, changeFrequency: "yearly", priority: 0.7 },
+    {
+      url: `${SITE_URL}${HEYPOCKET_SYNC_PATH}`,
+      lastModified: HEYPOCKET_SYNC_UPDATED,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
     { url: `${SITE_URL}/llms.txt`, lastModified, changeFrequency: "monthly", priority: 0.3 },
   ];
 

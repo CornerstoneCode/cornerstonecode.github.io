@@ -5,7 +5,7 @@ import { ObfuscatedEmail } from "@/components/obfuscated-email";
 import { Wordmark } from "@/components/mark";
 import { pillars } from "@/lib/services";
 import { pillarPath } from "@/lib/slugs";
-import { BIRMINGHAM_PATH, LOCATION, SITE_NAME } from "@/lib/site";
+import { BIRMINGHAM_PATH, HEYPOCKET_SYNC_PATH, LOCATION, SITE_NAME } from "@/lib/site";
 
 export function SiteFooter() {
   const year = new Date().getFullYear();
@@ -46,6 +46,9 @@ export function SiteFooter() {
           </li>
           <li>
             <FooterLink href="/about">About</FooterLink>
+          </li>
+          <li>
+            <FooterLink href={HEYPOCKET_SYNC_PATH}>HeyPocket Sync</FooterLink>
           </li>
           <li>
             <FooterLink href="/contact">Book a call</FooterLink>

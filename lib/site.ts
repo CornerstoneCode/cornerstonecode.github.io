@@ -30,6 +30,8 @@ export const SUPPORT_NOTE =
 
 export const BIRMINGHAM_PATH = "/birmingham-software-consulting";
 
+export const HEYPOCKET_SYNC_PATH = "/open-source/heypocket-sync";
+
 export const METRO_CITIES = [
   "Hoover",
   "Vestavia Hills",
@@ -60,6 +62,7 @@ const darkHeroPaths = new Set([
   "/lead",
   "/ai",
   BIRMINGHAM_PATH,
+  HEYPOCKET_SYNC_PATH,
 ]);
 
 export function isDarkHero(pathname: string): boolean {
