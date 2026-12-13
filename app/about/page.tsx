@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Breadcrumb } from "@/components/breadcrumb";
 import { ClosingCta } from "@/components/closing-cta";
@@ -50,10 +51,20 @@ export default function AboutPage() {
       </section>
 
       <section className="bg-bone" aria-labelledby="leads-heading">
-        <Container className="grid gap-12 py-20 lg:grid-cols-12 lg:items-end lg:py-28">
+        <Container className="grid items-center gap-10 py-20 lg:grid-cols-12 lg:gap-x-12 lg:py-28">
           <div className="lg:col-span-5">
+            <Image
+              src="/images/mike-gotfryd.webp"
+              alt="Mike Gotfryd, Founder and Principal of CornerstoneCode."
+              width={800}
+              height={800}
+              sizes="(min-width: 1024px) 420px, 100vw"
+              className="aspect-square h-auto w-full border border-line bg-stone object-cover object-top"
+            />
+          </div>
+          <div className="lg:col-span-6 lg:col-start-7">
             <p className="kicker">Who leads us</p>
-            <h2 id="leads-heading" className="display mt-6 text-[clamp(3rem,6vw,5.25rem)] text-balance">
+            <h2 id="leads-heading" className="display mt-6 text-[clamp(2.75rem,5vw,4.75rem)] text-balance">
               {PRINCIPAL_NAME}
             </h2>
             <p className="mt-5 text-lg">{PRINCIPAL_ROLE}</p>
@@ -66,9 +77,7 @@ export default function AboutPage() {
               LinkedIn
               <span className="sr-only"> (opens in a new tab)</span>
             </a>
-          </div>
-          <div className="lg:col-span-6 lg:col-start-7">
-            <p className="text-lg leading-relaxed text-pretty text-body">
+            <p className="mt-8 text-lg leading-relaxed text-pretty text-body">
               CornerstoneCode is led by our founder and principal, {PRINCIPAL_NAME}. Mike has spent more than a decade leading enterprise software, much of it in construction and field operations. He led an engineering organization of sixteen across three distributed teams and kept building alongside them, so he knows the difference between a plan that looks good and one that ships. He leads every engagement and is accountable for it.
             </p>
           </div>
