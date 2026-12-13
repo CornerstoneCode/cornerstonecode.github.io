@@ -30,10 +30,10 @@ export default function HeyPocketSyncPage() {
       <section className="on-ink bg-ink text-bone">
         <Container className="pb-16 pt-32 lg:pb-20">
           <Breadcrumb items={crumbs} tone="light" />
-          <p className="kicker mt-8 text-bone/70">Open source</p>
+          <p className="kicker mt-8">Open source</p>
           <h1 className="display mt-4 max-w-4xl text-[clamp(2.8rem,6vw,5.5rem)]">{HEYPOCKET_SYNC_TITLE}</h1>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-bone/90">{HEYPOCKET_SYNC_DESCRIPTION}</p>
-          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-bone/80">
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-mist">{HEYPOCKET_SYNC_DESCRIPTION}</p>
+          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-mist">
             The files are ordinary Markdown in the local vault. They link, search, and show up in graph view with the rest of the library.
           </p>
           <LinkList tone="light" />
@@ -42,14 +42,14 @@ export default function HeyPocketSyncPage() {
 
       <section className="bg-bone" aria-labelledby="writes-heading">
         <Container className="py-16 lg:py-24">
-          <p className="kicker text-body">Vault</p>
+          <p className="kicker">Vault</p>
           <h2 id="writes-heading" className="display mt-4 max-w-3xl text-[clamp(2.2rem,4.5vw,4rem)]">
             What lands in the vault
           </h2>
-          <ul className="mt-12 border-t border-stone">
+          <ul className="mt-12 border-t border-line">
             {heypocketWrites.map((item) => (
-              <li key={item.label} className="grid grid-cols-12 gap-x-6 gap-y-2 border-b border-stone py-6">
-                <h3 className="col-span-12 text-base font-semibold text-ink md:col-span-3">{item.label}</h3>
+              <li key={item.label} className="grid grid-cols-12 gap-x-6 gap-y-2 border-b border-line py-6">
+                <h3 className="col-span-12 text-base font-semibold text-copy md:col-span-3">{item.label}</h3>
                 <p className="col-span-12 text-base leading-relaxed text-body md:col-span-8">{item.detail}</p>
               </li>
             ))}
@@ -59,15 +59,15 @@ export default function HeyPocketSyncPage() {
 
       <section className="bg-bone" aria-labelledby="shots-heading">
         <Container className="pb-16 lg:pb-24">
-          <p className="kicker text-body">Screenshots</p>
+          <p className="kicker">Screenshots</p>
           <h2 id="shots-heading" className="display mt-4 max-w-3xl text-[clamp(2.2rem,4.5vw,4rem)]">
             In the vault
           </h2>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-body">These screenshots use sample vault data.</p>
-          <div className="mt-12 border-t border-stone">
+          <div className="mt-12 border-t border-line">
             {heypocketShots.map((shot) => (
-              <figure key={shot.src} className="grid grid-cols-12 gap-x-6 gap-y-4 border-b border-stone py-10">
-                <div className="col-span-12 overflow-hidden border border-stone bg-ink lg:col-span-8">
+              <figure key={shot.src} className="grid grid-cols-12 gap-x-6 gap-y-4 border-b border-line py-10">
+                <div className="col-span-12 overflow-hidden border border-ink-card bg-ink-card lg:col-span-8">
                   {/* Original pixels, so interface text stays sharp. */}
                   <Image
                     src={shot.src}
@@ -79,7 +79,7 @@ export default function HeyPocketSyncPage() {
                   />
                 </div>
                 <figcaption className="col-span-12 lg:col-span-4">
-                  <p className="kicker text-body">{shot.label}</p>
+                  <p className="kicker kicker-quiet">{shot.label}</p>
                   <p className="mt-3 text-base leading-relaxed text-body">{shot.caption}</p>
                 </figcaption>
               </figure>
@@ -88,9 +88,9 @@ export default function HeyPocketSyncPage() {
         </Container>
       </section>
 
-      <section className="border-t border-stone bg-bone" aria-labelledby="source-heading">
+      <section className="border-t border-line bg-bone" aria-labelledby="source-heading">
         <Container className="py-16 lg:py-24">
-          <p className="kicker text-body">License</p>
+          <p className="kicker">License</p>
           <h2 id="source-heading" className="display mt-4 max-w-3xl text-[clamp(2.2rem,4.5vw,4rem)]">
             Source and license
           </h2>
@@ -113,8 +113,8 @@ export default function HeyPocketSyncPage() {
 function LinkList({ tone }: { tone: "light" | "dark" }) {
   const color =
     tone === "light"
-      ? "text-bone decoration-bone/40 hover:decoration-amber"
-      : "text-ink decoration-stone hover:decoration-amber";
+      ? "text-bone decoration-ash hover:decoration-amber"
+      : "text-copy decoration-line hover:text-bronze hover:decoration-bronze";
   return (
     <ul className="mt-8 max-w-xl">
       {heypocketLinks.map((link) => (

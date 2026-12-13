@@ -11,15 +11,16 @@ export function ClosingCta({
   secondary?: { href: string; label: string };
 }) {
   return (
-    <section className="bg-amber text-ink" aria-labelledby="close-heading">
-      <Container className="py-20 lg:py-28">
+    <section className="on-ink relative overflow-hidden border-t border-amber-seam bg-ink text-bone" aria-labelledby="close-heading">
+      <div aria-hidden="true" className="bronze-wash pointer-events-none absolute inset-0" />
+      <Container className="relative py-20 lg:py-28">
         <h2 id="close-heading" className="display max-w-4xl text-[clamp(2.4rem,5vw,4.5rem)] text-balance">
           {title}
         </h2>
-        {body ? <p className="mt-5 max-w-xl text-lg leading-relaxed text-pretty">{body}</p> : null}
+        {body ? <p className="mt-5 max-w-xl text-lg leading-relaxed text-pretty text-mist">{body}</p> : null}
         <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
-          <BriefLink tone="ink" />
-          {secondary ? <TextLink href={secondary.href}>{secondary.label}</TextLink> : null}
+          <BriefLink />
+          {secondary ? <TextLink href={secondary.href} tone="light">{secondary.label}</TextLink> : null}
         </div>
       </Container>
     </section>

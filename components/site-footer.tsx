@@ -11,8 +11,8 @@ export function SiteFooter() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="on-ink bg-ink text-bone">
-      <Container className="border-t border-bone/15 py-14">
+    <footer className="on-ink border-t border-ink-line bg-raised text-bone">
+      <Container className="py-14">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <Link href="/" className="text-bone">
@@ -20,11 +20,11 @@ export function SiteFooter() {
             </Link>
             <p className="display mt-6 max-w-xl text-[clamp(1.8rem,3vw,2.6rem)]">We earn your business one project at a time.</p>
           </div>
-          <p className="max-w-xs text-sm leading-relaxed text-bone/75">
+          <p className="max-w-xs text-sm leading-relaxed text-mist">
             A senior-led firm in {LOCATION}, working with companies across the country.
           </p>
         </div>
-        <ul className="mt-12 grid gap-2 border-t border-bone/15 pt-8 sm:grid-cols-2 lg:grid-cols-5">
+        <ul className="mt-12 grid gap-2 border-t border-ink-line pt-8 sm:grid-cols-2 lg:grid-cols-5">
           {pillars.map((pillar) => (
             <li key={pillar.slug}>
               <FooterLink href={pillarPath(pillar.slug)}>{pillar.name}</FooterLink>
@@ -55,12 +55,12 @@ export function SiteFooter() {
           </li>
         </ul>
       </Container>
-      <div className="border-t border-bone/15">
+      <div className="border-t border-ink-line">
         <Container className="flex flex-col gap-2 py-4 sm:flex-row sm:items-center sm:justify-between">
-          <p className="kicker text-bone/60">
+          <p className="kicker kicker-quiet">
             © {year} {SITE_NAME}
           </p>
-          <ObfuscatedEmail className="inline-flex min-h-11 items-center text-sm text-bone/80 hover:text-bone" />
+          <ObfuscatedEmail className="inline-flex min-h-11 items-center text-sm text-mist hover:text-bone" />
         </Container>
       </div>
     </footer>
@@ -69,7 +69,7 @@ export function SiteFooter() {
 
 function FooterLink({ href, children }: { href: string; children: ReactNode }) {
   return (
-    <Link href={href} className="nav-link inline-flex min-h-11 items-center text-base text-bone/80 hover:text-bone">
+    <Link href={href} className="nav-link inline-flex min-h-11 items-center text-base text-mist hover:text-bone">
       {children}
     </Link>
   );

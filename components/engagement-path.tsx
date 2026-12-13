@@ -38,15 +38,15 @@ export function EngagementPath() {
     <section id="how-we-work" aria-labelledby="engage-heading" className="on-ink scroll-mt-24 bg-ink text-bone">
       <Container className="grid grid-cols-12 gap-x-6 py-16 lg:py-8">
         <div className="col-span-12 lg:sticky lg:top-28 lg:col-span-4 lg:self-start lg:py-16">
-          <p className="kicker text-bone/70">Engagement</p>
+          <p className="kicker">Engagement</p>
           <h2 id="engage-heading" className="display mt-4 text-[clamp(2.2rem,4vw,3.75rem)]">
             How an engagement works
           </h2>
           <div aria-hidden="true">
-            <p className="kicker mt-8 text-amber">{String(active + 1).padStart(2, "0")}</p>
+            <p className="kicker mt-8">{String(active + 1).padStart(2, "0")}</p>
             <p className="mt-3 text-2xl font-medium tracking-tight">{current?.title}</p>
           </div>
-          <p className="mt-5 max-w-sm text-base leading-relaxed text-bone/80">{RETAINER_NOTE}</p>
+          <p className="mt-5 max-w-sm text-base leading-relaxed text-mist">{RETAINER_NOTE}</p>
         </div>
         <ol className="col-span-12 lg:col-span-8">
           {engagementSteps.map((step, index) => (
@@ -56,11 +56,11 @@ export function EngagementPath() {
                 items.current[index] = node;
               }}
               aria-current={index === active ? "step" : undefined}
-              className={`flex min-h-[42vh] flex-col justify-center border-t border-bone/15 py-10 motion-safe:transition-opacity motion-safe:duration-300 lg:min-h-[58vh] ${index === active ? "opacity-100" : "opacity-80"}`}
+              className={`flex min-h-[42vh] flex-col justify-center border-t border-ink-line py-10 motion-safe:transition-opacity motion-safe:duration-300 lg:min-h-[58vh] ${index === active ? "opacity-100" : "opacity-80"}`}
             >
-              <span className="kicker text-amber">{String(index + 1).padStart(2, "0")}</span>
+              <span className="kicker">{String(index + 1).padStart(2, "0")}</span>
               <h3 className="mt-3 text-2xl font-medium tracking-tight">{step.title}</h3>
-              <p className="mt-4 max-w-xl text-base leading-relaxed text-bone/80">{step.detail}</p>
+              <p className="mt-4 max-w-xl text-base leading-relaxed text-mist">{step.detail}</p>
             </li>
           ))}
         </ol>

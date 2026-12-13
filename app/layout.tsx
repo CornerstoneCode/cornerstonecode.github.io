@@ -51,7 +51,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#14110f",
+  themeColor: "#110f0d",
   colorScheme: "light",
 };
 
@@ -62,7 +62,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${inter.variable} ${jetbrains.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col bg-bone font-sans text-ink">
+      <body className="flex min-h-full flex-col bg-bone font-sans text-copy">
         <SkipLink />
         <SiteHeader />
         <main id="main" tabIndex={-1} className="flex-1">

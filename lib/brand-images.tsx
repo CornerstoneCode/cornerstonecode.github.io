@@ -1,10 +1,10 @@
 import { ImageResponse } from "next/og";
 import { HERO_SUBHEAD, LOCATION } from "@/lib/site";
 
-const ink = "#14110F";
-const text = "#F4F1EC";
-const muted = "#E4DED4";
-const accent = "#D9893B";
+const ink = "#110F0D";
+const text = "#F7F5F0";
+const muted = "#C9C2B8";
+const accent = "#E09648";
 
 export function iconImage(size: number) {
   const stroke = Math.max(2, Math.round(size * 0.07));

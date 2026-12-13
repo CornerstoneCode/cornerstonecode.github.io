@@ -32,21 +32,21 @@ export default function ContactPage() {
         <Container className="grid gap-12 pb-16 pt-32 lg:grid-cols-12 lg:items-end lg:pb-24 lg:pt-40">
           <div className="lg:col-span-7">
             <Breadcrumb items={crumbs} tone="light" />
-            <p className="kicker mt-10 text-amber">Contact</p>
+            <p className="kicker mt-10">Contact</p>
             <h1 className="display mt-6 max-w-3xl text-[clamp(2.7rem,6vw,5.25rem)] text-balance">Book a 30-minute call</h1>
-            <p className="mt-8 max-w-xl text-xl leading-relaxed text-pretty text-bone/80">
+            <p className="mt-8 max-w-xl text-xl leading-relaxed text-pretty text-mist">
               Tell us what you&apos;re working on. If we&apos;re not the right fit, we&apos;ll say so and point you somewhere better.
             </p>
           </div>
           <div className="lg:col-span-4 lg:col-start-9">
             <p className="display text-[clamp(2.2rem,3vw,3rem)]">{PRINCIPAL_NAME}</p>
-            <p className="mt-3 text-lg text-bone/75">{PRINCIPAL_ROLE}</p>
+            <p className="mt-3 text-lg text-mist">{PRINCIPAL_ROLE}</p>
             <ul className="mt-6 flex flex-wrap gap-x-6">
               {profiles.map((profile) => (
                 <li key={profile.label}>
                   <a
                     href={profile.href}
-                    className="inline-flex min-h-11 items-center text-sm font-semibold underline decoration-bone/30 underline-offset-4 hover:decoration-amber"
+                    className="inline-flex min-h-11 items-center text-sm font-semibold underline decoration-ash underline-offset-4 hover:decoration-amber"
                     rel="noopener noreferrer"
                     target="_blank"
                   >
@@ -63,16 +63,16 @@ export default function ContactPage() {
         <Container className="grid grid-cols-12 gap-x-6 gap-y-12 py-16 lg:py-24">
           <div className="col-span-12 lg:col-span-4">
             <h2 className="sr-only">How to reach us</h2>
-            <dl className="border-t border-stone">
-              <div className="border-b border-stone py-4">
-                <dt className="kicker text-body">Email</dt>
+            <dl className="border-t border-line">
+              <div className="border-b border-line py-4">
+                <dt className="kicker kicker-quiet">Email</dt>
                 <dd className="mt-2">
-                  <ObfuscatedEmail className="text-ink underline underline-offset-4" />
+                  <ObfuscatedEmail className="text-copy underline decoration-line underline-offset-4 hover:decoration-bronze" />
                 </dd>
               </div>
-              <div className="border-b border-stone py-4">
-                <dt className="kicker text-body">Based in</dt>
-                <dd className="mt-2 text-ink">{LOCATION}</dd>
+              <div className="border-b border-line py-4">
+                <dt className="kicker kicker-quiet">Based in</dt>
+                <dd className="mt-2 text-copy">{LOCATION}</dd>
               </div>
             </dl>
           </div>

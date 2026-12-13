@@ -54,8 +54,8 @@ export function TextLink({
 }) {
   const color =
     tone === "light"
-      ? "text-bone decoration-bone/40 hover:decoration-amber"
-      : "text-ink decoration-stone hover:decoration-amber";
+      ? "text-bone decoration-ash hover:decoration-amber"
+      : "text-copy decoration-line hover:text-bronze hover:decoration-bronze";
   return (
     <Link href={href} className={`inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4 ${color}`}>
       {children}

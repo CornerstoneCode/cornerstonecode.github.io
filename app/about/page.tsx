@@ -34,13 +34,13 @@ export default function AboutPage() {
       <section className="on-ink bg-ink text-bone">
         <Container className="pb-20 pt-32 lg:pb-28 lg:pt-40">
           <Breadcrumb items={crumbs} tone="light" />
-          <p className="kicker mt-10 text-amber">About</p>
+          <p className="kicker mt-10">About</p>
           <h1 className="display mt-6 max-w-4xl text-[clamp(2.7rem,6vw,5.5rem)] text-balance">
             We build, connect and lead the software a business depends on.
           </h1>
-          <p className="mt-8 max-w-2xl text-xl leading-relaxed text-pretty text-bone/80">
+          <p className="mt-8 max-w-2xl text-xl leading-relaxed text-pretty text-mist">
             CornerstoneCode is a senior-led software firm in{" "}
-            <Link href={BIRMINGHAM_PATH} className="underline decoration-bone/30 underline-offset-4 hover:decoration-amber">
+            <Link href={BIRMINGHAM_PATH} className="underline decoration-ash underline-offset-4 hover:decoration-amber">
               {LOCATION}
             </Link>
             , working with companies across the country.
@@ -51,14 +51,14 @@ export default function AboutPage() {
       <section className="bg-bone" aria-labelledby="leads-heading">
         <Container className="grid gap-12 py-20 lg:grid-cols-12 lg:items-end lg:py-28">
           <div className="lg:col-span-5">
-            <p className="kicker text-body">Who leads us</p>
+            <p className="kicker">Who leads us</p>
             <h2 id="leads-heading" className="display mt-6 text-[clamp(3rem,6vw,5.25rem)] text-balance">
               {PRINCIPAL_NAME}
             </h2>
             <p className="mt-5 text-lg">{PRINCIPAL_ROLE}</p>
             <a
               href={LINKEDIN_URL}
-              className="mt-6 inline-flex min-h-11 items-center text-sm font-semibold underline decoration-stone underline-offset-4 hover:decoration-amber"
+              className="mt-6 inline-flex min-h-11 items-center text-sm font-semibold text-copy underline decoration-line underline-offset-4 hover:text-bronze hover:decoration-bronze"
               rel="noopener noreferrer"
               target="_blank"
             >
@@ -74,7 +74,7 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      <section className="border-t border-stone bg-bone" aria-labelledby="built-heading">
+      <section className="border-t border-line bg-bone" aria-labelledby="built-heading">
         <Container className="grid gap-10 py-20 lg:grid-cols-12 lg:py-28">
           <div className="lg:col-span-4">
             <h2 id="built-heading" className="display text-[clamp(2.1rem,4vw,3.4rem)] text-balance">
@@ -95,7 +95,7 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      <section className="border-t border-stone bg-bone" aria-labelledby="work-heading">
+      <section className="border-t border-line bg-bone" aria-labelledby="work-heading">
         <Container className="grid gap-10 py-20 lg:grid-cols-12 lg:py-28">
           <div className="lg:col-span-4">
             <h2 id="work-heading" className="display text-[clamp(2.1rem,4vw,3.4rem)]">
@@ -108,7 +108,7 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      <section className="border-t border-stone bg-bone" aria-labelledby="do-heading">
+      <section className="border-t border-line bg-bone" aria-labelledby="do-heading">
         <Container className="grid gap-10 py-20 lg:grid-cols-12 lg:py-28">
           <div className="lg:col-span-4">
             <h2 id="do-heading" className="display text-[clamp(2.1rem,4vw,3.4rem)]">
@@ -121,7 +121,7 @@ export default function AboutPage() {
             </p>
             <p>
               We also publish open source.{" "}
-              <Link href={HEYPOCKET_SYNC_PATH} className="font-semibold text-ink underline decoration-stone underline-offset-4 hover:decoration-amber">
+              <Link href={HEYPOCKET_SYNC_PATH} className="font-semibold text-bronze underline decoration-bronze/40 underline-offset-4 hover:text-bronze-hover hover:decoration-bronze">
                 HeyPocket Sync
               </Link>{" "}
               is a free Obsidian community plugin that writes HeyPocket voice recorder summaries, action items, transcripts, People and Topics hubs, Bases views, and Canvas into local Markdown notes.
@@ -131,7 +131,7 @@ export default function AboutPage() {
       </section>
 
       <Container className="pb-16">
-        <p className="max-w-3xl text-sm leading-relaxed text-body">{PRINCIPAL_CREDENTIALS}</p>
+        <p className="max-w-3xl text-sm leading-relaxed text-muted">{PRINCIPAL_CREDENTIALS}</p>
       </Container>
 
       <ClosingCta title="If you're weighing a project, we're glad to talk it through." />

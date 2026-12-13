@@ -33,11 +33,11 @@ export function PillarPage({ pillar }: { pillar: Pillar }) {
       <section className="on-ink bg-ink text-bone" aria-labelledby="pillar-heading">
         <Container className="pb-20 pt-32 lg:pb-28 lg:pt-40">
           <Breadcrumb items={crumbs} tone="light" />
-          <p className="kicker mt-10 text-amber">{pillar.name}</p>
+          <p className="kicker mt-10">{pillar.name}</p>
           <h1 id="pillar-heading" className="display mt-6 max-w-4xl text-[clamp(2.7rem,6vw,5.6rem)] text-balance">
             {pillar.heroLine}
           </h1>
-          <p className="mt-8 max-w-2xl text-xl leading-relaxed text-pretty text-bone/80">{pillar.subhead}</p>
+          <p className="mt-8 max-w-2xl text-xl leading-relaxed text-pretty text-mist">{pillar.subhead}</p>
           <div className="mt-10">
             <BriefLink label={pillar.cta} />
           </div>
@@ -49,10 +49,10 @@ export function PillarPage({ pillar }: { pillar: Pillar }) {
           <h2 id="scope-heading" className="display max-w-3xl text-[clamp(2.2rem,4.5vw,3.75rem)] text-balance">
             {pillar.scopeLabel}
           </h2>
-          <ol className="mt-12 max-w-3xl border-t border-stone">
+          <ol className="mt-12 max-w-3xl border-t border-line">
             {pillar.scopeItems.map((item, index) => (
-              <li key={item} className="grid grid-cols-12 gap-4 border-b border-stone py-6">
-                <span className="kicker col-span-2 pt-1 text-body sm:col-span-1">{String(index + 1).padStart(2, "0")}</span>
+              <li key={item} className="grid grid-cols-12 gap-4 border-b border-line py-6">
+                <span className="kicker kicker-quiet col-span-2 pt-1 sm:col-span-1">{String(index + 1).padStart(2, "0")}</span>
                 <span className="col-span-10 text-lg leading-relaxed text-pretty sm:col-span-11">{item}</span>
               </li>
             ))}
@@ -60,10 +60,10 @@ export function PillarPage({ pillar }: { pillar: Pillar }) {
         </Container>
       </section>
 
-      <section className="border-t border-stone bg-bone" aria-labelledby="approach-heading">
+      <section className="border-t border-line bg-bone" aria-labelledby="approach-heading">
         <Container className="grid gap-10 py-20 lg:grid-cols-12 lg:py-28">
           <div className="lg:col-span-5">
-            <p className="kicker text-body">How we approach it</p>
+            <p className="kicker">How we approach it</p>
             <h2 id="approach-heading" className="display mt-4 text-[clamp(2.1rem,4vw,3.5rem)] text-balance">
               {pillar.approachTitle}
             </h2>
@@ -83,9 +83,9 @@ export function PillarPage({ pillar }: { pillar: Pillar }) {
 
       {pillar.slug === "build" ? <BuildVsBuy /> : null}
 
-      <section className="bg-stone" aria-labelledby="start-heading">
+      <section className="border-y border-line bg-stone" aria-labelledby="start-heading">
         <Container className="py-20 lg:py-28">
-          <p className="kicker text-body">How it starts</p>
+          <p className="kicker">How it starts</p>
           <h2 id="start-heading" className="display mt-4 max-w-3xl text-[clamp(2.2rem,4.5vw,3.75rem)] text-balance">
             A small, fixed first step.
           </h2>
@@ -93,7 +93,7 @@ export function PillarPage({ pillar }: { pillar: Pillar }) {
             {pillar.steps.map((step) => (
               <article key={step.name}>
                 <h3 className="text-2xl font-medium tracking-tight">{step.name}</h3>
-                <p className="kicker mt-3 text-body">{step.length}</p>
+                <p className="kicker kicker-quiet mt-3">{step.length}</p>
                 <p className="mt-4 text-lg leading-relaxed text-pretty text-body">{step.detail}</p>
               </article>
             ))}
@@ -101,7 +101,7 @@ export function PillarPage({ pillar }: { pillar: Pillar }) {
           {pillar.aside ? (
             <p className="mt-10 max-w-3xl text-lg leading-relaxed text-pretty">
               {pillar.aside.body}{" "}
-              <Link href={pillar.aside.href} className="font-semibold underline decoration-ink/30 underline-offset-4 hover:decoration-amber">
+              <Link href={pillar.aside.href} className="font-semibold text-bronze underline decoration-bronze/40 underline-offset-4 hover:text-bronze-hover hover:decoration-bronze">
                 {pillar.aside.label}
               </Link>
             </p>
@@ -114,7 +114,7 @@ export function PillarPage({ pillar }: { pillar: Pillar }) {
       <section className="bg-bone" aria-labelledby="faq-heading">
         <Container className="grid grid-cols-12 gap-x-6 gap-y-8 py-20 lg:py-28">
           <div className="col-span-12 lg:col-span-4">
-            <p className="kicker text-body">{pillar.name}</p>
+            <p className="kicker">{pillar.name}</p>
             <h2 id="faq-heading" className="display mt-4 text-[clamp(2.2rem,4vw,3.5rem)]">
               Questions
             </h2>
