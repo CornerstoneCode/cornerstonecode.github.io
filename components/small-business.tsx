@@ -5,7 +5,7 @@ import { DataFlow } from "@/components/data-flow";
 export function SmallBusinessConnect() {
   return (
     <section aria-labelledby="small-business-heading" className="on-ink bg-ink text-bone">
-      <Container className="py-16 lg:py-24">
+      <Container className="py-10 lg:py-14">
         <p className="kicker">Small business</p>
         <h2 id="small-business-heading" className="display mt-4 max-w-3xl text-[clamp(2.2rem,4.5vw,4.25rem)] text-balance">
           The systems are already in the business.

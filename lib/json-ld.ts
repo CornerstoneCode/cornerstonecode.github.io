@@ -20,6 +20,7 @@ import {
   HEYPOCKET_SYNC_PATH,
   OPEN_SOURCE_PATH,
   LINKEDIN_URL,
+  SESSIONIZE_URL,
   LOCATION,
   METRO_CITIES,
   PRINCIPAL_NAME,
@@ -85,7 +86,7 @@ function personNode() {
     name: PRINCIPAL_NAME,
     jobTitle: PRINCIPAL_ROLE,
     url: absoluteUrl("/about"),
-    sameAs: [LINKEDIN_URL, GITHUB_URL],
+    sameAs: [LINKEDIN_URL, GITHUB_URL, SESSIONIZE_URL],
     worksFor: { "@id": orgId },
     workLocation: {
       "@type": "Place",
@@ -97,18 +98,13 @@ function personNode() {
       name: "University of Alabama at Birmingham",
     },
     hasCredential: [
-      {
-        "@type": "EducationalOccupationalCredential",
-        name: "B.S. Computer Science, University of Alabama at Birmingham",
-      },
-      {
-        "@type": "EducationalOccupationalCredential",
-        name: "Certified ScrumMaster (CSM)",
-      },
-      {
-        "@type": "EducationalOccupationalCredential",
-        name: "Applied Leadership certificate, Brent Consulting",
-      },
+      { "@type": "EducationalOccupationalCredential", name: "UAB Computer Science Alumnus" },
+      { "@type": "EducationalOccupationalCredential", name: "Strategic AI Advisory Board Member" },
+      { "@type": "EducationalOccupationalCredential", name: ".NET Foundation Member" },
+      { "@type": "EducationalOccupationalCredential", name: "Open-Source Contributor" },
+      { "@type": "EducationalOccupationalCredential", name: "Conference Speaker" },
+      { "@type": "EducationalOccupationalCredential", name: "Certified ScrumMaster" },
+      { "@type": "EducationalOccupationalCredential", name: "Applied Leadership" },
     ],
   };
 }

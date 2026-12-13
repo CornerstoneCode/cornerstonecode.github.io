@@ -4,7 +4,7 @@ import { buildComparison, buyWhen } from "@/lib/build";
 export function BuildVsBuy() {
   return (
     <section id="build-vs-buy" aria-labelledby="compare-heading" className="scroll-mt-24 border-t border-line bg-bone text-copy">
-      <Container className="py-20 lg:py-28">
+      <Container className="py-12 lg:py-16">
         <p className="kicker">Build and buy</p>
         <h2 id="compare-heading" className="display mt-4 max-w-3xl text-[clamp(2.2rem,4.5vw,4rem)] text-balance">
           Build versus buy.

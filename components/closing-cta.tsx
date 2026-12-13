@@ -12,8 +12,9 @@ export function ClosingCta({
 }) {
   return (
     <section className="on-ink relative overflow-hidden border-t border-amber-seam bg-ink text-bone" aria-labelledby="close-heading">
+      <div aria-hidden="true" className="ink-grid pointer-events-none absolute inset-0" />
       <div aria-hidden="true" className="bronze-wash pointer-events-none absolute inset-0" />
-      <Container className="relative py-20 lg:py-28">
+      <Container className="relative py-12 lg:py-16">
         <h2 id="close-heading" className="display max-w-4xl text-[clamp(2.4rem,5vw,4.5rem)] text-balance">
           {title}
         </h2>

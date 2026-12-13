@@ -39,7 +39,7 @@ export default function DeploySlimPage() {
       </section>
 
       <section className="bg-bone" aria-labelledby="assets-heading">
-        <Container className="py-16 lg:py-24">
+        <Container className="py-10 lg:py-14">
           <p className="kicker">Assets</p>
           <h2 id="assets-heading" className="display mt-4 max-w-3xl text-[clamp(2.2rem,4.5vw,4rem)]">
             What it compresses
@@ -49,7 +49,7 @@ export default function DeploySlimPage() {
       </section>
 
       <section className="border-t border-line bg-bone" aria-labelledby="runs-heading">
-        <Container className="py-16 lg:py-24">
+        <Container className="py-10 lg:py-14">
           <p className="kicker">Build</p>
           <h2 id="runs-heading" className="display mt-4 max-w-3xl text-[clamp(2.2rem,4.5vw,4rem)]">
             Where it runs
@@ -59,7 +59,7 @@ export default function DeploySlimPage() {
       </section>
 
       <section className="border-t border-line bg-bone" aria-labelledby="source-heading">
-        <Container className="py-16 lg:py-24">
+        <Container className="py-10 lg:py-14">
           <p className="kicker">License</p>
           <h2 id="source-heading" className="display mt-4 max-w-3xl text-[clamp(2.2rem,4.5vw,4rem)]">
             Source and license

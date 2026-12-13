@@ -32,7 +32,7 @@ export default function OpenSourcePage() {
     <>
       <JsonLd data={pageJsonLd({ crumbs, extra: openSourceHubNodes() })} />
       <section className="on-ink bg-ink text-bone">
-        <Container className="pb-20 pt-32 lg:pb-28 lg:pt-40">
+        <Container className="pb-12 pt-28 lg:pb-16 lg:pt-32">
           <Breadcrumb items={crumbs} tone="light" />
           <p className="kicker mt-10">Open source</p>
           <h1 className="display mt-6 max-w-4xl text-[clamp(2.7rem,6vw,5.5rem)] text-balance">
@@ -44,7 +44,7 @@ export default function OpenSourcePage() {
       </section>
 
       <section className="bg-bone" aria-labelledby="projects-heading">
-        <Container className="py-20 lg:py-28">
+        <Container className="py-12 lg:py-16">
           <p className="kicker">Shipped</p>
           <h2 id="projects-heading" className="display mt-4 max-w-3xl text-[clamp(2.2rem,4.5vw,3.75rem)] text-balance">
             Projects in public.
@@ -75,7 +75,7 @@ export default function OpenSourcePage() {
       </section>
 
       <section className="border-t border-line bg-stone" aria-labelledby="maintain-heading">
-        <Container className="py-20 lg:py-28">
+        <Container className="py-12 lg:py-16">
           <p className="kicker">Maintenance</p>
           <h2 id="maintain-heading" className="display mt-4 max-w-3xl text-[clamp(2.2rem,4.5vw,3.75rem)] text-balance">
             How we contribute and maintain
@@ -106,7 +106,7 @@ export default function OpenSourcePage() {
 
       <section className="on-ink relative overflow-hidden border-t border-amber-seam bg-ink text-bone" aria-labelledby="close-heading">
         <div aria-hidden="true" className="bronze-wash pointer-events-none absolute inset-0" />
-        <Container className="relative py-20 lg:py-28">
+        <Container className="relative py-12 lg:py-16">
           <h2 id="close-heading" className="display max-w-4xl text-[clamp(2.4rem,5vw,4.5rem)] text-balance">
             If a team needs more than the published code.
           </h2>

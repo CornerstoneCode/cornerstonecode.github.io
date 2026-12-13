@@ -70,7 +70,7 @@ export default function BirminghamPage() {
       </section>
 
       <section className="bg-bone" aria-labelledby="metro-heading">
-        <Container className="py-16 lg:py-24">
+        <Container className="py-10 lg:py-14">
           <p className="kicker">Metro</p>
           <h2 id="metro-heading" className="display mt-4 max-w-3xl text-[clamp(2.2rem,4.5vw,4rem)]">
             In the room when it helps
@@ -91,7 +91,7 @@ export default function BirminghamPage() {
       <PracticeValue tone="ink" />
 
       <section className="border-y border-line bg-stone text-copy" aria-labelledby="local-work-heading">
-        <Container className="py-16 lg:py-24">
+        <Container className="py-10 lg:py-14">
           <p className="kicker">The work</p>
           <h2 id="local-work-heading" className="display mt-4 max-w-3xl text-[clamp(2.2rem,4.5vw,4rem)]">
             An old application, and the SaaS next to it
@@ -113,7 +113,7 @@ export default function BirminghamPage() {
       </section>
 
       <section className="bg-bone" aria-labelledby="local-faq-heading">
-        <Container className="grid grid-cols-12 gap-x-6 gap-y-8 py-16 lg:py-24">
+        <Container className="grid grid-cols-12 gap-x-6 gap-y-8 py-10 lg:py-14">
           <div className="col-span-12 lg:col-span-4">
             <p className="kicker">Questions</p>
             <h2 id="local-faq-heading" className="display mt-4 text-[clamp(2.2rem,4vw,3.5rem)]">

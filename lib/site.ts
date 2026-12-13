@@ -28,8 +28,19 @@ export const GITHUB_URL = "https://github.com/CornerstoneCode";
 
 export const LINKEDIN_URL = "https://www.linkedin.com/in/mikegotfryd";
 
-export const PRINCIPAL_CREDENTIALS =
-  "B.S. in Computer Science, University of Alabama at Birmingham · Certified ScrumMaster · Applied Leadership certificate, Brent Consulting.";
+export const SESSIONIZE_URL = "https://sessionize.com/mike-gotfryd";
+
+export const PRINCIPAL_MARKS = [
+  "UAB Computer Science Alumnus",
+  "Strategic AI Advisory Board Member",
+  ".NET Foundation Member",
+  "Open-Source Contributor",
+  "Conference Speaker",
+  "Certified ScrumMaster",
+  "Applied Leadership",
+] as const;
+
+export const PRINCIPAL_CREDENTIALS = `${PRINCIPAL_MARKS.join(". ")}.`;
 
 export const LOCATION = "Birmingham, Alabama";
 

@@ -24,7 +24,7 @@ export default function ServicesPage() {
     <>
       <JsonLd data={pageJsonLd({ crumbs, firm: true })} />
       <section className="on-ink bg-ink text-bone">
-        <Container className="pb-20 pt-32 lg:pb-28 lg:pt-40">
+        <Container className="pb-12 pt-28 lg:pb-16 lg:pt-32">
           <Breadcrumb items={crumbs} tone="light" />
           <p className="kicker mt-10">Services</p>
           <h1 className="display mt-6 max-w-4xl text-[clamp(2.7rem,6vw,5.5rem)] text-balance">Five ways we work with companies.</h1>

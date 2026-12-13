@@ -43,7 +43,7 @@ export default function HeyPocketSyncPage() {
       </section>
 
       <section className="bg-bone" aria-labelledby="writes-heading">
-        <Container className="py-16 lg:py-24">
+        <Container className="py-10 lg:py-14">
           <p className="kicker">Vault</p>
           <h2 id="writes-heading" className="display mt-4 max-w-3xl text-[clamp(2.2rem,4.5vw,4rem)]">
             What lands in the vault
@@ -91,7 +91,7 @@ export default function HeyPocketSyncPage() {
       </section>
 
       <section className="border-t border-line bg-bone" aria-labelledby="source-heading">
-        <Container className="py-16 lg:py-24">
+        <Container className="py-10 lg:py-14">
           <p className="kicker">License</p>
           <h2 id="source-heading" className="display mt-4 max-w-3xl text-[clamp(2.2rem,4.5vw,4rem)]">
             Source and license

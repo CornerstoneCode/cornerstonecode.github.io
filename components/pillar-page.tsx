@@ -31,7 +31,7 @@ export function PillarPage({ pillar }: { pillar: Pillar }) {
       <JsonLd data={data} />
 
       <section className="on-ink bg-ink text-bone" aria-labelledby="pillar-heading">
-        <Container className="pb-20 pt-32 lg:pb-28 lg:pt-40">
+        <Container className="pb-12 pt-28 lg:pb-16 lg:pt-32">
           <Breadcrumb items={crumbs} tone="light" />
           <p className="kicker mt-10">{pillar.name}</p>
           <h1 id="pillar-heading" className="display mt-6 max-w-4xl text-[clamp(2.7rem,6vw,5.6rem)] text-balance">
@@ -45,7 +45,7 @@ export function PillarPage({ pillar }: { pillar: Pillar }) {
       </section>
 
       <section className="bg-bone" aria-labelledby="scope-heading">
-        <Container className="py-20 lg:py-28">
+        <Container className="py-12 lg:py-16">
           <h2 id="scope-heading" className="display max-w-3xl text-[clamp(2.2rem,4.5vw,3.75rem)] text-balance">
             {pillar.scopeLabel}
           </h2>
@@ -84,7 +84,7 @@ export function PillarPage({ pillar }: { pillar: Pillar }) {
       {pillar.slug === "build" ? <BuildVsBuy /> : null}
 
       <section className="border-y border-line bg-stone" aria-labelledby="start-heading">
-        <Container className="py-20 lg:py-28">
+        <Container className="py-12 lg:py-16">
           <p className="kicker">How it starts</p>
           <h2 id="start-heading" className="display mt-4 max-w-3xl text-[clamp(2.2rem,4.5vw,3.75rem)] text-balance">
             A small, fixed first step.
@@ -112,7 +112,7 @@ export function PillarPage({ pillar }: { pillar: Pillar }) {
       <LedBy />
 
       <section className="bg-bone" aria-labelledby="faq-heading">
-        <Container className="grid grid-cols-12 gap-x-6 gap-y-8 py-20 lg:py-28">
+        <Container className="grid grid-cols-12 gap-x-6 gap-y-8 py-12 lg:py-16">
           <div className="col-span-12 lg:col-span-4">
             <p className="kicker">{pillar.name}</p>
             <h2 id="faq-heading" className="display mt-4 text-[clamp(2.2rem,4vw,3.5rem)]">

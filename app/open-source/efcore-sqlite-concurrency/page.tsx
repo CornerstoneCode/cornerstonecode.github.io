@@ -42,7 +42,7 @@ export default function EfcoreSqliteConcurrencyPage() {
       </section>
 
       <section className="bg-bone" aria-labelledby="stops-heading">
-        <Container className="py-16 lg:py-24">
+        <Container className="py-10 lg:py-14">
           <p className="kicker">SQLite</p>
           <h2 id="stops-heading" className="display mt-4 max-w-3xl text-[clamp(2.2rem,4.5vw,4rem)]">
             What it stops
@@ -55,7 +55,7 @@ export default function EfcoreSqliteConcurrencyPage() {
       </section>
 
       <section className="border-t border-line bg-bone" aria-labelledby="works-heading">
-        <Container className="py-16 lg:py-24">
+        <Container className="py-10 lg:py-14">
           <p className="kicker">Mechanism</p>
           <h2 id="works-heading" className="display mt-4 max-w-3xl text-[clamp(2.2rem,4.5vw,4rem)]">
             How it works
@@ -65,7 +65,7 @@ export default function EfcoreSqliteConcurrencyPage() {
       </section>
 
       <section className="border-t border-line bg-bone" aria-labelledby="source-heading">
-        <Container className="py-16 lg:py-24">
+        <Container className="py-10 lg:py-14">
           <p className="kicker">License</p>
           <h2 id="source-heading" className="display mt-4 max-w-3xl text-[clamp(2.2rem,4.5vw,4rem)]">
             Source and license

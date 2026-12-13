@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { BriefForm } from "@/components/brief-form";
 import { ObfuscatedEmail } from "@/components/obfuscated-email";
-import { BriefLink, CtaLink, TextLink } from "@/components/brief-link";
+import { BriefLink, TextLink } from "@/components/brief-link";
 import { Container } from "@/components/container";
 import { EngagementPath } from "@/components/engagement-path";
 import { FaqList } from "@/components/faq-list";
@@ -18,8 +18,6 @@ import { clips, cornerstoneStill } from "@/lib/media";
 import { pageMetadata } from "@/lib/metadata";
 import { offers } from "@/lib/offers";
 import { openSourceProjects } from "@/lib/open-source";
-import { tilePillars } from "@/lib/services";
-import { pillarCode, pillarPath, type PillarSlug } from "@/lib/slugs";
 import {
   HERO_HEADLINE,
   HERO_SUBHEAD,
@@ -31,11 +29,55 @@ import {
   SITE_DESCRIPTION,
 } from "@/lib/site";
 
-const pillarClips: Record<Exclude<PillarSlug, "ai">, (typeof clips)[Exclude<PillarSlug, "ai">]> = {
-  build: clips.build,
-  connect: clips.connect,
-  modernize: clips.modernize,
-  lead: clips.lead,
+const authority = [
+  "14+ Years Enterprise Leadership",
+  "30+ SaaS & ERP Integrations",
+  "Production Multi-Agent AI & MCP",
+  "Microsoft Azure, .NET & Open Source",
+] as const;
+
+const practices = [
+  {
+    code: "01",
+    name: "Build",
+    href: "/build",
+    title: "Custom software",
+    points: ["Internal tools and portals", "Web, desktop, and mobile applications", "The APIs behind them"],
+  },
+  {
+    code: "02",
+    name: "Connect",
+    href: "/connect",
+    title: "System integration",
+    points: ["SaaS, ERP, and custom systems", "Data sync and workflow automation", "A person on steps that stay manual"],
+  },
+  {
+    code: "03",
+    name: "Modernize",
+    href: "/modernize",
+    title: "Legacy application modernization",
+    points: ["Aging desktop and web applications", "Databases, reports, and old servers", "A path that keeps the business running"],
+  },
+  {
+    code: "04",
+    name: "Lead",
+    href: "/lead",
+    title: "Fractional CTO",
+    points: ["One or two days a week", "Architecture reviews and roadmaps", "Standards for AI coding agents"],
+  },
+  {
+    code: "05",
+    name: "AI",
+    href: "/ai",
+    title: "Production AI",
+    points: ["Assistants on your own documents", "Agents with limits and human approval", "A plan when a build is not first"],
+  },
+] as const;
+
+const projectTags: Record<string, string> = {
+  "/open-source/heypocket-sync": "TypeScript / Obsidian",
+  "/open-source/efcore-sqlite-concurrency": "C# / .NET / NuGet",
+  "/open-source/deployslim": "Python / GitHub Action",
 };
 
 export const metadata = pageMetadata({
@@ -73,63 +115,89 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section aria-label="Practice record" className="on-ink border-y border-ink-line bg-raised text-bone">
+        <Container className="grid grid-cols-2 lg:grid-cols-4">
+          {authority.map((item, index) => (
+            <p
+              key={item}
+              className={`px-4 py-4 text-sm font-medium leading-snug text-bone sm:px-5 ${index === 0 ? "" : "lg:border-l lg:border-ink-line"} ${index > 1 ? "border-t border-ink-line lg:border-t-0" : ""} ${index % 2 === 1 ? "border-l border-ink-line" : ""}`}
+            >
+              {item}
+            </p>
+          ))}
+        </Container>
+      </section>
+
       <section aria-labelledby="pillars-heading" className="bg-bone">
-        <Container className="py-16 lg:py-20">
+        <Container className="py-10 lg:py-14">
           <p className="kicker">Services</p>
-          <h2 id="pillars-heading" className="display mt-4 max-w-3xl text-[clamp(2.4rem,5vw,4.5rem)]">
+          <h2 id="pillars-heading" className="display mt-3 max-w-3xl text-[clamp(2.1rem,4vw,3.5rem)] text-balance">
             Build, connect, modernize, and lead
           </h2>
+          <ul className="mt-8 grid gap-3 md:grid-cols-2 xl:grid-cols-6">
+            {practices.map((practice) => (
+              <li
+                key={practice.href}
+                className={
+                  practice.code === "01" || practice.code === "02"
+                    ? "xl:col-span-3"
+                    : practice.code === "05"
+                      ? "md:col-span-2 xl:col-span-2"
+                      : "xl:col-span-2"
+                }
+              >
+                <Link
+                  href={practice.href}
+                  className="card-rule group flex h-full flex-col border border-line bg-paper p-5 transition-colors hover:border-bronze"
+                >
+                  <p className="kicker">{practice.code}</p>
+                  <h3 className="mt-3 text-xl font-medium tracking-tight group-hover:text-bronze">{practice.title}</h3>
+                  <p className="mt-1 text-sm text-muted">{practice.name}</p>
+                  <ul className="mt-4 space-y-2">
+                    {practice.points.map((point) => (
+                      <li key={point} className="border-t border-line pt-2 text-sm leading-snug text-body">
+                        {point}
+                      </li>
+                    ))}
+                  </ul>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </Container>
-        <ul>
-          {tilePillars.map((pillar, index) => (
-            <li key={pillar.slug} className="border-t border-line">
-              <Link href={pillarPath(pillar.slug)} className="group grid lg:grid-cols-12">
-                <div className={`relative min-h-[52vw] lg:col-span-7 lg:min-h-[68vh] ${index % 2 === 1 ? "lg:order-2" : ""}`}>
-                  <MediaLoop clip={pillarClips[pillar.slug]} />
-                </div>
-                <div className="flex flex-col justify-end px-5 py-10 sm:px-8 lg:col-span-5 lg:px-14 lg:py-16">
-                  <p className="kicker">
-                    {pillarCode(pillar.slug)} {pillar.name}
-                  </p>
-                  <h3 className="display mt-4 text-[clamp(2rem,4vw,3.5rem)] group-hover:underline group-hover:decoration-bronze group-hover:underline-offset-8">
-                    {pillar.seoTitle}
-                  </h3>
-                  <p className="mt-4 max-w-md text-lg leading-relaxed text-body">{pillar.summary}</p>
-                </div>
-              </Link>
-            </li>
-          ))}
-        </ul>
       </section>
 
       <section className="border-t border-line bg-stone" aria-labelledby="open-source-heading">
-        <Container className="py-16 lg:py-24">
+        <Container className="py-10 lg:py-14">
           <p className="kicker">Open source</p>
-          <h2 id="open-source-heading" className="display mt-4 max-w-3xl text-[clamp(2.4rem,5vw,4.5rem)] text-balance">
+          <h2 id="open-source-heading" className="display mt-3 max-w-3xl text-[clamp(2.1rem,4vw,3.5rem)] text-balance">
             Tools we maintain in the open.
           </h2>
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-pretty text-body">
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-pretty text-body">
             Consulting is one sector of CornerstoneCode. The other is MIT-licensed developer tools, libraries, and plugins we build and maintain in public.
           </p>
-          <ol className="mt-12 border-t border-line">
-            {openSourceProjects.map((project, index) => (
-              <li key={project.path} className="border-b border-line py-8">
-                <div className="grid grid-cols-12 gap-x-6 gap-y-3">
-                  <p className="kicker kicker-quiet col-span-12 lg:col-span-2">{String(index + 1).padStart(2, "0")}</p>
-                  <div className="col-span-12 min-w-0 lg:col-span-10">
-                    <p className="text-sm font-semibold text-bronze">{project.stack}</p>
-                    <h3 className="display mt-3 text-[clamp(1.6rem,2.6vw,2.3rem)] text-balance break-words">
-                      <Link href={project.path} className="underline decoration-line underline-offset-8 hover:decoration-bronze">
-                        <SoftName name={project.name} />
-                      </Link>
-                    </h3>
-                    <p className="mt-4 max-w-2xl text-base leading-relaxed text-pretty text-body">{project.summary}</p>
+          <ul className="mt-8 grid gap-3 lg:grid-cols-3">
+            {openSourceProjects.map((project) => (
+              <li key={project.path}>
+                <Link
+                  href={project.path}
+                  className="card-rule group flex h-full flex-col border border-line bg-paper p-5 transition-colors hover:border-bronze"
+                >
+                  <div className="flex flex-wrap items-center gap-2">
+                    <p className="text-xs font-semibold tracking-wide text-bronze">{projectTags[project.path]}</p>
+                    <p className="border border-line px-2 py-1 text-[11px] font-medium uppercase tracking-[0.14em] text-muted">
+                      MIT License
+                    </p>
                   </div>
-                </div>
+                  <h3 className="mt-4 text-xl font-medium tracking-tight text-balance break-words group-hover:text-bronze">
+                    <SoftName name={project.name} />
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-body">{project.summary}</p>
+                </Link>
               </li>
             ))}
-          </ol>
-          <div className="mt-8">
+          </ul>
+          <div className="mt-6">
             <TextLink href={OPEN_SOURCE_PATH}>See open source</TextLink>
           </div>
         </Container>
@@ -138,7 +206,7 @@ export default function HomePage() {
       <SmallBusinessTeaser />
 
       <section aria-labelledby="offers-heading" className="border-t border-line bg-bone">
-        <Container className="py-16 lg:py-24">
+        <Container className="py-10 lg:py-14">
           <p className="kicker">First steps</p>
           <h2 id="offers-heading" className="display mt-4 max-w-3xl text-[clamp(2.4rem,5vw,4.5rem)]">
             Named first steps
@@ -164,8 +232,9 @@ export default function HomePage() {
       <section aria-labelledby="senior-heading" className="on-ink relative overflow-x-clip border-t border-amber-seam bg-ink text-bone">
         <Image src={cornerstoneStill.src} alt="" fill sizes="100vw" className="parallax object-cover opacity-30" />
         <div className="absolute inset-0 bg-ink/86" />
+        <div aria-hidden="true" className="ink-grid pointer-events-none absolute inset-0" />
         <div aria-hidden="true" className="bronze-wash pointer-events-none absolute inset-0" />
-        <Container className="relative py-16 lg:py-24">
+        <Container className="relative py-10 lg:py-14">
           <p className="kicker">Practice</p>
           <h2 id="senior-heading" className="display mt-4 max-w-3xl text-[clamp(2.4rem,5vw,4.5rem)]">
             Why a senior-led practice
@@ -193,28 +262,8 @@ export default function HomePage() {
 
       <PracticeValue />
 
-      <section aria-labelledby="ai-heading" className="on-ink bg-ink text-bone">
-        <Container className="grid items-center gap-10 py-16 lg:grid-cols-12 lg:py-24">
-          <div className="relative min-h-[52vw] lg:col-span-6 lg:min-h-[420px]">
-            <Image src={clips.ai.poster} alt={clips.ai.alt} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
-          </div>
-          <div className="lg:col-span-5 lg:col-start-8">
-            <p className="kicker">AI</p>
-            <h2 id="ai-heading" className="display mt-4 text-[clamp(2.4rem,5vw,4.25rem)] text-balance">
-              AI that works inside your business.
-            </h2>
-            <p className="mt-5 text-lg leading-relaxed text-pretty text-mist">
-              We build assistants and agents connected to the systems you already use, with clear limits and a person approving what matters. We also say when the first step is a plan, not a build.
-            </p>
-            <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
-              <CtaLink href="/ai">See the AI practice</CtaLink>
-            </div>
-          </div>
-        </Container>
-      </section>
-
       <section aria-labelledby="faq-heading" className="bg-bone">
-        <Container className="grid grid-cols-12 gap-x-6 gap-y-8 py-16 lg:py-24">
+        <Container className="grid grid-cols-12 gap-x-6 gap-y-8 py-10 lg:py-14">
           <div className="col-span-12 lg:col-span-4">
             <p className="kicker">Questions</p>
             <h2 id="faq-heading" className="display mt-4 text-[clamp(2.2rem,4vw,3.5rem)]">
@@ -228,8 +277,9 @@ export default function HomePage() {
       </section>
 
       <section aria-labelledby="brief-heading" className="on-ink relative overflow-hidden border-t border-amber-seam bg-ink text-bone">
+        <div aria-hidden="true" className="ink-grid pointer-events-none absolute inset-0" />
         <div aria-hidden="true" className="bronze-wash pointer-events-none absolute inset-0" />
-        <Container className="relative grid grid-cols-12 gap-x-6 gap-y-10 py-20 lg:py-28">
+        <Container className="relative grid grid-cols-12 gap-x-6 gap-y-8 py-12 lg:py-16">
           <div className="col-span-12 lg:col-span-4">
             <p className="kicker">Contact</p>
             <h2 id="brief-heading" className="display mt-4 text-[clamp(2.4rem,5vw,4.5rem)] text-balance">

@@ -22,7 +22,7 @@ export function PracticeValue({ tone = "bone" }: { tone?: "bone" | "ink" }) {
 
   return (
     <section aria-labelledby="value-heading" className={shell}>
-      <Container className="py-16 lg:py-24">
+      <Container className="py-10 lg:py-14">
         <p className="kicker">Fees</p>
         <h2 id="value-heading" className="display mt-4 max-w-3xl text-[clamp(2.2rem,4.5vw,4rem)] text-balance">
           A fixed scope, then a quote.

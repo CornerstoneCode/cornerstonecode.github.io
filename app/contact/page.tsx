@@ -60,7 +60,7 @@ export default function ContactPage() {
         </Container>
       </section>
       <section className="bg-bone">
-        <Container className="grid grid-cols-12 gap-x-6 gap-y-12 py-16 lg:py-24">
+        <Container className="grid grid-cols-12 gap-x-6 gap-y-12 py-10 lg:py-14">
           <div className="col-span-12 lg:col-span-4">
             <h2 className="sr-only">How to reach us</h2>
             <dl className="border-t border-line">

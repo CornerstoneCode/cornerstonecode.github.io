@@ -41,7 +41,7 @@ export default function OffersPage() {
         ))}
       </Container>
       <section className="border-t border-line bg-bone" aria-labelledby="offer-faq-heading">
-        <Container className="grid grid-cols-12 gap-x-6 gap-y-8 py-16 lg:py-24">
+        <Container className="grid grid-cols-12 gap-x-6 gap-y-8 py-10 lg:py-14">
           <div className="col-span-12 lg:col-span-4">
             <p className="kicker">Questions</p>
             <h2 id="offer-faq-heading" className="display mt-4 text-[clamp(2.2rem,4vw,3.5rem)]">
