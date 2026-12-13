@@ -1,8 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Inter, JetBrains_Mono } from "next/font/google";
-import { Analytics } from "@vercel/analytics/react";
-import { SpeedInsights } from "@vercel/speed-insights/next";
 import { PageFade } from "@/components/page-fade";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -57,8 +55,6 @@ export default function RootLayout({
           <PageFade>{children}</PageFade>
         </main>
         <SiteFooter />
-        <Analytics />
-        <SpeedInsights />
       </body>
     </html>
   );

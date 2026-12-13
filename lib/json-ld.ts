@@ -14,6 +14,7 @@ import {
 import type { Pillar } from "@/lib/services";
 import { pillarPath } from "@/lib/slugs";
 import {
+  absoluteUrl,
   BIRMINGHAM_PATH,
   CONTACT_EMAIL,
   CONTENT_UPDATED,
@@ -24,7 +25,6 @@ import {
   REACH_CITIES,
   SITE_DESCRIPTION,
   SITE_NAME,
-  SITE_URL,
 } from "@/lib/site";
 
 export type Crumb = {
@@ -32,8 +32,8 @@ export type Crumb = {
   path: string;
 };
 
-const orgId = `${SITE_URL}/#organization`;
-const personId = `${SITE_URL}/#principal`;
+const orgId = absoluteUrl("/#organization");
+const personId = absoluteUrl("/#principal");
 
 function postalAddress() {
   return {
@@ -66,7 +66,7 @@ function organizationNode() {
     "@type": "Organization",
     "@id": orgId,
     name: SITE_NAME,
-    url: SITE_URL,
+    url: absoluteUrl("/"),
     email: CONTACT_EMAIL,
     description: SITE_DESCRIPTION,
     founder: { "@id": personId },
@@ -110,9 +110,9 @@ function personNode() {
 function professionalServiceNode() {
   return {
     "@type": "ProfessionalService",
-    "@id": `${SITE_URL}/#practice`,
+    "@id": absoluteUrl("/#practice"),
     name: SITE_NAME,
-    url: SITE_URL,
+    url: absoluteUrl("/"),
     email: CONTACT_EMAIL,
     description: SITE_DESCRIPTION,
     provider: { "@id": orgId },
@@ -123,7 +123,7 @@ function professionalServiceNode() {
 }
 
 export function offerNode(offer: Offer) {
-  const url = `${SITE_URL}/offers#${offer.slug}`;
+  const url = absoluteUrl(`/offers#${offer.slug}`);
   const node: Record<string, unknown> = {
     "@type": "Offer",
     "@id": url,
@@ -161,7 +161,7 @@ export function breadcrumbNode(crumbs: readonly Crumb[]) {
       "@type": "ListItem",
       position: index + 1,
       name: crumb.name,
-      item: `${SITE_URL}${crumb.path === "/" ? "" : crumb.path}`,
+      item: absoluteUrl(crumb.path),
     })),
   };
 }
@@ -173,10 +173,10 @@ export function homeJsonLd(faqs: readonly Faq[], offers: readonly Offer[]) {
       organizationNode(),
       professionalServiceNode(),
       personNode(),
-      faqPageNode(faqs, `${SITE_URL}/#faq`),
+      faqPageNode(faqs, absoluteUrl("/#faq")),
       {
         "@type": "OfferCatalog",
-        "@id": `${SITE_URL}/offers#catalog`,
+        "@id": absoluteUrl("/offers#catalog"),
         name: "Starter offers",
         itemListElement: offers.map((offer) => offerNode(offer)),
       },
@@ -200,7 +200,7 @@ export function pageJsonLd({
   const graph: Record<string, unknown>[] = [breadcrumbNode(crumbs)];
 
   if (pillar) {
-    const url = `${SITE_URL}${pillarPath(pillar.slug)}`;
+    const url = absoluteUrl(pillarPath(pillar.slug));
     const service: Record<string, unknown> = {
       "@type": "Service",
       "@id": `${url}#service`,
@@ -218,16 +218,16 @@ export function pageJsonLd({
   } else if (offers && offers.length > 0) {
     graph.push({
       "@type": "OfferCatalog",
-      "@id": `${SITE_URL}/offers#catalog`,
+      "@id": absoluteUrl("/offers#catalog"),
       name: "Starter offers",
-      url: `${SITE_URL}/offers`,
+      url: absoluteUrl("/offers"),
       itemListElement: offers.map((offer) => offerNode(offer)),
     });
   }
 
   if (faqs && faqs.length > 0) {
     const path = crumbs[crumbs.length - 1]?.path ?? "/";
-    graph.push(faqPageNode(faqs, `${SITE_URL}${path === "/" ? "" : path}#faq`));
+    graph.push(faqPageNode(faqs, absoluteUrl(`${path}#faq`)));
   }
 
   if (extra) {
@@ -243,7 +243,7 @@ export function pageJsonLd({
 const connectServiceTypes = ["System integration", "API integration", "AI integration"] as const;
 
 export function connectJsonLd(faqs: readonly Faq[], offer: Offer) {
-  const url = `${SITE_URL}/connect`;
+  const url = absoluteUrl("/connect");
   const services = connectServiceTypes.map((serviceType, index) => {
     const node: Record<string, unknown> = {
       "@type": "Service",
@@ -277,7 +277,7 @@ export function connectJsonLd(faqs: readonly Faq[], offer: Offer) {
 }
 
 export function buildJsonLd(faqs: readonly Faq[], offer: Offer) {
-  const url = `${SITE_URL}/build`;
+  const url = absoluteUrl("/build");
   const service: Record<string, unknown> = {
     "@type": "Service",
     "@id": `${url}#service`,
@@ -306,7 +306,7 @@ export function buildJsonLd(faqs: readonly Faq[], offer: Offer) {
 }
 
 export function heypocketSyncNodes(): Record<string, unknown>[] {
-  const url = `${SITE_URL}${HEYPOCKET_SYNC_PATH}`;
+  const url = absoluteUrl(HEYPOCKET_SYNC_PATH);
   return [
     organizationNode(),
     {
@@ -332,7 +332,7 @@ export function heypocketSyncNodes(): Record<string, unknown>[] {
       },
       screenshot: heypocketShots.map((shot) => ({
         "@type": "ImageObject",
-        url: `${SITE_URL}${shot.src}`,
+        url: absoluteUrl(shot.src),
         width: shot.width,
         height: shot.height,
         caption: shot.caption,
@@ -345,9 +345,9 @@ export function heypocketSyncNodes(): Record<string, unknown>[] {
 export function birminghamPlaceNode() {
   return {
     "@type": "ProfessionalService",
-    "@id": `${SITE_URL}${BIRMINGHAM_PATH}#local`,
+    "@id": absoluteUrl(`${BIRMINGHAM_PATH}#local`),
     name: `${SITE_NAME} — Birmingham`,
-    url: `${SITE_URL}${BIRMINGHAM_PATH}`,
+    url: absoluteUrl(BIRMINGHAM_PATH),
     description: `Software consulting based in Birmingham, Alabama, meeting across the metro and working nationwide.`,
     provider: { "@id": orgId },
     address: postalAddress(),

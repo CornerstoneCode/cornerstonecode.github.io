@@ -1,9 +1,19 @@
-/**
- * Canonical site URL.
- * TODO: Mike — cornerstonecode.com is not owned (it is parked for sale). A real domain is needed.
- * app/llms.txt/route.ts repeats this URL and CONTACT_EMAIL.
- */
-export const SITE_URL = "https://cornerstonecode.com";
+/** Canonical site URL. Published on GitHub Pages. */
+export const SITE_URL = "https://cornerstonecode.github.io";
+
+const FILE_PATH = /\/[^/]+\.[a-z0-9]+$/i;
+
+/** Absolute URL for a site path. Pages use a trailing slash. Files do not. */
+export function absoluteUrl(path = "/"): string {
+  const hashAt = path.indexOf("#");
+  const hash = hashAt === -1 ? "" : path.slice(hashAt);
+  const bare = hashAt === -1 ? path : path.slice(0, hashAt);
+  const normalized = bare.startsWith("/") ? bare : `/${bare}`;
+  if (normalized === "/") return `${SITE_URL}/${hash}`;
+  if (FILE_PATH.test(normalized)) return `${SITE_URL}${normalized}${hash}`;
+  const slashed = normalized.endsWith("/") ? normalized : `${normalized}/`;
+  return `${SITE_URL}${slashed}${hash}`;
+}
 
 /** Inbox for the brief form and public contact links. */
 export const CONTACT_EMAIL = "mike.gotfryd@icloud.com";
