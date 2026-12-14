@@ -6,15 +6,17 @@ import { Container } from "@/components/container";
 import { JsonLd } from "@/components/json-ld";
 import { MediaLoop } from "@/components/media-loop";
 import { PlumbLine } from "@/components/plumb-line";
+import { PracticeBands } from "@/components/practice-bands";
 import { SoftName } from "@/components/soft-name";
 import { homeJsonLd } from "@/lib/json-ld";
 import { clips } from "@/lib/media";
 import { pageMetadata } from "@/lib/metadata";
 import { openSourceProjects } from "@/lib/open-source";
 import {
-  HERO_HEADLINE,
-  HERO_SUBHEAD,
-  HERO_SUBLINE,
+  HERO_LINE_ONE,
+  HERO_LINE_TWO,
+  HERO_SUPPORT,
+  HOME_TITLE,
   LOCATION,
   OPEN_SOURCE_PATH,
   PRINCIPAL_NAME,
@@ -28,33 +30,6 @@ const proof = [
   ["Three MIT-licensed", "open-source projects"],
   [".NET Foundation", "member"],
   ["Strategic AI advisory", "board member"],
-] as const;
-
-const ways = [
-  {
-    code: "01",
-    title: "Build",
-    body: "Internal tools, portals, and applications, with the APIs behind them. AI assistants and agents, with limits and a person approving what matters.",
-    links: [
-      { href: "/build", label: "Custom software" },
-      { href: "/ai", label: "Production AI" },
-    ],
-  },
-  {
-    code: "02",
-    title: "Connect and modernize",
-    body: "SaaS, ERP, and custom systems that share one record. Aging applications moved forward without stopping the business.",
-    links: [
-      { href: "/connect", label: "System integration" },
-      { href: "/modernize", label: "Legacy modernization" },
-    ],
-  },
-  {
-    code: "03",
-    title: "Lead",
-    body: "Fractional CTO, architecture reviews, roadmaps, and standards for teams that write code with AI agents.",
-    links: [{ href: "/lead", label: "Fractional CTO" }],
-  },
 ] as const;
 
 const projectLines: Record<string, { kicker: string; line: string }> = {
@@ -107,7 +82,7 @@ const founderPoints = [
 ] as const;
 
 export const metadata = pageMetadata({
-  title: HERO_SUBHEAD,
+  title: HOME_TITLE,
   description: SITE_DESCRIPTION,
   path: "/",
   absolute: true,
@@ -127,16 +102,14 @@ export default function HomePage() {
           <Container className="grid min-w-0 items-end gap-y-8 pb-12 lg:grid-cols-12 lg:gap-x-10 lg:pb-20">
             <div className="min-w-0 lg:col-span-7">
               <h1 id="hero-heading" className="display rise max-w-full text-balance text-[clamp(2.35rem,10.5vw,5.25rem)]">
-                {HERO_HEADLINE}
+                <span className="block">{HERO_LINE_ONE}</span>
+                <span className="block">{HERO_LINE_TWO}</span>
               </h1>
-              <p className="rise rise-late mt-4 max-w-full text-pretty text-[clamp(1.15rem,1.45vw,1.7rem)] leading-snug text-bone lg:mt-5 lg:max-w-[32ch]">
-                {HERO_SUBHEAD}
-              </p>
             </div>
             <div className="min-w-0 w-full lg:col-span-4 lg:col-start-9 lg:max-w-sm lg:pb-1">
-              <p className="rise rise-late max-w-full text-base leading-relaxed text-pretty text-mist">{HERO_SUBLINE}</p>
+              <p className="rise rise-late max-w-full text-base leading-relaxed text-pretty text-mist">{HERO_SUPPORT}</p>
               <p className="kicker kicker-quiet mt-4 max-w-full text-pretty">{LOCATION} · Nationwide and remote</p>
-              <BriefLink className="mt-6" label="Start a conversation" />
+              <BriefLink className="mt-6" />
               <div className="mt-3">
                 <TextLink href={OPEN_SOURCE_PATH} tone="light">
                   See open source
@@ -165,26 +138,11 @@ export default function HomePage() {
         <Container className="py-12 lg:py-20">
           <p className="kicker">What we do</p>
           <h2 id="ways-heading" className="display mt-4 max-w-4xl text-[clamp(2.5rem,5.5vw,5rem)] text-balance">
-            Three ways we work with you.
+            Connect. AI. Modernize and build. Open source.
           </h2>
-          <ol className="mt-12 grid gap-12 lg:grid-cols-3 lg:gap-10">
-            {ways.map((way) => (
-              <li key={way.code} className="border-t-2 border-bronze pt-6">
-                <p className="display text-[clamp(4.5rem,10vw,9rem)] leading-none text-bronze/35" aria-hidden="true">
-                  {way.code}
-                </p>
-                <h3 className="mt-2 text-[clamp(1.5rem,2vw,2rem)] font-medium tracking-tight">{way.title}</h3>
-                <p className="mt-4 max-w-[36ch] text-base leading-relaxed text-pretty text-body">{way.body}</p>
-                <ul className="mt-5 space-y-1">
-                  {way.links.map((item) => (
-                    <li key={item.href}>
-                      <TextLink href={item.href}>{item.label}</TextLink>
-                    </li>
-                  ))}
-                </ul>
-              </li>
-            ))}
-          </ol>
+          <div className="mt-12">
+            <PracticeBands />
+          </div>
         </Container>
       </section>
 
@@ -308,7 +266,7 @@ export default function HomePage() {
             Tell us what you are working on. If we are not the right fit, we will say so.
           </p>
           <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
-            <BriefLink tone="bronze" label="Start a conversation" />
+            <BriefLink tone="bronze" />
             <p className="text-base text-body">
               or write to{" "}
               <ObfuscatedEmail className="font-semibold text-copy underline decoration-line underline-offset-4 hover:text-bronze hover:decoration-bronze" />

@@ -7,15 +7,15 @@ import { JsonLd } from "@/components/json-ld";
 import { contactFaqs } from "@/lib/faqs";
 import { pageJsonLd } from "@/lib/json-ld";
 import { pageMetadata } from "@/lib/metadata";
-import { GITHUB_URL, LINKEDIN_URL, LOCATION, PRINCIPAL_NAME, PRINCIPAL_ROLE } from "@/lib/site";
+import { CONVERSATION_CTA, GITHUB_URL, LINKEDIN_URL, LOCATION, PRINCIPAL_NAME, PRINCIPAL_ROLE } from "@/lib/site";
 
 const crumbs = [
   { name: "Home", path: "/" },
-  { name: "Book a call", path: "/contact" },
+  { name: "Contact", path: "/contact" },
 ];
 
 export const metadata = pageMetadata({
-  title: "Book a 30-minute call",
+  title: CONVERSATION_CTA,
   description:
     "Tell us what you're working on. If we're not the right fit, we'll say so and point you somewhere better. CornerstoneCode, Birmingham, Alabama.",
   path: "/contact",
@@ -35,7 +35,7 @@ export default function ContactPage() {
           <div className="lg:col-span-7">
             <Breadcrumb items={crumbs} tone="light" />
             <p className="kicker mt-10">Contact</p>
-            <h1 className="display mt-6 max-w-3xl text-[clamp(2.7rem,6vw,5.25rem)] text-balance">Book a 30-minute call</h1>
+            <h1 className="display mt-6 max-w-3xl text-[clamp(2.7rem,6vw,5.25rem)] text-balance">{CONVERSATION_CTA}</h1>
             <p className="mt-8 max-w-xl text-xl leading-relaxed text-pretty text-mist">
               Tell us what you&apos;re working on. If we&apos;re not the right fit, we&apos;ll say so and point you somewhere better.
             </p>
@@ -79,7 +79,7 @@ export default function ContactPage() {
             </dl>
           </div>
           <div className="col-span-12 lg:col-span-7 lg:col-start-6">
-            <h2 className="sr-only">Request the call</h2>
+            <h2 className="sr-only">Your brief</h2>
             <BriefForm />
           </div>
         </Container>

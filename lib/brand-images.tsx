@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { HERO_SUBHEAD, LOCATION } from "@/lib/site";
+import { HERO_HEADLINE, LOCATION } from "@/lib/site";
 
 const ink = "#110F0D";
 const text = "#F7F5F0";
@@ -89,10 +89,10 @@ export function socialImage() {
           </div>
         </div>
         <div style={{ display: "flex", fontSize: 48, lineHeight: 1.08, letterSpacing: -1, maxWidth: 980 }}>
-          {HERO_SUBHEAD}
+          {HERO_HEADLINE}
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", color: muted, fontSize: 24 }}>
-          <div style={{ display: "flex" }}>Build · Connect · Modernize · Lead · AI</div>
+          <div style={{ display: "flex" }}>Connect · AI · Modernize · Build · Open source</div>
           <div style={{ display: "flex" }}>{LOCATION}</div>
         </div>
       </div>

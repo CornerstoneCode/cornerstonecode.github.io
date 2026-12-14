@@ -1,14 +1,11 @@
 import type { Metadata } from "next";
-import { SITE_NAME } from "@/lib/site";
-
-const socialAlt =
-  "CornerstoneCode: we build, connect, and modernize the software your business runs on. Birmingham, Alabama.";
+import { SITE_NAME, SOCIAL_ALT } from "@/lib/site";
 
 const socialImage = {
   url: "/og.png",
   width: 1200,
   height: 630,
-  alt: socialAlt,
+  alt: SOCIAL_ALT,
 };
 
 function canonicalPath(path: string): string {

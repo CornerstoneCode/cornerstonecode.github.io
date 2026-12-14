@@ -46,7 +46,36 @@ function invalid(message: string): Assessed {
 }
 
 export function briefSubject(name: string): string {
-  return `30-minute call: ${name}`;
+  return `Start a conversation: ${name}`;
+}
+
+/** FormSubmit AJAX endpoint. A normal form post uses the address without /ajax/. */
+export function formSubmitUrl(recipient: string): string {
+  return `https://formsubmit.co/ajax/${recipient}`;
+}
+
+/**
+ * Fields FormSubmit documents for an AJAX post.
+ * reCAPTCHA sends people off the page, so AJAX on a static export turns it off.
+ * An empty _honey value is ignored; a filled one is discarded by FormSubmit.
+ */
+export function formSubmitPayload(brief: Brief): Record<string, string> {
+  return {
+    name: brief.name,
+    email: brief.email,
+    message: brief.need,
+    _replyto: brief.email,
+    _subject: briefSubject(brief.name),
+    _template: "table",
+    _captcha: "false",
+    _honey: "",
+  };
+}
+
+export function formSubmitSucceeded(body: unknown): boolean {
+  if (!body || typeof body !== "object") return false;
+  const success = (body as { success?: unknown }).success;
+  return success === true || success === "true";
 }
 
 export function briefMailto(recipient: string, brief: Brief): string {
