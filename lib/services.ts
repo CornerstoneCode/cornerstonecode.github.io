@@ -1,462 +1,328 @@
-import { buildFaqs, BUILD_H1, BUILD_META_DESCRIPTION, BUILD_SUBHEAD } from "@/lib/build";
-import { connectFaqs, CONNECT_H1, CONNECT_META_DESCRIPTION, CONNECT_SUBHEAD } from "@/lib/connect";
 import type { Faq } from "@/lib/faqs";
-import { FEE_CREDIT, getOffer, startingFeeSentence, type OfferSlug } from "@/lib/offers";
+import { getOffer, type OfferSlug } from "@/lib/offers";
 import { pillarCode, pillarPath, pillarSlugs, type PillarSlug } from "@/lib/slugs";
 
 export type { PillarSlug };
 export { pillarCode, pillarPath, pillarSlugs };
 
-export type ChipGroup = {
-  label: string;
-  items: readonly string[];
-};
-
-export type Audience = {
+export type StartStep = {
   name: string;
+  length: string;
   detail: string;
-};
-
-export type Door = {
-  title: string;
-  lede: string;
-  items: readonly string[];
-};
-
-export type Bridge = {
-  title: string;
-  body: string;
-  href: string;
-  label: string;
 };
 
 export type Pillar = {
   slug: PillarSlug;
   name: string;
+  /** Home tiles use this line. Keep it stable. */
   summary: string;
   heroLine: string;
   subhead: string;
-  fit: string;
+  cta: string;
+  /** Home tiles use this title. Keep it stable. */
   seoTitle: string;
   metaDescription: string;
   llmsLine: string;
-  pains: readonly string[];
-  deliverables: readonly string[];
-  audiences: readonly Audience[];
-  offerSlugs: readonly OfferSlug[];
-  systems: readonly ChipGroup[];
+  scopeLabel: string;
+  scopeItems: readonly string[];
+  approachTitle: string;
+  approach: readonly string[];
+  steps: readonly StartStep[];
+  aside?: { body: string; href: string; label: string };
   faqs: readonly Faq[];
-  related: readonly PillarSlug[];
-  doors?: readonly Door[];
-  bridge?: Bridge;
   close: string;
+  offerSlugs: readonly OfferSlug[];
 };
-
-const systemsNote =
-  "A name on this list is a system we can work with. It is not a client claim and not a partnership.";
-
-export { systemsNote };
-
-const whoWorks =
-  "Mike Gotfryd does the work. The person who scopes it is the person who builds it. There is no handoff to a junior bench.";
 
 export const pillars: readonly Pillar[] = [
   {
     slug: "build",
     name: "Build",
     summary: "Custom software for web, desktop, and mobile when the spreadsheet or the off-the-shelf tool is the real system.",
-    heroLine: BUILD_H1,
-    subhead: BUILD_SUBHEAD,
-    fit: "Companies that need software of their own",
+    heroLine: "Buy what everyone has. Build what only you have.",
+    subhead:
+      "We design and build custom software for the web, desktop and phones: internal tools, customer-facing applications, and the systems behind them.",
+    cta: "Get a straight answer on build vs buy",
     seoTitle: "Custom Software for Web, Desktop, and Mobile",
-    metaDescription: BUILD_META_DESCRIPTION,
+    metaDescription:
+      "We design and build custom software for the web, desktop and phones: internal tools, customer-facing applications, and the systems behind them.",
     llmsLine:
-      "Custom software a company owns: web apps, desktop apps, mobile apps, internal tools and portals, APIs and backends, and AI features built into the product. Senior US-based developers. A fixed written quote after a free call.",
-    pains: [
-      "Web applications",
-      "Desktop applications",
-      "Mobile applications",
-      "Internal tools and portals",
-      "APIs, backends, and AI features inside the product",
+      "Custom software a company owns: internal tools and portals, customer-facing web and mobile applications, desktop and field applications, and the APIs behind them, with AI features where they help. A straight answer on build versus buy. You own the software and the data.",
+    scopeLabel: "What we build",
+    scopeItems: [
+      "Internal tools and portals shaped around how your team actually works.",
+      "Customer-facing web and mobile applications.",
+      "Desktop and field applications.",
+      "The APIs and back ends that connect them, with AI features where they help.",
     ],
-    deliverables: [
-      "Web, desktop, and mobile software",
-      "Internal tools and portals",
-      "APIs and backends",
-      "AI features inside the product, with a person approving a change",
-      "A first release people can use, and the code that runs it",
+    approachTitle: "A straight answer on build versus buy.",
+    approach: [
+      "Custom software is worth it when it fits work that is specific to your business and gives you something a competitor can't simply subscribe to. When a product already does the job, we'll tell you to buy it. When building makes sense, we start with the flows that matter most, put a clickable prototype in front of the people who will use it, and build a first release they can rely on. You own the software and the data.",
+      "Our founder's own start was exactly this. Commercial software didn't fit how a business actually operated, so he built a custom system instead. It became the foundation that made every later system cheaper to add, which is the real case for building: your first system should make the next one easier. Since then he has led web, desktop and mobile work, including field and operations applications, an employee hub with single sign-on, and a financial forecasting platform.",
     ],
-    audiences: [
+    steps: [
       {
-        name: "A product to ship",
-        detail: "Web, desktop, or mobile. The first release is software people can use.",
-      },
-      {
-        name: "A tool for the operation",
-        detail: "Internal software and portals, with the API behind them.",
+        name: "Build Blueprint",
+        length: "about two weeks",
+        detail:
+          "A written scope, a clickable prototype of the main flows, and a fixed quote for the first release. Afterward we can host and maintain the software month to month.",
       },
     ],
+    faqs: [
+      {
+        question: "How long does a custom project take?",
+        answer: "It depends on the scope. The Blueprint gives you a firm plan before you commit.",
+      },
+      {
+        question: "Who owns the code?",
+        answer: "You do.",
+      },
+      {
+        question: "Can you build for web, desktop and mobile?",
+        answer: "Yes, and they can share one back end.",
+      },
+      {
+        question: "What happens after launch?",
+        answer: "We can host, maintain and keep improving it, or hand it to your team.",
+      },
+    ],
+    close: "A straight answer, whatever it is.",
     offerSlugs: ["build-blueprint"],
-    systems: [
-      {
-        label: "Surfaces",
-        items: ["Web applications", "Desktop applications", "Mobile applications"],
-      },
-      {
-        label: "What gets built",
-        items: ["Internal tools", "Portals", "Field and operations apps", "A product a startup can ship"],
-      },
-      {
-        label: "Design",
-        items: ["Flows", "Screens", "A clickable prototype"],
-      },
-    ],
-    faqs: buildFaqs,
-    related: ["connect", "modernize"],
-    close: "Tell us what the software needs to do.",
   },
   {
     slug: "connect",
     name: "Connect",
     summary:
       "System and API integrations, data sync, workflow automation, and AI on the software you already run: SaaS, ERP, custom apps, databases, files, and legacy systems.",
-    heroLine: CONNECT_H1,
-    subhead: CONNECT_SUBHEAD,
-    fit: "Companies whose systems do not share data",
+    heroLine: "Connect the software your business runs on.",
+    subhead:
+      "We build integrations that keep your systems in agreement, so records move on their own and nobody retypes the same information twice.",
+    cta: "Start with an integration audit",
     seoTitle: "System and API integration",
-    metaDescription: CONNECT_META_DESCRIPTION,
+    metaDescription:
+      "We build integrations that keep your systems in agreement, so records move on their own and nobody retypes the same information twice.",
     llmsLine:
-      "System and API integrations that move data between any business systems — SaaS, ERP, custom or homegrown apps, databases, legacy and on-prem software, files and SFTP, webhooks, and AI — with monitoring. Product names are examples, not a limit and not partnerships.",
-    pains: [
-      "The same record is typed into two systems, and the names do not match.",
-      "A nightly export is the integration. Someone checks it in the morning.",
-      "Reports disagree, so the meeting starts with which number is right.",
-      "A Zapier or iPaaS flow broke, or the bill grew with the volume.",
-      "An AI pilot stalled because the model cannot see the system of record, or nobody will let it write.",
+      "Integrations that keep business systems in agreement: ERP, accounting, HR, CRM, project tools, custom and older applications, workflows, and AI that acts only with approval. Every run is logged. You own the code and the documentation.",
+    scopeLabel: "What we connect",
+    scopeItems: [
+      "Business systems such as ERP, accounting, HR, CRM and project tools.",
+      "Custom and older applications, including ones that only offer a database or a file export.",
+      "Automated workflows that run on an event or a schedule, with a person on the steps that should stay manual.",
+      "AI that can read from those systems and act only with approval.",
     ],
-    deliverables: [
-      "Data sync between the systems you name, one way or both ways",
-      "Workflow automation with validation, and a person on the step that should stay manual",
-      "A custom API integration, or an API in front of a system that needs one",
-      "AI inside the systems you already use, with a person approving a change",
-      "A replacement for a brittle Zapier or iPaaS path, when a custom integration is the right tool",
-      "A connection to a legacy or on-prem system through its API, database, or file export",
+    approachTitle: "One record, one owner, and a log of everything.",
+    approach: [
+      "A good integration is mostly decisions: which system owns each record, what happens when two systems disagree, and who hears about it when something fails. We write those rules down with you first, then build the connection using each system's own API where it has one. Every run is logged and monitored, and access is limited to what the job needs. You own the code and the documentation.",
+      "Integration is where our founder's experience runs deepest. He has led work connecting hundreds of integrations across more than thirty SaaS products, linking systems such as Procore, JD Edwards, Salesforce, SAP SuccessFactors, Acumatica, HubSpot and BigCommerce. He also put one secure sign-on, built on OAuth 2.0 and OpenID Connect with Microsoft Entra ID, across more than thirty applications and services. The pattern held every time: each integration made the next one cheaper.",
     ],
-    audiences: [
+    steps: [
       {
-        name: "Any company whose systems do not share data",
-        detail: "SaaS, ERP, a homegrown app, a database, a file drop, or an older system on a server you still run.",
-      },
-      {
-        name: "No in-house developer required",
-        detail: "The quote depends on the systems in the job. You get a fixed quote after a free call.",
+        name: "Integration Audit",
+        length: "two weeks",
+        detail:
+          "A map of your systems and the information that should move between them, the places where data is entered twice or drifts, and a fixed quote to connect them. After launch, we can monitor and maintain the integrations month to month.",
       },
     ],
+    faqs: [
+      {
+        question: "Do we need an in-house developer?",
+        answer: "No.",
+      },
+      {
+        question: "What if a system has no API?",
+        answer: "We use its database, a file export or secure file transfer, or build an API for it.",
+      },
+      {
+        question: "What about tools like Zapier?",
+        answer: "They're right for some jobs. We'll tell you when they are, and when a custom integration is the better fit.",
+      },
+      {
+        question: "Who owns the integration?",
+        answer: "You do, including the code and the documentation.",
+      },
+    ],
+    close: "Bring us the systems that should be talking.",
     offerSlugs: ["integration-audit"],
-    systems: [
-      {
-        label: "What we connect",
-        items: ["SaaS", "ERP", "Custom and homegrown apps", "Databases", "Legacy and on-prem systems", "Files and SFTP", "Webhooks", "AI"],
-      },
-    ],
-    faqs: connectFaqs,
-    related: ["ai", "modernize"],
-    bridge: {
-      title: "The hard part of an agent is the integration.",
-      body: "A model can draft a sentence. It cannot see the order, the invoice, or the employee record until those systems are connected, with a limit on what it may change. That limit is an API, with a person approving a write. The agent itself is on the AI page.",
-      href: "/ai",
-      label: "See AI",
-    },
-    close: "Bring the systems that do not share a record.",
   },
   {
     slug: "modernize",
     name: "Modernize",
     summary: "Rebuild or replace the aging application without stopping the business, then host and maintain it.",
-    heroLine: "The app that runs the business is one departure away from nobody understanding it.",
+    heroLine: "Modernize the software your business runs on.",
     subhead:
-      "We rebuild or replace the application people still depend on, while the business keeps running. Then we host it and maintain it.",
-    fit: "Applications the business still runs",
+      "We rebuild, replace or carefully update the application your team depends on, in stages, while the work keeps moving. Then we host it and look after it.",
+    cta: "Start with a health check",
     seoTitle: "Legacy Application Modernization and Hosting",
     metaDescription:
-      "Rebuild or replace a legacy application without stopping the business, then host and maintain it. Start with a Legacy App Health Check of one to two weeks.",
+      "We rebuild, replace or carefully update the application your team depends on, in stages, while the work keeps moving. Then we host it and look after it.",
     llmsLine:
-      "Legacy application modernization: rebuild or replace an aging app without stopping the business, then host and maintain it, including a repeatable release.",
-    pains: [
-      "One person knows how the nightly job works.",
-      "A small change takes weeks because nobody trusts the side effects.",
-      "The interface is older than the people using it. The workarounds are the process.",
-      "The release is a folder on a machine someone set up years ago.",
-      "A full rewrite was proposed. The business cannot pause while it happens.",
+      "Modernize a desktop or web application, its database and reports, unsupported servers and releases, and the missing documentation. The current system stays in service until the new one has earned the switch. Hosting and maintenance can continue month to month.",
+    scopeLabel: "What we modernize",
+    scopeItems: [
+      "Desktop and web applications the business still relies on every day.",
+      "Databases and reports that have grown up over many years.",
+      "Old servers, manual releases and software versions that are no longer supported.",
+      "The documentation that was never written, so more than one person understands the system.",
     ],
-    deliverables: [
-      "A written picture of what the application does today",
-      "A rebuild or a replacement that keeps the operation moving",
-      "Documentation a current team can use",
-      "Hosting and maintenance after it is ready",
-      "A release pipeline so a change is built, checked, and shipped the same way each time",
-      "A maintenance quote from the Legacy App Health Check",
+    approachTitle: "The right call first, then small, safe steps.",
+    approach: [
+      "Not every older system needs a rewrite. We start by learning what the application really does and who depends on it. Then we recommend one of four paths: improve what's there, move it to modern hosting, rebuild it in stages, or replace it with a product you can buy. Whichever you choose, the change happens in pieces you can check, and the current system stays in service until the new one has earned the switch.",
+      "Our founder has spent years where old and new systems have to work together: replacing a legacy intranet with a custom platform, connecting ERP, CRM and project systems that were never designed to talk to each other, and putting centralized sign-on across more than thirty applications. That's why we plan the connections and the data first. It's where modernization projects succeed or stall.",
     ],
-    audiences: [
+    steps: [
       {
-        name: "The company that still runs it",
-        detail: "The application is how work gets done, and the person who understands it is the risk.",
-      },
-      {
-        name: "After a rewrite pitch",
-        detail: "A stop-and-rewrite was proposed. The business cannot pause. We look for a path that keeps orders, jobs, or cases moving.",
-      },
-    ],
-    offerSlugs: ["legacy-health-check"],
-    systems: [
-      {
-        label: "Applications",
-        items: ["Web applications the business still runs", "Desktop line-of-business apps", "Internal tools with a single owner"],
-      },
-      {
-        label: "Care after the change",
-        items: ["Hosting", "Maintenance", "Patching", "A repeatable release", "Documentation of how it actually works"],
+        name: "Legacy App Health Check",
+        length: "one to two weeks",
+        detail:
+          "We read the code, talk with the people who use the application, and give you a written assessment: what it does, where the risk is, the path we recommend, and a fixed quote for the work. After the work is done, hosting and maintenance run month to month, with a direct line to us.",
       },
     ],
     faqs: [
       {
-        question: "What does a Legacy App Health Check cost, and how long does it take?",
-        answer: `A Legacy App Health Check takes one to two weeks. ${startingFeeSentence("legacy-health-check")} ${FEE_CREDIT} You leave with a risk register, a path, and a maintenance quote.`,
+        question: "Will the business have to stop while this happens?",
+        answer: "No. The work is planned so people keep using the system.",
       },
       {
-        question: "Do you stop the business while the application is replaced?",
-        answer:
-          "No. The point of the health check is a path that keeps the operation moving: orders, jobs, or cases still get done while the application changes. A big-bang rewrite is the option we try not to take.",
+        question: "Do we have to rewrite everything?",
+        answer: "Often not. The health check shows which parts are worth changing.",
       },
       {
-        question: "Do you host and maintain the application afterward?",
-        answer:
-          "Yes. Hosting and maintenance are part of Modernize: we run the application, patch it, and keep the release repeatable. A monthly fee covers that care and a person to call. You can also take the pipeline and run it yourself.",
+        question: "What happens to our data?",
+        answer: "It moves with the system and is checked against the original before anything is switched.",
       },
       {
-        question: "What if the health check says a rebuild does not make sense?",
-        answer:
-          "We say so. You keep the risk register and the notes. The fee still stands. We would rather stop there than start a project that does not pay for itself.",
+        question: "Who owns the code?",
+        answer: "You do, along with the documentation and the release process.",
       },
       {
-        question: "Who does the work?",
-        answer: whoWorks,
-      },
-      {
-        question: "What do we own when it is done?",
-        answer:
-          "The application, the documentation, and the pipeline. Hosting with us is a choice after that, not a lock on the code.",
+        question: "Can you host and maintain it afterward?",
+        answer: "Yes, month to month. You can also take it in-house at any time.",
       },
     ],
-    related: ["build", "connect"],
-    close: "Bring the application people are afraid to change.",
+    close: "Let's talk through your application.",
+    offerSlugs: ["legacy-health-check"],
   },
   {
     slug: "lead",
     name: "Lead",
     summary: "Fractional CTO, architecture reviews, technical roadmaps, and a governed way for teams to use AI coding agents.",
-    heroLine: "Nobody senior is steering the tech, or AI coding tools are running ungoverned.",
+    heroLine: "Senior technical leadership, without a full-time hire.",
     subhead:
-      "Fractional CTO, architecture reviews, technical roadmaps, and a practical way for a team to use AI coding agents: written specs, review capacity, standards, and reusable skills.",
-    fit: "Companies without a full-time CTO",
+      "Fractional CTO work, architecture reviews and technical roadmaps for companies that need experienced judgment on their technology.",
+    cta: "Book an architecture review",
     seoTitle: "Fractional CTO and Agentic SDLC",
     metaDescription:
-      "Fractional CTO, architecture reviews, technical roadmaps, and governed AI coding. An Architecture Review takes one to two weeks. Based in Birmingham, working nationwide.",
+      "Fractional CTO work, architecture reviews and technical roadmaps for companies that need experienced judgment on their technology.",
     llmsLine:
-      "Fractional CTO, architecture reviews, technical roadmaps, team and process design, and Agentic SDLC: governance, review capacity, standards, reusable skills, and spec-driven development for AI coding agents.",
-    pains: [
-      "Architecture decisions are happening in pull requests, and nobody owns the whole.",
-      "Three teams picked three stacks. None of them wrote down why.",
-      "Developers are using coding agents. Review capacity did not grow with the volume of code.",
-      "The roadmap is a slide. It does not say what to stop.",
-      "You need a senior read before a hire, a purchase, or a rewrite.",
+      "Fractional CTO work, one or two days a week and month to month, plus architecture reviews, technical roadmaps, hiring support, and standards for teams that write code with AI assistants. Recommendations are written down, with the trade-offs in plain language.",
+    scopeLabel: "Where we help",
+    scopeItems: [
+      "A part-time CTO, one or two days a week, month to month.",
+      "A second opinion before a big decision: a platform, a vendor, a rewrite or a key hire.",
+      "A roadmap that both the business and the developers understand.",
+      "Standards and review for a team that writes code with AI assistants.",
     ],
-    deliverables: [
-      "Fractional CTO, one or two days a week, month to month",
-      "An architecture review with a written verdict",
-      "A technical roadmap that says what is next and what waits",
-      "Team and process design",
-      "Agentic SDLC: governance for AI coding agents, review capacity, standards, reusable skills, and spec-driven development",
+    approachTitle: "Clear recommendations, with the reasoning written down.",
+    approach: [
+      "Technical leadership is mostly judgment about what to build, what to buy and what to stop doing. We give you a clear recommendation, the trade-offs in plain language and a written record, so your leadership team can decide with confidence and your developers understand why.",
+      "Our founder has led from the inside. He led an engineering organization of sixteen across three distributed teams while still building, and turned executive priorities into architecture, roadmaps and standards the teams could build against. He set up the habits that keep a team steady: blameless post-mortems, written architecture reviews, clear interview rubrics and career paths. He also handled vendor analysis and contract review, so we can help you judge what a platform will really cost to live with.",
+      "When a team writes code with AI, speed isn't the hard part. Review is. We put in place a specification before the code, reusable skills that carry your standards, and enough review capacity that the extra code doesn't swamp the people checking it. With this approach, AI-assisted engineering delivered 2.3 times the throughput.",
     ],
-    audiences: [
+    steps: [
       {
-        name: "No full-time CTO",
-        detail: "Someone has to be accountable for architecture and for what the team takes on. The seat can be one or two days a week.",
-      },
-      {
-        name: "Teams using coding agents",
-        detail: "The tools are already in the editor. Specs, review, and standards have not caught up with the amount of code they produce.",
+        name: "Architecture Review",
+        length: "one to two weeks",
+        detail:
+          "You get a written assessment of a system or a plan, with a clear recommendation and a prioritized list of what to change and what to leave alone. Fractional CTO work can begin with the review or on its own, and it runs month to month with no annual commitment.",
       },
     ],
-    offerSlugs: ["architecture-review", "ai-readiness"],
-    systems: [
-      {
-        label: "Leadership",
-        items: ["Fractional CTO", "Architecture reviews", "Technical roadmaps", "Team and process design"],
-      },
-      {
-        label: "Agentic SDLC",
-        items: ["Written specs", "Review capacity", "Standards", "Reusable skills", "Spec-driven development"],
-      },
-    ],
-    faqs: [
-      {
-        question: "What does an Architecture Review cost, and how long does it take?",
-        answer: `An Architecture Review takes one to two weeks. ${startingFeeSentence("architecture-review")} ${FEE_CREDIT} You leave with a written verdict and a prioritized fix list.`,
-      },
-      {
-        question: "What does a fractional CTO retainer look like?",
-        answer:
-          "One or two days a week, month to month, with Mike Gotfryd. It can run beside a build or on its own. The monthly fee is set from those days, on the call. There is no annual lock-in.",
-      },
-      {
-        question: "What is an Agentic SDLC?",
-        answer:
-          "It is how a team uses AI coding agents without losing the plot. Specs are written before code is generated. Review capacity matches the volume. Standards and reusable skills keep the output consistent. A person is accountable for what merges.",
-      },
-      {
-        question: "Do you also assess whether the company is ready for AI?",
-        answer: `Yes. The AI Readiness Assessment is a separate two-week offer. ${startingFeeSentence("ai-readiness")} It ranks uses, names the integration gaps, and ends in a 90-day plan. It is the right first step when the question is what to build, not how the current system is shaped.`,
-      },
-      {
-        question: "Who does the work?",
-        answer: whoWorks,
-      },
-      {
-        question: "What if the review says the plan should stop?",
-        answer:
-          "That is a useful outcome. You keep the verdict. We would rather write that down than help you spend a year on the wrong system.",
-      },
-    ],
-    related: ["ai", "build"],
-    bridge: {
-      title: "When the question is the AI itself, start with readiness.",
-      body: "An architecture review judges a system or a plan. An AI Readiness Assessment ranks uses, cost, and the integrations an agent would need. Both are fixed-fee first steps. The build of an agent lives on the AI page.",
+    aside: {
+      body: "If the open question is where AI fits, the AI Readiness Assessment (two weeks) is the better first step.",
       href: "/ai",
       label: "See AI",
     },
-    close: "Bring the decision you are about to make, or the coding tools the team already turned on.",
+    faqs: [
+      {
+        question: "How much time does a fractional CTO spend with us?",
+        answer: "Usually one or two days a week, agreed up front.",
+      },
+      {
+        question: "Can you work alongside our developers or our agency?",
+        answer: "Yes. Most of the work is helping an existing team decide well.",
+      },
+      {
+        question: "Do you help us hire?",
+        answer: "Yes: defining the role, running interviews and judging technical fit.",
+      },
+      {
+        question: "What if we only need one decision reviewed?",
+        answer: "That's what the Architecture Review is for.",
+      },
+    ],
+    close: "Bring us the decision you're facing.",
+    offerSlugs: ["architecture-review", "ai-readiness"],
   },
   {
     slug: "ai",
     name: "AI",
     summary: "Assistants, applied AI, and agents that act inside your systems, plus the advice for when not to build yet.",
-    heroLine: "Pilots that never reach production.",
+    heroLine: "AI that works inside your business.",
     subhead:
-      "We build assistants, applied AI, and agents that take a real action inside your systems, with evaluations, human approval, and an audit trail. We also say when the first step is a plan, not a build.",
-    fit: "Teams with a stalled pilot, or a decision to make",
+      "We build assistants and agents connected to the systems you already use, with clear limits and a person approving what matters. And we'll tell you honestly where AI is worth it.",
+    cta: "Start with a readiness assessment",
     seoTitle: "AI Agents, Applied AI, and AI Strategy",
     metaDescription:
-      "AI agents and applied AI wired into the systems you already run, plus strategy and readiness when a build is premature. The hard part of an agent is the integration.",
+      "We build assistants and agents connected to the systems you already use, with clear limits and a person approving what matters. And we'll tell you honestly where AI is worth it.",
     llmsLine:
-      "Two doors: we build generative AI, applied AI, and agents with guardrails, evaluations, human approval, audit trails, and cost controls; we advise on strategy, readiness, use cases, model choice, governance, token cost, and training.",
-    pains: [
-      "A chatbot demo impressed the room. It cannot see the order, the invoice, or the policy.",
-      "Nobody can say what the model is allowed to do, or who approves an action.",
-      "Token spend showed up on a card with no owner.",
-      "Staff were told to use AI, with no workflow and no training.",
-      "The pilot worked on sample data. Production data lives in three systems that do not agree.",
+      "Assistants on your own documents, agents that take routine steps, forecasting on data you already collect, and AI added to software you already use. Limits, human approval, audit trails and running cost are set up front. An AI Readiness Assessment is two weeks. An Agent Pilot is about four weeks.",
+    scopeLabel: "What we build",
+    scopeItems: [
+      "Assistants that answer questions from your own documents and data.",
+      "Agents that take routine steps in a workflow off your team's plate.",
+      "Forecasting and reporting on data you already collect.",
+      "AI added to the software your team already uses.",
     ],
-    deliverables: [
-      "An assistant grounded in your own documents, including search over those files",
-      "Applied AI: insights, forecasting, and workflow automation",
-      "An agent that takes a real action, with a boundary",
-      "Evaluations, human approval, an audit trail, and cost controls",
-      "Or, on the advice side: a strategy, a ranked list of uses, and a 90-day plan",
+    approachTitle: "Connected, limited and accountable.",
+    approach: [
+      "Most of the work in business AI isn't the model. It's connecting the model to your real systems and deciding what it is allowed to do. We set those limits up front, put a person on the steps that matter, keep a record of every action, and keep running costs visible.",
+      "Our founder has built this at scale. It began with a safe place for people to use generative AI on data the company owned. From there came a knowledge layer, so answers reflected how the business really works, and then agents connected to the live systems behind it. That became a production agent platform running hundreds of agents across dozens of applications, working across more than one AI provider, with human approval gates, least-privilege access, full audit trails and automated evaluation of quality and safety. He also set up model choice and cost monitoring so spending stayed visible, and trained non-technical colleagues on what AI can and can't do.",
     ],
-    doors: [
+    steps: [
       {
-        title: "We build it",
-        lede: "Software that uses a model and is accountable for what it does.",
-        items: [
-          "Generative AI: assistants grounded in your own data, and search over your documents",
-          "Applied AI: insights, forecasting, and workflow automation",
-          "Agents that take a real action, with evaluations, human approval, an audit trail, and cost controls",
-        ],
+        name: "AI Readiness Assessment",
+        length: "two weeks",
+        detail: "Where AI is worth it for your business, what it would need, and a 90-day plan.",
       },
       {
-        title: "We advise",
-        lede: "A decision you can defend, before anyone builds the wrong thing.",
-        items: [
-          "AI strategy and a readiness assessment",
-          "Use-case prioritization, including what to skip",
-          "Vendor and model selection",
-          "Governance, and the cost of tokens",
-          "Training for people who are not engineers",
-        ],
-      },
-    ],
-    audiences: [
-      {
-        name: "A pilot that stalled",
-        detail: "The demo worked on sample text. It cannot see the systems the business runs on, and nobody will approve an action it takes.",
-      },
-      {
-        name: "A decision before a build",
-        detail: "You want the uses ranked, the cost visible, and a written reason to wait on the ones that are not ready.",
-      },
-    ],
-    offerSlugs: ["ai-readiness", "agent-pilot"],
-    systems: [
-      {
-        label: "Build",
-        items: ["Document assistants", "Search over your files", "Forecasting", "Workflow automation", "Agents that act"],
-      },
-      {
-        label: "Controls",
-        items: ["Evaluations", "Human approval", "Audit trails", "Cost and token limits"],
-      },
-      {
-        label: "Advice",
-        items: ["Use-case ranking", "Vendor and model selection", "Governance", "Training for non-technical staff"],
-      },
-      {
-        label: "The connection",
-        items: ["APIs", "MCP servers", "The systems on the Connect page"],
+        name: "Agent Pilot",
+        length: "about four weeks",
+        detail: "One agent doing real work in your environment, with its limits and approvals in place.",
       },
     ],
     faqs: [
       {
-        question: "What does an AI Readiness Assessment cost, and how long does it take?",
-        answer: `An AI Readiness Assessment takes two weeks. ${startingFeeSentence("ai-readiness")} ${FEE_CREDIT} You leave with a ranked list of uses, the gaps, and a 90-day plan.`,
+        question: "Is our data kept private?",
+        answer: "That's decided up front. Access is limited to what the job needs, and we work within your policies.",
       },
       {
-        question: "What does an Agent Pilot cost, and how long does it take?",
-        answer: `An Agent Pilot takes about four weeks. ${startingFeeSentence("agent-pilot")} ${FEE_CREDIT} You leave with one agent in a production-like setting, an evaluation set, an approval rule, and a log.`,
+        question: "Which AI models do you use?",
+        answer: "Whichever fits the job. We've built across more than one provider, so you aren't tied to one.",
       },
       {
-        question: "What guardrails does an agent get?",
-        answer:
-          "A written boundary: which systems it may touch, which actions need a person, and what is logged. Evaluations so you can tell if a change made it worse. A limit on token spend. If we cannot name the boundary, we do not put the agent in front of the system.",
+        question: "What does it cost to run?",
+        answer: "You see the expected running cost before launch, and limits are set in advance.",
       },
       {
-        question: "Why do you say the hard part of an agent is the integration?",
-        answer:
-          "Because the model is not where these projects stall. The stall is the order, the invoice, the employee, or the policy sitting in a system the agent cannot see. Connect builds that path: APIs and MCP servers with an explicit boundary. The agent sits on top of it.",
+        question: "Does our data need to be clean first?",
+        answer: "Not perfect. The assessment shows what needs fixing before an agent can rely on it.",
       },
       {
-        question: "Do you train people who are not engineers?",
-        answer:
-          "Yes, on the advice side. Training is for the staff who will use the assistant or approve the agent's action. It is part of making the thing operable, not a slide deck about the industry.",
-      },
-      {
-        question: "Who does the work?",
-        answer: whoWorks,
-      },
-      {
-        question: "What if the honest answer is not to build an agent?",
-        answer:
-          "Then the readiness assessment says that, and you keep the plan. A pilot that should not exist is a result. We will not invent a use case to fill the weeks.",
+        question: "Can you train our staff?",
+        answer: "Yes, including people who aren't technical.",
       },
     ],
-    related: ["connect", "lead"],
-    bridge: {
-      title: "The hard part of an agent is the integration.",
-      body: "If the agent has to read or write a system of record, that work is Connect: two-way sync where the data is wrong, then an API or an MCP server with a boundary. Building the agent before the systems agree produces another pilot.",
-      href: "/connect",
-      label: "See Connect",
-    },
-    close: "Bring the pilot that stalled, or the decision you have not made yet.",
+    close: "Find out where AI is worth it for you.",
+    offerSlugs: ["ai-readiness", "agent-pilot"],
   },
 ];
 

@@ -58,9 +58,9 @@ export default function BirminghamPage() {
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink via-ink/70 to-ink/25" />
         <Container className="relative pb-12 pt-32 lg:pb-16">
           <Breadcrumb items={crumbs} tone="light" />
-          <p className="kicker mt-8 text-bone/75">Birmingham, Alabama</p>
+          <p className="kicker mt-8">Birmingham, Alabama</p>
           <h1 className="display mt-4 max-w-4xl text-[clamp(2.6rem,6vw,5.25rem)]">Software consulting based in Birmingham.</h1>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-bone/90">
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-mist">
             {PRINCIPAL_NAME}&apos;s practice meets across the metro and works with clients nationwide. The work is the software you run, the systems that do not agree, and the applications that are getting old.
           </p>
           <div className="mt-8">
@@ -70,8 +70,8 @@ export default function BirminghamPage() {
       </section>
 
       <section className="bg-bone" aria-labelledby="metro-heading">
-        <Container className="py-16 lg:py-24">
-          <p className="kicker text-body">Metro</p>
+        <Container className="py-10 lg:py-14">
+          <p className="kicker">Metro</p>
           <h2 id="metro-heading" className="display mt-4 max-w-3xl text-[clamp(2.2rem,4.5vw,4rem)]">
             In the room when it helps
           </h2>
@@ -80,7 +80,7 @@ export default function BirminghamPage() {
           </p>
           <ul className="mt-8 flex flex-wrap gap-2">
             {["Birmingham", ...METRO_CITIES, ...REACH_CITIES].map((city) => (
-              <li key={city} className="border border-stone px-3 py-2 text-sm">
+              <li key={city} className="border border-line bg-paper px-3 py-2 text-sm">
                 {city}
               </li>
             ))}
@@ -90,21 +90,21 @@ export default function BirminghamPage() {
 
       <PracticeValue tone="ink" />
 
-      <section className="bg-amber text-ink" aria-labelledby="local-work-heading">
-        <Container className="py-16 lg:py-24">
+      <section className="border-y border-line bg-stone text-copy" aria-labelledby="local-work-heading">
+        <Container className="py-10 lg:py-14">
           <p className="kicker">The work</p>
           <h2 id="local-work-heading" className="display mt-4 max-w-3xl text-[clamp(2.2rem,4.5vw,4rem)]">
             An old application, and the SaaS next to it
           </h2>
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed">
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-body">
             Companies in this region often run an older line-of-business application beside newer products: ERP, CRM, commerce, payroll, or project systems. The pain is the gap between them, or the application nobody wants to touch. That description is a pattern we see. It is not a list of clients.
           </p>
-          <ul className="mt-10 border-t border-ink/20">
+          <ul className="mt-10 border-t border-line">
             {pillars.map((pillar) => (
-              <li key={pillar.slug} className="border-b border-ink/20">
-                <Link href={pillarPath(pillar.slug)} className="grid gap-2 py-5 md:grid-cols-12">
+              <li key={pillar.slug} className="border-b border-line">
+                <Link href={pillarPath(pillar.slug)} className="grid gap-2 py-5 hover:text-bronze md:grid-cols-12">
                   <span className="font-medium md:col-span-3">{pillar.name}</span>
-                  <span className="text-base leading-relaxed md:col-span-9">{pillar.summary}</span>
+                  <span className="text-base leading-relaxed text-body md:col-span-9">{pillar.summary}</span>
                 </Link>
               </li>
             ))}
@@ -113,9 +113,9 @@ export default function BirminghamPage() {
       </section>
 
       <section className="bg-bone" aria-labelledby="local-faq-heading">
-        <Container className="grid grid-cols-12 gap-x-6 gap-y-8 py-16 lg:py-24">
+        <Container className="grid grid-cols-12 gap-x-6 gap-y-8 py-10 lg:py-14">
           <div className="col-span-12 lg:col-span-4">
-            <p className="kicker text-body">Questions</p>
+            <p className="kicker">Questions</p>
             <h2 id="local-faq-heading" className="display mt-4 text-[clamp(2.2rem,4vw,3.5rem)]">
               Working from Birmingham
             </h2>

@@ -24,27 +24,27 @@ export function DataFlow() {
             y1={node.y}
             x2={center.x}
             y2={center.y}
-            stroke="#D9893B"
+            stroke="#E09648"
             strokeWidth="1.25"
           />
         ))}
-        <circle cx={center.x} cy={center.y} r="36" fill="#14110F" stroke="#D9893B" strokeWidth="1.5" />
-        <text x={center.x} y={center.y - 2} textAnchor="middle" fill="#F4F1EC" fontSize="11" fontFamily="ui-sans-serif, system-ui, sans-serif">
+        <circle cx={center.x} cy={center.y} r="36" fill="#110F0D" stroke="#E09648" strokeWidth="1.5" />
+        <text x={center.x} y={center.y - 2} textAnchor="middle" fill="#F7F5F0" fontSize="11" fontFamily="ui-sans-serif, system-ui, sans-serif">
           One
         </text>
-        <text x={center.x} y={center.y + 12} textAnchor="middle" fill="#F4F1EC" fontSize="11" fontFamily="ui-sans-serif, system-ui, sans-serif">
+        <text x={center.x} y={center.y + 12} textAnchor="middle" fill="#F7F5F0" fontSize="11" fontFamily="ui-sans-serif, system-ui, sans-serif">
           record
         </text>
         {nodes.map((node) => (
           <g key={node.name}>
-            <rect x={node.x - 22} y={node.y - 16} width="44" height="32" fill="#F4F1EC" />
-            <text x={node.x} y={node.y + 5} textAnchor="middle" fill="#14110F" fontSize="13" fontFamily="ui-sans-serif, system-ui, sans-serif">
+            <rect x={node.x - 22} y={node.y - 16} width="44" height="32" fill="#F7F5F0" />
+            <text x={node.x} y={node.y + 5} textAnchor="middle" fill="#171412" fontSize="13" fontFamily="ui-sans-serif, system-ui, sans-serif">
               {node.short}
             </text>
           </g>
         ))}
       </svg>
-      <figcaption className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm text-bone/75">
+      <figcaption className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm text-mist">
         {nodes.map((node) => (
           <span key={node.name}>
             <span className="text-bone">{node.short}</span> {node.name}

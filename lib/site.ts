@@ -22,6 +22,26 @@ export const SITE_NAME = "CornerstoneCode";
 
 export const PRINCIPAL_NAME = "Mike Gotfryd";
 
+export const PRINCIPAL_ROLE = "Founder & Principal";
+
+export const GITHUB_URL = "https://github.com/CornerstoneCode";
+
+export const LINKEDIN_URL = "https://www.linkedin.com/in/mikegotfryd";
+
+export const SESSIONIZE_URL = "https://sessionize.com/mike-gotfryd";
+
+export const PRINCIPAL_MARKS = [
+  "UAB Computer Science Alumnus",
+  "Strategic AI Advisory Board Member",
+  ".NET Foundation Member",
+  "Open-Source Contributor",
+  "Conference Speaker",
+  "Certified ScrumMaster",
+  "Applied Leadership",
+] as const;
+
+export const PRINCIPAL_CREDENTIALS = `${PRINCIPAL_MARKS.join(". ")}.`;
+
 export const LOCATION = "Birmingham, Alabama";
 
 export const HERO_HEADLINE = "Build. Connect. Modernize.";
@@ -33,14 +53,20 @@ export const HERO_SUBLINE =
   "Founder-led in Birmingham: the person who designs the system is the person who builds it.";
 
 export const SITE_DESCRIPTION =
-  "Birmingham, Alabama consultancy for clients nationwide and remote. We build custom software, connect the systems you already run, modernize aging applications, and put AI to work with a senior engineer on the job.";
+  "CornerstoneCode is a senior-led software firm in Birmingham, Alabama, working with companies across the country. We build custom software, connect the systems you already use, modernize applications, provide fractional technical leadership, and bring in AI where it is worth it.";
 
 export const SUPPORT_NOTE =
   "After a release, a monthly retainer covers hosting and maintenance, or managed care for an integration.";
 
 export const BIRMINGHAM_PATH = "/birmingham-software-consulting";
 
+export const OPEN_SOURCE_PATH = "/open-source";
+
 export const HEYPOCKET_SYNC_PATH = "/open-source/heypocket-sync";
+
+export const EFCORE_SQLITE_PATH = "/open-source/efcore-sqlite-concurrency";
+
+export const DEPLOYSLIM_PATH = "/open-source/deployslim";
 
 export const METRO_CITIES = [
   "Hoover",
@@ -59,6 +85,7 @@ export const primaryNav = [
   { href: "/modernize", label: "Modernize" },
   { href: "/lead", label: "Lead" },
   { href: "/ai", label: "AI" },
+  { href: OPEN_SOURCE_PATH, label: "Open Source" },
   { href: "/about", label: "About" },
 ] as const;
 
@@ -66,20 +93,30 @@ const darkHeroPaths = new Set([
   "/",
   "/about",
   "/contact",
+  "/services",
   "/build",
   "/connect",
   "/modernize",
   "/lead",
   "/ai",
   BIRMINGHAM_PATH,
+  OPEN_SOURCE_PATH,
   HEYPOCKET_SYNC_PATH,
+  EFCORE_SQLITE_PATH,
+  DEPLOYSLIM_PATH,
 ]);
 
-export function isDarkHero(pathname: string): boolean {
-  return darkHeroPaths.has(pathname);
+/** usePathname includes a trailing slash when trailingSlash is enabled. */
+export function normalizePath(pathname: string): string {
+  if (pathname.length > 1 && pathname.endsWith("/")) return pathname.slice(0, -1);
+  return pathname;
 }
 
-export const CONTENT_UPDATED = "2026-11-03";
+export function isDarkHero(pathname: string): boolean {
+  return darkHeroPaths.has(normalizePath(pathname));
+}
+
+export const CONTENT_UPDATED = "2026-12-13";
 
 export function formatContentDate(iso: string = CONTENT_UPDATED): string {
   const [year, month, day] = iso.split("-").map(Number);
@@ -99,7 +136,7 @@ export type EngagementStep = {
 export const engagementSteps: readonly EngagementStep[] = [
   {
     title: "Free 30-minute call",
-    detail: "With Mike, not a salesperson. Bring the systems, the application, or the decision. If it is not a fit, you hear that on the call.",
+    detail: "Bring the systems, the application, or the decision. If we are not the right fit, you hear that on the call.",
   },
   {
     title: "Fixed-fee assessment",

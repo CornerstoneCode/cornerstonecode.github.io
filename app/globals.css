@@ -18,12 +18,34 @@
 }
 
 @theme {
-  --color-ink: #14110f;
-  --color-bone: #f4f1ec;
-  --color-stone: #e4ded4;
-  --color-body: #5e5a55;
-  --color-amber: #d9893b;
-  --color-amber-hover: #b86e25;
+  /* Dark surface ladder */
+  --color-ink: #110f0d;
+  --color-raised: #1a1714;
+  --color-ink-card: #25211d;
+  --color-ink-line: rgb(244 241 236 / 0.09);
+  --color-amber-seam: rgb(224 150 72 / 0.25);
+
+  /* Light surface ladder */
+  --color-bone: #f7f5f0;
+  --color-stone: #ece8e0;
+  --color-paper: #ffffff;
+  --color-line: #dcd5c9;
+
+  /* Text on light. Bronze and muted sit one step under the named swatches so 12px type clears 4.5:1 on bone, stone, and white. */
+  --color-copy: #171412;
+  --color-body: #3b3733;
+  --color-muted: #6e6761;
+  --color-bronze: #a15218;
+  --color-bronze-hover: #8a4511;
+
+  /* Text on dark */
+  --color-mist: #c9c2b8;
+  --color-ash: #9c9489;
+
+  /* Accent on dark */
+  --color-amber: #e09648;
+  --color-amber-hover: #ebb06a;
+
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
@@ -33,13 +55,13 @@
   html {
     scroll-padding-top: 5.5rem;
     background: var(--color-bone);
-    color: var(--color-ink);
+    color: var(--color-copy);
     color-scheme: light;
   }
 
   body {
     background: var(--color-bone);
-    color: var(--color-ink);
+    color: var(--color-copy);
     font-family: var(--font-sans);
     overflow-x: clip;
   }
@@ -49,17 +71,22 @@
   }
 
   ::selection {
-    background: color-mix(in srgb, var(--color-amber) 55%, var(--color-bone));
-    color: var(--color-ink);
+    background: color-mix(in srgb, var(--color-bronze) 24%, var(--color-bone));
+    color: var(--color-copy);
+  }
+
+  .on-ink ::selection {
+    background: color-mix(in srgb, var(--color-amber) 42%, var(--color-ink));
+    color: var(--color-bone);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-ink);
+    outline: 2px solid var(--color-bronze);
     outline-offset: 3px;
   }
 
   .on-ink :focus-visible {
-    outline-color: var(--color-bone);
+    outline-color: var(--color-amber);
   }
 }
 
@@ -70,6 +97,19 @@
     line-height: 1.4;
     letter-spacing: 0.16em;
     text-transform: uppercase;
+    color: var(--color-bronze);
+  }
+
+  .on-ink .kicker {
+    color: var(--color-amber);
+  }
+
+  .kicker.kicker-quiet {
+    color: var(--color-muted);
+  }
+
+  .on-ink .kicker.kicker-quiet {
+    color: var(--color-ash);
   }
 
   .display {
@@ -99,7 +139,26 @@
   }
 
   .btn-ink:hover {
-    background: color-mix(in srgb, var(--color-ink) 86%, white);
+    background: color-mix(in srgb, var(--color-ink) 82%, var(--color-bone));
+  }
+
+  .bronze-wash {
+    background-image: radial-gradient(ellipse 78% 110% at 0% 0%, rgb(224 150 72 / 0.09), transparent 58%);
+  }
+
+  .ink-grid {
+    background-image:
+      linear-gradient(rgb(247 245 240 / 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(247 245 240 / 0.045) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  .card-rule {
+    box-shadow: inset 0 1px 0 var(--color-bronze);
+  }
+
+  .on-ink .card-rule {
+    box-shadow: inset 0 1px 0 var(--color-amber);
   }
 
   .nav-link {

@@ -7,14 +7,17 @@ import { CONTACT_EMAIL } from "@/lib/site";
 
 const initialState: BriefState = { status: "idle", message: "" };
 
-export function BriefForm({ tone = "bone" }: { tone?: "bone" | "amber" }) {
+export function BriefForm({ tone = "bone" }: { tone?: "bone" | "ink" }) {
   const [state, setState] = useState<BriefState>(initialState);
   const [startedAt, setStartedAt] = useState("");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [need, setNeed] = useState("");
-  const field = tone === "amber" ? "border-ink/20 bg-bone text-ink" : "border-stone bg-bone text-ink";
-  const quiet = tone === "amber" ? "text-ink" : "text-body";
+  const onInk = tone === "ink";
+  const field = "border border-line bg-paper text-copy outline-offset-2 focus-visible:border-bronze focus-visible:outline-bronze";
+  const label = onInk ? "text-bone" : "text-copy";
+  const quiet = onInk ? "text-mist" : "text-body";
+  const link = onInk ? "text-bone decoration-ash hover:decoration-amber" : "text-copy decoration-line hover:decoration-bronze";
   const liveRole = state.status === "error" || state.status === "fallback" ? "alert" : "status";
 
   function rememberStart() {
@@ -54,10 +57,10 @@ export function BriefForm({ tone = "bone" }: { tone?: "bone" | "amber" }) {
   }
 
   return (
-    <form onSubmit={onSubmit} aria-describedby="brief-note" className="relative space-y-5 text-ink">
+    <form onSubmit={onSubmit} aria-describedby="brief-note" className={`relative space-y-5 ${label}`}>
       <p id="brief-note" className={`text-sm leading-relaxed ${quiet}`}>
         Name, email, and what you need are required. This opens your email app with the brief addressed to{" "}
-        <ObfuscatedEmail className="font-medium text-ink underline underline-offset-4" />.
+        <ObfuscatedEmail className={`font-medium underline underline-offset-4 ${link}`} />.
       </p>
       <Field
         id="name"
@@ -89,7 +92,7 @@ export function BriefForm({ tone = "bone" }: { tone?: "bone" | "amber" }) {
         }}
       />
       <div>
-        <label htmlFor="need" className="text-sm font-medium text-ink">
+        <label htmlFor="need" className={`text-sm font-medium ${label}`}>
           What you need
         </label>
         <textarea
@@ -115,7 +118,7 @@ export function BriefForm({ tone = "bone" }: { tone?: "bone" | "amber" }) {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
         <button
           type="submit"
-          className={`${tone === "amber" ? "btn-ink" : "btn-amber"} inline-flex min-h-11 items-center justify-center px-5 text-sm font-semibold`}
+          className="btn-amber inline-flex min-h-11 items-center justify-center px-5 text-sm font-semibold"
         >
           Request the call
         </button>
@@ -124,7 +127,7 @@ export function BriefForm({ tone = "bone" }: { tone?: "bone" | "amber" }) {
           {state.mailto ? (
             <>
               {" "}
-              <a className="font-medium text-ink underline underline-offset-4" href={state.mailto}>
+              <a className={`font-medium underline underline-offset-4 ${link}`} href={state.mailto}>
                 Email this brief
               </a>
               .
@@ -161,7 +164,7 @@ function Field({
 }) {
   return (
     <div>
-      <label htmlFor={id} className="text-sm font-medium text-ink">
+      <label htmlFor={id} className="text-sm font-medium">
         {label}
         {required ? <span className="sr-only"> (required)</span> : null}
       </label>

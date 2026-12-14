@@ -1,15 +1,13 @@
-import { BUILD_DEFINITION, BUILD_TITLE } from "@/lib/build";
-import { CONNECT_DEFINITION, CONNECT_TITLE } from "@/lib/connect";
 import type { Faq } from "@/lib/faqs";
 import { SHOW_PRICES, type Offer } from "@/lib/offers";
+import { getPillar } from "@/lib/services";
 import {
-  HEYPOCKET_INSTALL_URL,
-  HEYPOCKET_SYNC_DESCRIPTION,
-  HEYPOCKET_SYNC_LICENSE,
-  HEYPOCKET_SYNC_TITLE,
-  heypocketFeatures,
-  heypocketLinks,
+  OPEN_SOURCE_DESCRIPTION,
+  OPEN_SOURCE_TITLE,
+  type OpenSourceProject,
+  getOpenSourceProject,
   heypocketShots,
+  openSourceProjects,
 } from "@/lib/open-source";
 import type { Pillar } from "@/lib/services";
 import { pillarPath } from "@/lib/slugs";
@@ -18,10 +16,15 @@ import {
   BIRMINGHAM_PATH,
   CONTACT_EMAIL,
   CONTENT_UPDATED,
+  GITHUB_URL,
   HEYPOCKET_SYNC_PATH,
+  OPEN_SOURCE_PATH,
+  LINKEDIN_URL,
+  SESSIONIZE_URL,
   LOCATION,
   METRO_CITIES,
   PRINCIPAL_NAME,
+  PRINCIPAL_ROLE,
   REACH_CITIES,
   SITE_DESCRIPTION,
   SITE_NAME,
@@ -70,6 +73,7 @@ function organizationNode() {
     email: CONTACT_EMAIL,
     description: SITE_DESCRIPTION,
     founder: { "@id": personId },
+    sameAs: [GITHUB_URL],
     address: postalAddress(),
     areaServed: areaServed(),
   };
@@ -80,7 +84,10 @@ function personNode() {
     "@type": "Person",
     "@id": personId,
     name: PRINCIPAL_NAME,
-    jobTitle: "Principal, senior engineer and engineering leader",
+    jobTitle: PRINCIPAL_ROLE,
+    url: absoluteUrl("/about"),
+    sameAs: [LINKEDIN_URL, GITHUB_URL, SESSIONIZE_URL],
+    worksFor: { "@id": orgId },
     workLocation: {
       "@type": "Place",
       name: LOCATION,
@@ -91,18 +98,13 @@ function personNode() {
       name: "University of Alabama at Birmingham",
     },
     hasCredential: [
-      {
-        "@type": "EducationalOccupationalCredential",
-        name: "B.S. Computer Science, University of Alabama at Birmingham",
-      },
-      {
-        "@type": "EducationalOccupationalCredential",
-        name: "Certified ScrumMaster (CSM)",
-      },
-      {
-        "@type": "EducationalOccupationalCredential",
-        name: "Professional Certificate in Applied Leadership, Brent Consulting",
-      },
+      { "@type": "EducationalOccupationalCredential", name: "UAB Computer Science Alumnus" },
+      { "@type": "EducationalOccupationalCredential", name: "Strategic AI Advisory Board Member" },
+      { "@type": "EducationalOccupationalCredential", name: ".NET Foundation Member" },
+      { "@type": "EducationalOccupationalCredential", name: "Open-Source Contributor" },
+      { "@type": "EducationalOccupationalCredential", name: "Conference Speaker" },
+      { "@type": "EducationalOccupationalCredential", name: "Certified ScrumMaster" },
+      { "@type": "EducationalOccupationalCredential", name: "Applied Leadership" },
     ],
   };
 }
@@ -190,14 +192,20 @@ export function pageJsonLd({
   offers,
   faqs,
   extra,
+  firm = false,
 }: {
   crumbs: readonly Crumb[];
   pillar?: Pillar;
   offers?: readonly Offer[];
   faqs?: readonly Faq[];
   extra?: Record<string, unknown>[];
+  firm?: boolean;
 }) {
   const graph: Record<string, unknown>[] = [breadcrumbNode(crumbs)];
+
+  if (firm && !pillar) {
+    graph.push(organizationNode(), personNode());
+  }
 
   if (pillar) {
     const url = absoluteUrl(pillarPath(pillar.slug));
@@ -243,14 +251,15 @@ export function pageJsonLd({
 const connectServiceTypes = ["System integration", "API integration", "AI integration"] as const;
 
 export function connectJsonLd(faqs: readonly Faq[], offer: Offer) {
+  const pillar = getPillar("connect");
   const url = absoluteUrl("/connect");
   const services = connectServiceTypes.map((serviceType, index) => {
     const node: Record<string, unknown> = {
       "@type": "Service",
       "@id": `${url}#${serviceType.toLowerCase().replace(/\s+/g, "-")}`,
-      name: index === 0 ? CONNECT_TITLE : serviceType,
+      name: index === 0 ? (pillar?.heroLine ?? "Connect") : serviceType,
       serviceType,
-      description: CONNECT_DEFINITION,
+      description: pillar ? `${pillar.heroLine} ${pillar.subhead}` : serviceType,
       url,
       provider: { "@id": orgId },
       areaServed: areaServed(),
@@ -266,6 +275,7 @@ export function connectJsonLd(faqs: readonly Faq[], offer: Offer) {
     "@context": "https://schema.org",
     "@graph": [
       organizationNode(),
+      personNode(),
       breadcrumbNode([
         { name: "Home", path: "/" },
         { name: "Connect", path: "/connect" },
@@ -277,13 +287,14 @@ export function connectJsonLd(faqs: readonly Faq[], offer: Offer) {
 }
 
 export function buildJsonLd(faqs: readonly Faq[], offer: Offer) {
+  const pillar = getPillar("build");
   const url = absoluteUrl("/build");
   const service: Record<string, unknown> = {
     "@type": "Service",
     "@id": `${url}#service`,
-    name: BUILD_TITLE,
+    name: pillar?.heroLine ?? "Build",
     serviceType: "Custom software development",
-    description: BUILD_DEFINITION,
+    description: pillar ? `${pillar.heroLine} ${pillar.subhead}` : "Custom software.",
     url,
     provider: { "@id": orgId },
     areaServed: areaServed(),
@@ -295,6 +306,7 @@ export function buildJsonLd(faqs: readonly Faq[], offer: Offer) {
     "@context": "https://schema.org",
     "@graph": [
       organizationNode(),
+      personNode(),
       breadcrumbNode([
         { name: "Home", path: "/" },
         { name: "Build", path: "/build" },
@@ -305,39 +317,90 @@ export function buildJsonLd(faqs: readonly Faq[], offer: Offer) {
   };
 }
 
+export function openSourceNodes(project: OpenSourceProject): Record<string, unknown>[] {
+  const url = absoluteUrl(project.path);
+  const application: Record<string, unknown> = {
+    "@type": "SoftwareApplication",
+    "@id": `${url}#software`,
+    name: project.name,
+    description: project.description,
+    url,
+    applicationCategory: project.applicationCategory,
+    operatingSystem: project.operatingSystem,
+    isAccessibleForFree: true,
+    license: project.license,
+    featureList: [...project.features],
+    sameAs: project.links.map((link) => link.href),
+    author: { "@id": orgId },
+    publisher: { "@id": orgId },
+    creator: { "@id": orgId },
+    dateModified: project.updated,
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "USD",
+    },
+  };
+
+  if (project.installUrl) application.installUrl = project.installUrl;
+  if (project.downloadUrl) application.downloadUrl = project.downloadUrl;
+
+  if (project.path === HEYPOCKET_SYNC_PATH) {
+    application.screenshot = heypocketShots.map((shot) => ({
+      "@type": "ImageObject",
+      url: absoluteUrl(shot.src),
+      width: shot.width,
+      height: shot.height,
+      caption: shot.caption,
+      description: shot.alt,
+    }));
+  }
+
+  return [
+    organizationNode(),
+    application,
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": `${url}#source`,
+      name: project.name,
+      description: project.description,
+      url,
+      codeRepository: project.repoUrl,
+      programmingLanguage: project.language,
+      runtimePlatform: project.runtimePlatform,
+      license: project.license,
+      isAccessibleForFree: true,
+      author: { "@id": orgId },
+      publisher: { "@id": orgId },
+      dateModified: project.updated,
+    },
+  ];
+}
+
 export function heypocketSyncNodes(): Record<string, unknown>[] {
-  const url = absoluteUrl(HEYPOCKET_SYNC_PATH);
+  return openSourceNodes(getOpenSourceProject(HEYPOCKET_SYNC_PATH));
+}
+
+export function openSourceHubNodes(): Record<string, unknown>[] {
+  const url = absoluteUrl(OPEN_SOURCE_PATH);
   return [
     organizationNode(),
     {
-      "@type": "SoftwareApplication",
-      "@id": `${url}#software`,
-      name: HEYPOCKET_SYNC_TITLE,
-      description: HEYPOCKET_SYNC_DESCRIPTION,
+      "@type": "CollectionPage",
+      "@id": `${url}#collection`,
+      name: OPEN_SOURCE_TITLE,
+      description: OPEN_SOURCE_DESCRIPTION,
       url,
-      applicationCategory: "BusinessApplication",
-      operatingSystem: "Obsidian",
-      isAccessibleForFree: true,
-      license: HEYPOCKET_SYNC_LICENSE,
-      featureList: [...heypocketFeatures],
-      installUrl: HEYPOCKET_INSTALL_URL,
-      sameAs: heypocketLinks.map((link) => link.href),
-      author: { "@id": orgId },
-      publisher: { "@id": orgId },
-      creator: { "@id": orgId },
-      offers: {
-        "@type": "Offer",
-        price: "0",
-        priceCurrency: "USD",
+      isPartOf: { "@id": orgId },
+      mainEntity: {
+        "@type": "ItemList",
+        itemListElement: openSourceProjects.map((project, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name: project.name,
+          url: absoluteUrl(project.path),
+        })),
       },
-      screenshot: heypocketShots.map((shot) => ({
-        "@type": "ImageObject",
-        url: absoluteUrl(shot.src),
-        width: shot.width,
-        height: shot.height,
-        caption: shot.caption,
-        description: shot.alt,
-      })),
     },
   ];
 }
@@ -346,7 +409,7 @@ export function birminghamPlaceNode() {
   return {
     "@type": "ProfessionalService",
     "@id": absoluteUrl(`${BIRMINGHAM_PATH}#local`),
-    name: `${SITE_NAME} — Birmingham`,
+    name: `${SITE_NAME}, Birmingham`,
     url: absoluteUrl(BIRMINGHAM_PATH),
     description: `Software consulting based in Birmingham, Alabama, meeting across the metro and working nationwide.`,
     provider: { "@id": orgId },

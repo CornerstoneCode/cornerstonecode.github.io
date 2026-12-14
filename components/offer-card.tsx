@@ -15,9 +15,9 @@ export function OfferDetail({
   const Title = heading;
   const link = action ?? offerQuoteAction(offer);
   return (
-    <article id={heading === "h2" ? offer.slug : undefined} className="scroll-mt-28 grid gap-8 border-t border-stone py-12 text-ink lg:grid-cols-12 lg:py-16">
+    <article id={heading === "h2" ? offer.slug : undefined} className="scroll-mt-28 grid gap-8 border-t border-line py-12 text-copy lg:grid-cols-12 lg:py-16">
       <div className="lg:col-span-4">
-        <p className="kicker text-body">{String(index + 1).padStart(2, "0")} · {offer.length}</p>
+        <p className="kicker kicker-quiet">{String(index + 1).padStart(2, "0")} · {offer.length}</p>
         <Title className="display mt-3 text-[clamp(2rem,3.5vw,3.25rem)]">{offer.name}</Title>
         {SHOW_PRICES ? <p className="mt-4 text-2xl font-medium tracking-tight">{formatFromPrice(offer.priceFrom)}</p> : null}
         <CtaLink href={link.href} className="mt-6">
@@ -29,7 +29,7 @@ export function OfferDetail({
         <p className="mt-8 text-sm font-semibold">What is included</p>
         <ul className="mt-3 grid gap-2 sm:grid-cols-2">
           {offer.included.map((item) => (
-            <li key={item} className="border-t border-stone pt-2 text-sm leading-relaxed">
+            <li key={item} className="border-t border-line pt-2 text-sm leading-relaxed">
               {item}
             </li>
           ))}
@@ -37,7 +37,7 @@ export function OfferDetail({
         <p className="mt-8 text-sm font-semibold">What you leave with</p>
         <ul className="mt-3 flex flex-wrap gap-2">
           {offer.leaveWith.map((item) => (
-            <li key={item} className="border border-stone px-3 py-2 text-sm">
+            <li key={item} className="border border-line bg-paper px-3 py-2 text-sm">
               {item}
             </li>
           ))}
@@ -51,8 +51,8 @@ export function OfferDetail({
 export function OfferSummary({ offer, index = 0 }: { offer: Offer; index?: number }) {
   const link = offerQuoteAction(offer);
   return (
-    <article className="grid items-baseline gap-3 border-b border-stone py-6 md:grid-cols-12 md:gap-6">
-      <p className="kicker text-body md:col-span-2">{String(index + 1).padStart(2, "0")} · {offer.length}</p>
+    <article className="grid items-baseline gap-3 border-b border-line py-6 md:grid-cols-12 md:gap-6">
+      <p className="kicker kicker-quiet md:col-span-2">{String(index + 1).padStart(2, "0")} · {offer.length}</p>
       <h3 className="text-xl font-medium tracking-tight md:col-span-3">{offer.name}</h3>
       <p className="text-sm leading-relaxed text-body md:col-span-5">
         {offer.summary}

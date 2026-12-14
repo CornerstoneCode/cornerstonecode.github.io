@@ -1,4 +1,5 @@
 import { FEE_CREDIT, SHOW_PRICES, formatUsd, lowestStartingFee } from "@/lib/offers";
+import { PRINCIPAL_NAME, PRINCIPAL_ROLE } from "@/lib/site";
 
 export type Faq = {
   question: string;
@@ -7,7 +8,7 @@ export type Faq = {
 
 const pricingAnswer = SHOW_PRICES
   ? `Starter offers are published, from ${formatUsd(lowestStartingFee())}. Each one is a fixed fee for a named scope and a named length. ${FEE_CREDIT} The build or integration after that is priced from the assessment, as a fixed scope.`
-  : `Rates are competitive and fair, often well below agency pricing. Each starter offer is a fixed scope. You get the quote after a free call, and it depends on the systems and the work. ${FEE_CREDIT}`;
+  : `Each starter offer is a fixed scope. You receive the quote after a call, and it depends on the systems and the work. ${FEE_CREDIT}`;
 
 export const homeFaqs: readonly Faq[] = [
   {
@@ -27,7 +28,7 @@ export const homeFaqs: readonly Faq[] = [
   {
     question: "Who does the work?",
     answer:
-      "Mike Gotfryd. He is the principal. The person who designs the system is the person who builds it. Work is not handed to a junior bench. If the project does not make sense, he says so, and you keep the scoping notes.",
+      `CornerstoneCode is led by ${PRINCIPAL_NAME}, ${PRINCIPAL_ROLE}. He leads every engagement and is accountable for it. If a project does not make sense, we say so, and you keep the scoping notes.`,
   },
   {
     question: "What is an MCP server?",
@@ -59,7 +60,7 @@ export const offerFaqs: readonly Faq[] = [
   },
   {
     question: "Who does the assessment?",
-    answer: "Mike Gotfryd. The call, the assessment, and the work that follows are the same person.",
+    answer: "CornerstoneCode is led by Mike Gotfryd, Founder & Principal. He leads the assessment and is accountable for the result.",
   },
   {
     question: "How do we start?",

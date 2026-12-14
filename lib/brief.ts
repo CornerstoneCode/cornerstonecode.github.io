@@ -45,8 +45,12 @@ function invalid(message: string): Assessed {
   return { ok: false, state: { status: "error", message } };
 }
 
+export function briefSubject(name: string): string {
+  return `30-minute call: ${name}`;
+}
+
 export function briefMailto(recipient: string, brief: Brief): string {
-  const subject = `30-minute call: ${brief.name}`;
+  const subject = briefSubject(brief.name);
   const body = [`Name: ${brief.name}`, `Email: ${brief.email}`, "", brief.need].join("\n");
   return `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }

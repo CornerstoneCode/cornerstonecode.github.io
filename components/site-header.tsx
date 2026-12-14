@@ -5,10 +5,12 @@ import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { BriefLink } from "@/components/brief-link";
 import { Wordmark } from "@/components/mark";
-import { HEYPOCKET_SYNC_PATH, isDarkHero, primaryNav } from "@/lib/site";
+import { isDarkHero, normalizePath, primaryNav } from "@/lib/site";
 
 function isCurrent(pathname: string, href: string) {
-  return pathname === href || pathname.startsWith(`${href}/`);
+  const current = normalizePath(pathname);
+  const target = normalizePath(href);
+  return current === target || current.startsWith(`${target}/`);
 }
 
 export function SiteHeader() {
@@ -50,12 +52,14 @@ export function SiteHeader() {
     };
   }, [mobileOpen]);
 
+  const onDark = solid || mobileOpen || darkHero;
   const bar =
     solid || mobileOpen
-      ? "bg-ink/95 text-bone border-bone/15"
+      ? "bg-raised/95 text-bone border-ink-line"
       : darkHero
         ? "bg-transparent text-bone border-transparent"
-        : "bg-bone/95 text-ink border-stone";
+        : "bg-bone/95 text-copy border-line";
+  const activeMark = onDark ? "decoration-amber" : "decoration-bronze";
 
   return (
     <header style={{ viewTransitionName: "site-header" }} className={`fixed inset-x-0 top-0 z-50 border-b backdrop-blur-md transition-colors duration-200 ${bar} ${solid || mobileOpen || darkHero ? "on-ink" : ""}`}>
@@ -71,7 +75,7 @@ export function SiteHeader() {
                 key={item.href}
                 href={item.href}
                 aria-current={current ? "page" : undefined}
-                className={`nav-link inline-flex min-h-11 items-center px-2.5 text-sm ${current ? "underline decoration-amber decoration-2 underline-offset-8" : ""}`}
+                className={`nav-link inline-flex min-h-11 items-center px-2.5 text-sm ${current ? `underline decoration-2 underline-offset-8 ${activeMark}` : ""}`}
               >
                 {item.label}
               </Link>
@@ -95,7 +99,8 @@ export function SiteHeader() {
         id={mobileId}
         aria-label="Mobile"
         hidden={!mobileOpen}
-        className="max-h-[calc(100svh-4.25rem)] min-h-[calc(100svh-4.25rem)] overflow-y-auto border-t border-bone/15 bg-ink text-bone lg:hidden"
+        tabIndex={mobileOpen ? 0 : undefined}
+        className="max-h-[calc(100svh-4.25rem)] overflow-y-auto border-t border-ink-line bg-raised text-bone lg:hidden"
       >
         <ul className="mx-auto flex w-full max-w-[1280px] flex-col px-5 py-4 sm:px-8">
           {primaryNav.map((item, index) => (
@@ -111,18 +116,13 @@ export function SiteHeader() {
             </li>
           ))}
           <li>
-            <Link href="/offers" className="flex min-h-12 items-center text-lg text-bone/80">
+            <Link href="/offers" className="flex min-h-12 items-center text-lg text-mist">
               Starter offers
             </Link>
           </li>
           <li>
-            <Link href="/birmingham-software-consulting" className="flex min-h-12 items-center text-lg text-bone/80">
+            <Link href="/birmingham-software-consulting" className="flex min-h-12 items-center text-lg text-mist">
               Birmingham
-            </Link>
-          </li>
-          <li>
-            <Link href={HEYPOCKET_SYNC_PATH} className="flex min-h-12 items-center text-lg text-bone/80">
-              HeyPocket Sync
             </Link>
           </li>
           <li className="py-3">

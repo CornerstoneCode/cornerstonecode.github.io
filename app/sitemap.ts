@@ -1,8 +1,8 @@
 import type { MetadataRoute } from "next";
 import { pillars } from "@/lib/services";
 import { pillarPath } from "@/lib/slugs";
-import { HEYPOCKET_SYNC_UPDATED } from "@/lib/open-source";
-import { absoluteUrl, BIRMINGHAM_PATH, CONTENT_UPDATED, HEYPOCKET_SYNC_PATH } from "@/lib/site";
+import { OPEN_SOURCE_UPDATED, openSourceProjects } from "@/lib/open-source";
+import { absoluteUrl, BIRMINGHAM_PATH, CONTENT_UPDATED, OPEN_SOURCE_PATH } from "@/lib/site";
 
 export const dynamic = "force-static";
 
@@ -16,11 +16,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: absoluteUrl(BIRMINGHAM_PATH), lastModified, changeFrequency: "yearly", priority: 0.7 },
     { url: absoluteUrl("/contact"), lastModified, changeFrequency: "yearly", priority: 0.7 },
     {
-      url: absoluteUrl(HEYPOCKET_SYNC_PATH),
-      lastModified: HEYPOCKET_SYNC_UPDATED,
+      url: absoluteUrl(OPEN_SOURCE_PATH),
+      lastModified: OPEN_SOURCE_UPDATED,
       changeFrequency: "monthly",
-      priority: 0.6,
+      priority: 0.7,
     },
+    ...openSourceProjects.map((project) => ({
+      url: absoluteUrl(project.path),
+      lastModified: project.updated,
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    })),
     { url: absoluteUrl("/llms.txt"), lastModified, changeFrequency: "monthly", priority: 0.3 },
   ];
 

@@ -1,13 +1,11 @@
-import Image from "next/image";
 import { Breadcrumb } from "@/components/breadcrumb";
 import { BriefForm } from "@/components/brief-form";
 import { ObfuscatedEmail } from "@/components/obfuscated-email";
 import { Container } from "@/components/container";
 import { JsonLd } from "@/components/json-ld";
 import { pageJsonLd } from "@/lib/json-ld";
-import { cornerstoneStill } from "@/lib/media";
 import { pageMetadata } from "@/lib/metadata";
-import { LOCATION, PRINCIPAL_NAME } from "@/lib/site";
+import { GITHUB_URL, LINKEDIN_URL, LOCATION, PRINCIPAL_NAME, PRINCIPAL_ROLE } from "@/lib/site";
 
 const crumbs = [
   { name: "Home", path: "/" },
@@ -17,47 +15,68 @@ const crumbs = [
 export const metadata = pageMetadata({
   title: "Book a 30-minute call",
   description:
-    "Book a 30-minute call with Mike Gotfryd at CornerstoneCode in Birmingham, Alabama. Clients nationwide and remote.",
+    "Tell us what you're working on. If we're not the right fit, we'll say so and point you somewhere better. CornerstoneCode, Birmingham, Alabama.",
   path: "/contact",
 });
+
+const profiles = [
+  { href: LINKEDIN_URL, label: "LinkedIn" },
+  { href: GITHUB_URL, label: "GitHub" },
+] as const;
 
 export default function ContactPage() {
   return (
     <>
-      <JsonLd data={pageJsonLd({ crumbs })} />
-      <section className="on-ink relative flex min-h-[52svh] items-end text-bone">
-        <Image src={cornerstoneStill.src} alt={cornerstoneStill.alt} fill priority sizes="100vw" className="object-cover" />
-        <div className="absolute inset-0 bg-ink/55" />
-        <Container className="relative pb-12 pt-32">
-          <Breadcrumb items={crumbs} tone="light" />
-          <p className="kicker mt-8 text-bone/70">Contact</p>
-          <h1 className="display mt-4 max-w-3xl text-[clamp(2.8rem,6vw,5rem)]">Book a 30-minute call</h1>
+      <JsonLd data={pageJsonLd({ crumbs, firm: true })} />
+      <section className="on-ink bg-ink text-bone">
+        <Container className="grid gap-12 pb-16 pt-32 lg:grid-cols-12 lg:items-end lg:pb-24 lg:pt-40">
+          <div className="lg:col-span-7">
+            <Breadcrumb items={crumbs} tone="light" />
+            <p className="kicker mt-10">Contact</p>
+            <h1 className="display mt-6 max-w-3xl text-[clamp(2.7rem,6vw,5.25rem)] text-balance">Book a 30-minute call</h1>
+            <p className="mt-8 max-w-xl text-xl leading-relaxed text-pretty text-mist">
+              Tell us what you&apos;re working on. If we&apos;re not the right fit, we&apos;ll say so and point you somewhere better.
+            </p>
+          </div>
+          <div className="lg:col-span-4 lg:col-start-9">
+            <p className="display text-[clamp(2.2rem,3vw,3rem)]">{PRINCIPAL_NAME}</p>
+            <p className="mt-3 text-lg text-mist">{PRINCIPAL_ROLE}</p>
+            <ul className="mt-6 flex flex-wrap gap-x-6">
+              {profiles.map((profile) => (
+                <li key={profile.label}>
+                  <a
+                    href={profile.href}
+                    className="inline-flex min-h-11 items-center text-sm font-semibold underline decoration-ash underline-offset-4 hover:decoration-amber"
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >
+                    {profile.label}
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </Container>
       </section>
       <section className="bg-bone">
-        <Container className="grid grid-cols-12 gap-x-6 gap-y-12 py-16 lg:py-24">
-          <div className="col-span-12 lg:col-span-5">
-            <p className="max-w-md text-lg leading-relaxed text-body">
-              Thirty minutes with {PRINCIPAL_NAME}. Bring the systems, the application, or the decision. If it is not a fit, you will hear that.
-            </p>
-            <dl className="mt-10 border-t border-stone">
-              <div className="border-b border-stone py-4">
-                <dt className="kicker text-body">Email</dt>
+        <Container className="grid grid-cols-12 gap-x-6 gap-y-12 py-10 lg:py-14">
+          <div className="col-span-12 lg:col-span-4">
+            <h2 className="sr-only">How to reach us</h2>
+            <dl className="border-t border-line">
+              <div className="border-b border-line py-4">
+                <dt className="kicker kicker-quiet">Email</dt>
                 <dd className="mt-2">
-                  <ObfuscatedEmail className="text-ink underline underline-offset-4" />
+                  <ObfuscatedEmail className="text-copy underline decoration-line underline-offset-4 hover:decoration-bronze" />
                 </dd>
               </div>
-              <div className="border-b border-stone py-4">
-                <dt className="kicker text-body">Principal</dt>
-                <dd className="mt-2 text-ink">{PRINCIPAL_NAME}</dd>
-              </div>
-              <div className="border-b border-stone py-4">
-                <dt className="kicker text-body">Based in</dt>
-                <dd className="mt-2 text-ink">{LOCATION}</dd>
+              <div className="border-b border-line py-4">
+                <dt className="kicker kicker-quiet">Based in</dt>
+                <dd className="mt-2 text-copy">{LOCATION}</dd>
               </div>
             </dl>
           </div>
-          <div className="col-span-12 lg:col-span-6 lg:col-start-7">
+          <div className="col-span-12 lg:col-span-7 lg:col-start-6">
             <h2 className="sr-only">Request the call</h2>
             <BriefForm />
           </div>

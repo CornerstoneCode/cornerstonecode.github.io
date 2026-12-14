@@ -26,7 +26,7 @@ const jetbrains = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${SITE_NAME} — Software consultancy`,
+    default: `${SITE_NAME}: Software consultancy`,
     template: `%s · ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,
@@ -34,10 +34,24 @@ export const metadata: Metadata = {
   authors: [{ name: PRINCIPAL_NAME, url: SITE_URL }],
   creator: PRINCIPAL_NAME,
   robots: { index: true, follow: true },
+  openGraph: {
+    images: [
+      {
+        url: "/og.png",
+        width: 1200,
+        height: 630,
+        alt: "CornerstoneCode: we build, connect, and modernize the software your business runs on. Birmingham, Alabama.",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: ["/og.png"],
+  },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#14110f",
+  themeColor: "#110f0d",
   colorScheme: "light",
 };
 
@@ -48,7 +62,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${inter.variable} ${jetbrains.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col bg-bone font-sans text-ink">
+      <body className="flex min-h-full flex-col bg-bone font-sans text-copy">
         <SkipLink />
         <SiteHeader />
         <main id="main" tabIndex={-1} className="flex-1">
