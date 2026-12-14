@@ -168,21 +168,10 @@ export function breadcrumbNode(crumbs: readonly Crumb[]) {
   };
 }
 
-export function homeJsonLd(faqs: readonly Faq[], offers: readonly Offer[]) {
+export function homeJsonLd() {
   return {
     "@context": "https://schema.org",
-    "@graph": [
-      organizationNode(),
-      professionalServiceNode(),
-      personNode(),
-      faqPageNode(faqs, absoluteUrl("/#faq")),
-      {
-        "@type": "OfferCatalog",
-        "@id": absoluteUrl("/offers#catalog"),
-        name: "Starter offers",
-        itemListElement: offers.map((offer) => offerNode(offer)),
-      },
-    ],
+    "@graph": [organizationNode(), professionalServiceNode(), personNode()],
   };
 }
 
@@ -207,6 +196,16 @@ export function pageJsonLd({
     graph.push(organizationNode(), personNode());
   }
 
+  if (!pillar && offers && offers.length > 0) {
+    graph.push({
+      "@type": "OfferCatalog",
+      "@id": absoluteUrl("/offers#catalog"),
+      name: "Starter offers",
+      url: absoluteUrl("/offers"),
+      itemListElement: offers.map((offer) => offerNode(offer)),
+    });
+  }
+
   if (pillar) {
     const url = absoluteUrl(pillarPath(pillar.slug));
     const service: Record<string, unknown> = {
@@ -223,14 +222,6 @@ export function pageJsonLd({
       service.offers = offers.map((offer) => offerNode(offer));
     }
     graph.push(organizationNode(), personNode(), service);
-  } else if (offers && offers.length > 0) {
-    graph.push({
-      "@type": "OfferCatalog",
-      "@id": absoluteUrl("/offers#catalog"),
-      name: "Starter offers",
-      url: absoluteUrl("/offers"),
-      itemListElement: offers.map((offer) => offerNode(offer)),
-    });
   }
 
   if (faqs && faqs.length > 0) {

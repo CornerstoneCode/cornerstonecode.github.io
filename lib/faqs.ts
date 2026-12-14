@@ -10,12 +10,7 @@ const pricingAnswer = SHOW_PRICES
   ? `Starter offers are published, from ${formatUsd(lowestStartingFee())}. Each one is a fixed fee for a named scope and a named length. ${FEE_CREDIT} The build or integration after that is priced from the assessment, as a fixed scope.`
   : `Each starter offer is a fixed scope. You receive the quote after a call, and it depends on the systems and the work. ${FEE_CREDIT}`;
 
-export const homeFaqs: readonly Faq[] = [
-  {
-    question: "Where is CornerstoneCode based, and do you work remotely?",
-    answer:
-      "CornerstoneCode is based in Birmingham, Alabama. We meet across the metro, including Hoover, Vestavia Hills, Homewood, Mountain Brook, Trussville, and Pelham, and we work with teams in Tuscaloosa and Huntsville. Clients elsewhere are remote. Location does not decide whether an engagement is a fit.",
-  },
+export const serviceFaqs: readonly Faq[] = [
   {
     question: "What software services do you offer?",
     answer:
@@ -26,6 +21,19 @@ export const homeFaqs: readonly Faq[] = [
     answer: pricingAnswer,
   },
   {
+    question: "Can the work continue after the first release?",
+    answer:
+      "Yes. Run is a monthly retainer: hosting and maintenance for an application, or managed care for an integration. A fractional CTO retainer, one or two days a week and month to month, can run beside that or on its own.",
+  },
+];
+
+export const contactFaqs: readonly Faq[] = [
+  {
+    question: "Where is CornerstoneCode based, and do you work remotely?",
+    answer:
+      "CornerstoneCode is based in Birmingham, Alabama. We meet across the metro, including Hoover, Vestavia Hills, Homewood, Mountain Brook, Trussville, and Pelham, and we work with teams in Tuscaloosa and Huntsville. Clients elsewhere are remote. Location does not decide whether an engagement is a fit.",
+  },
+  {
     question: "Who does the work?",
     answer:
       `CornerstoneCode is led by ${PRINCIPAL_NAME}, ${PRINCIPAL_ROLE}. He leads every engagement and is accountable for it. If a project does not make sense, we say so, and you keep the scoping notes.`,
@@ -34,11 +42,6 @@ export const homeFaqs: readonly Faq[] = [
     question: "What is an MCP server?",
     answer:
       "MCP (Model Context Protocol) is a bounded connection between an AI agent and a system you already run. It names what the agent may read, what it may change, and what it must leave alone. We build that server when an agent needs a live system. The integration underneath it is Connect.",
-  },
-  {
-    question: "Can the work continue after the first release?",
-    answer:
-      "Yes. Run is a monthly retainer: hosting and maintenance for an application, or managed care for an integration. A fractional CTO retainer, one or two days a week and month to month, can run beside that or on its own.",
   },
 ];
 

@@ -1,22 +1,15 @@
-import Image from "next/image";
 import Link from "next/link";
-import { BriefForm } from "@/components/brief-form";
+import Image from "next/image";
 import { ObfuscatedEmail } from "@/components/obfuscated-email";
 import { BriefLink, TextLink } from "@/components/brief-link";
 import { Container } from "@/components/container";
-import { EngagementPath } from "@/components/engagement-path";
-import { FaqList } from "@/components/faq-list";
 import { JsonLd } from "@/components/json-ld";
 import { MediaLoop } from "@/components/media-loop";
-import { OfferSummary } from "@/components/offer-card";
-import { PracticeValue } from "@/components/practice-value";
-import { SmallBusinessTeaser } from "@/components/small-business";
+import { PlumbLine } from "@/components/plumb-line";
 import { SoftName } from "@/components/soft-name";
-import { homeFaqs } from "@/lib/faqs";
 import { homeJsonLd } from "@/lib/json-ld";
-import { clips, cornerstoneStill } from "@/lib/media";
+import { clips } from "@/lib/media";
 import { pageMetadata } from "@/lib/metadata";
-import { offers } from "@/lib/offers";
 import { openSourceProjects } from "@/lib/open-source";
 import {
   HERO_HEADLINE,
@@ -26,59 +19,92 @@ import {
   OPEN_SOURCE_PATH,
   PRINCIPAL_NAME,
   PRINCIPAL_ROLE,
+  SESSIONIZE_URL,
   SITE_DESCRIPTION,
 } from "@/lib/site";
 
-const authority = [
-  "14+ Years Enterprise Leadership",
-  "30+ SaaS & ERP Integrations",
-  "Production Multi-Agent AI & MCP",
-  "Microsoft Azure, .NET & Open Source",
+const proof = [
+  ["Conference speaker", "AI agents, MCP, .NET"],
+  ["Three MIT-licensed", "open-source projects"],
+  [".NET Foundation", "member"],
+  ["Strategic AI advisory", "board member"],
 ] as const;
 
-const practices = [
+const ways = [
   {
     code: "01",
-    name: "Build",
-    href: "/build",
-    title: "Custom software",
-    points: ["Internal tools and portals", "Web, desktop, and mobile applications", "The APIs behind them"],
+    title: "Build",
+    body: "Internal tools, portals, and applications, with the APIs behind them. AI assistants and agents, with limits and a person approving what matters.",
+    links: [
+      { href: "/build", label: "Custom software" },
+      { href: "/ai", label: "Production AI" },
+    ],
   },
   {
     code: "02",
-    name: "Connect",
-    href: "/connect",
-    title: "System integration",
-    points: ["SaaS, ERP, and custom systems", "Data sync and workflow automation", "A person on steps that stay manual"],
+    title: "Connect and modernize",
+    body: "SaaS, ERP, and custom systems that share one record. Aging applications moved forward without stopping the business.",
+    links: [
+      { href: "/connect", label: "System integration" },
+      { href: "/modernize", label: "Legacy modernization" },
+    ],
   },
   {
     code: "03",
-    name: "Modernize",
-    href: "/modernize",
-    title: "Legacy application modernization",
-    points: ["Aging desktop and web applications", "Databases, reports, and old servers", "A path that keeps the business running"],
-  },
-  {
-    code: "04",
-    name: "Lead",
-    href: "/lead",
-    title: "Fractional CTO",
-    points: ["One or two days a week", "Architecture reviews and roadmaps", "Standards for AI coding agents"],
-  },
-  {
-    code: "05",
-    name: "AI",
-    href: "/ai",
-    title: "Production AI",
-    points: ["Assistants on your own documents", "Agents with limits and human approval", "A plan when a build is not first"],
+    title: "Lead",
+    body: "Fractional CTO, architecture reviews, roadmaps, and standards for teams that write code with AI agents.",
+    links: [{ href: "/lead", label: "Fractional CTO" }],
   },
 ] as const;
 
-const projectTags: Record<string, string> = {
-  "/open-source/heypocket-sync": "TypeScript / Obsidian",
-  "/open-source/efcore-sqlite-concurrency": "C# / .NET / NuGet",
-  "/open-source/deployslim": "Python / GitHub Action",
+const projectLines: Record<string, { kicker: string; line: string }> = {
+  "/open-source/heypocket-sync": {
+    kicker: "Obsidian community plugin · TypeScript · MIT",
+    line: "Voice recorder summaries and transcripts as local Markdown notes.",
+  },
+  "/open-source/efcore-sqlite-concurrency": {
+    kicker: "NuGet package · C# / .NET · MIT",
+    line: "A SQLite write queue and retry for Entity Framework Core.",
+  },
+  "/open-source/deployslim": {
+    kicker: "GitHub Action · Python · MIT",
+    line: "Pre-compresses static web assets with Brotli and Gzip.",
+  },
 };
+
+const sessions = [
+  "Building Practical AI Apps and Agents with Microsoft Foundry and .NET",
+  "Building Agentic Workflows with Claude Code: Subagents, Skills, and Real Team Habits",
+  "Zero Trust Identity for AI Agents with Entra ID, OIDC, and RBAC",
+  "Scaling an Agentic SDLC Without Flooding Code Review",
+  "Optimizing Entity Framework Core: Faster Queries, Better Performance",
+  "Building a Model Agnostic Multi Agent Gateway with MCP and A2A",
+] as const;
+
+const steps = [
+  {
+    title: "Free 30-minute call",
+    detail: "Bring the systems, the application, or the decision. If we are not the right fit, you hear that on the call.",
+  },
+  {
+    title: "Fixed-fee assessment",
+    detail: "A named first step with a written outcome. The fee is credited if you continue within 60 days.",
+  },
+  {
+    title: "Fixed-scope build",
+    detail: "You approve the scope and the price before that work starts.",
+  },
+  {
+    title: "Run",
+    detail: "A monthly retainer for hosting and maintenance, or for a managed integration.",
+  },
+] as const;
+
+const founderPoints = [
+  "Mike leads every engagement and is accountable for it.",
+  "The person who designs the system is the person who builds it.",
+  "If the work does not make sense, we say so, and you keep the scoping notes.",
+] as const;
 
 export const metadata = pageMetadata({
   title: HERO_SUBHEAD,
@@ -90,9 +116,10 @@ export const metadata = pageMetadata({
 export default function HomePage() {
   return (
     <>
-      <JsonLd data={homeJsonLd(homeFaqs, offers)} />
+      <JsonLd data={homeJsonLd()} />
+      <PlumbLine />
 
-      <section className="on-ink relative h-svh min-h-[640px] overflow-x-clip text-bone" aria-labelledby="hero-heading">
+      <section id="hero" className="on-ink relative h-svh min-h-[640px] overflow-x-clip text-bone" aria-labelledby="hero-heading">
         <MediaLoop clip={clips.hero} priority />
         <div className="pointer-events-none absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-ink/80 to-transparent" />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink via-ink/45 to-transparent" />
@@ -109,189 +136,183 @@ export default function HomePage() {
             <div className="min-w-0 w-full lg:col-span-4 lg:col-start-9 lg:max-w-sm lg:pb-1">
               <p className="rise rise-late max-w-full text-base leading-relaxed text-pretty text-mist">{HERO_SUBLINE}</p>
               <p className="kicker kicker-quiet mt-4 max-w-full text-pretty">{LOCATION} · Nationwide and remote</p>
-              <BriefLink className="mt-6" />
+              <BriefLink className="mt-6" label="Start a conversation" />
+              <div className="mt-3">
+                <TextLink href={OPEN_SOURCE_PATH} tone="light">
+                  See open source
+                </TextLink>
+              </div>
             </div>
           </Container>
         </div>
       </section>
 
-      <section aria-label="Practice record" className="on-ink border-y border-ink-line bg-raised text-bone">
-        <Container className="grid grid-cols-2 lg:grid-cols-4">
-          {authority.map((item, index) => (
-            <p
-              key={item}
-              className={`px-4 py-4 text-sm font-medium leading-snug text-bone sm:px-5 ${index === 0 ? "" : "lg:border-l lg:border-ink-line"} ${index > 1 ? "border-t border-ink-line lg:border-t-0" : ""} ${index % 2 === 1 ? "border-l border-ink-line" : ""}`}
+      <section id="proof" aria-label="Proof" className="on-ink border-y border-ink-line bg-raised text-bone">
+        <Container className="grid grid-cols-2 py-5 lg:grid-cols-4">
+          {proof.map(([title, detail], index) => (
+            <div
+              key={title}
+              className={`px-4 py-3 sm:px-5 ${index % 2 === 1 ? "border-l border-ink-line" : ""} ${index > 1 ? "border-t border-ink-line lg:border-t-0" : ""} ${index > 0 ? "lg:border-l lg:border-ink-line" : ""}`}
             >
-              {item}
-            </p>
+              <p className="text-base font-medium leading-snug text-bone">{title}</p>
+              <p className="mt-1 text-sm leading-snug text-mist">{detail}</p>
+            </div>
           ))}
         </Container>
       </section>
 
-      <section aria-labelledby="pillars-heading" className="bg-bone">
-        <Container className="py-10 lg:py-14">
-          <p className="kicker">Services</p>
-          <h2 id="pillars-heading" className="display mt-3 max-w-3xl text-[clamp(2.1rem,4vw,3.5rem)] text-balance">
-            Build, connect, modernize, and lead
+      <section id="ways" aria-labelledby="ways-heading" className="bg-bone">
+        <Container className="py-12 lg:py-20">
+          <p className="kicker">What we do</p>
+          <h2 id="ways-heading" className="display mt-4 max-w-4xl text-[clamp(2.5rem,5.5vw,5rem)] text-balance">
+            Three ways we work with you.
           </h2>
-          <ul className="mt-8 grid gap-3 md:grid-cols-2 xl:grid-cols-6">
-            {practices.map((practice) => (
-              <li
-                key={practice.href}
-                className={
-                  practice.code === "01" || practice.code === "02"
-                    ? "xl:col-span-3"
-                    : practice.code === "05"
-                      ? "md:col-span-2 xl:col-span-2"
-                      : "xl:col-span-2"
-                }
-              >
-                <Link
-                  href={practice.href}
-                  className="card-rule group flex h-full flex-col border border-line bg-paper p-5 transition-colors hover:border-bronze"
-                >
-                  <p className="kicker">{practice.code}</p>
-                  <h3 className="mt-3 text-xl font-medium tracking-tight group-hover:text-bronze">{practice.title}</h3>
-                  <p className="mt-1 text-sm text-muted">{practice.name}</p>
-                  <ul className="mt-4 space-y-2">
-                    {practice.points.map((point) => (
-                      <li key={point} className="border-t border-line pt-2 text-sm leading-snug text-body">
-                        {point}
-                      </li>
-                    ))}
-                  </ul>
-                </Link>
+          <ol className="mt-12 grid gap-12 lg:grid-cols-3 lg:gap-10">
+            {ways.map((way) => (
+              <li key={way.code} className="border-t-2 border-bronze pt-6">
+                <p className="display text-[clamp(4.5rem,10vw,9rem)] leading-none text-bronze/35" aria-hidden="true">
+                  {way.code}
+                </p>
+                <h3 className="mt-2 text-[clamp(1.5rem,2vw,2rem)] font-medium tracking-tight">{way.title}</h3>
+                <p className="mt-4 max-w-[36ch] text-base leading-relaxed text-pretty text-body">{way.body}</p>
+                <ul className="mt-5 space-y-1">
+                  {way.links.map((item) => (
+                    <li key={item.href}>
+                      <TextLink href={item.href}>{item.label}</TextLink>
+                    </li>
+                  ))}
+                </ul>
               </li>
             ))}
-          </ul>
+          </ol>
         </Container>
       </section>
 
-      <section className="border-t border-line bg-stone" aria-labelledby="open-source-heading">
-        <Container className="py-10 lg:py-14">
-          <p className="kicker">Open source</p>
-          <h2 id="open-source-heading" className="display mt-3 max-w-3xl text-[clamp(2.1rem,4vw,3.5rem)] text-balance">
-            Tools we maintain in the open.
+      <section id="inspect" aria-labelledby="inspect-heading" className="on-ink bg-ink text-bone">
+        <Container className="py-16 lg:py-24">
+          <p className="kicker">Proof</p>
+          <h2 id="inspect-heading" className="display mt-4 max-w-5xl text-[clamp(2.5rem,5.5vw,6rem)] text-balance">
+            We publish what we build and teach what we know.
           </h2>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-pretty text-body">
-            Consulting is one sector of CornerstoneCode. The other is MIT-licensed developer tools, libraries, and plugins we build and maintain in public.
+          <div className="mt-14 grid gap-14 lg:grid-cols-12 lg:gap-10">
+            <ol className="border-t border-ink-line lg:col-span-7">
+              {openSourceProjects.map((project) => {
+                const meta = projectLines[project.path];
+                return (
+                  <li key={project.path} className="border-b border-ink-line py-6">
+                    <h3 className="text-[clamp(1.75rem,3vw,2.75rem)] font-medium leading-[1.05] tracking-tight text-balance break-words">
+                      <Link href={project.path} className="underline decoration-transparent underline-offset-8 hover:decoration-amber">
+                        <SoftName name={project.name} />
+                      </Link>
+                    </h3>
+                    <p className="kicker mt-3">{meta?.kicker}</p>
+                    <p className="mt-2 max-w-[48ch] text-base leading-relaxed text-mist">{meta?.line}</p>
+                  </li>
+                );
+              })}
+            </ol>
+            <div className="lg:col-span-5">
+              <p className="kicker">Speaking</p>
+              <ol className="mt-4 border-t border-ink-line">
+                {sessions.map((title, index) => (
+                  <li key={title} className="border-b border-ink-line py-3">
+                    <a
+                      href={SESSIONIZE_URL}
+                      className="grid grid-cols-[2.5rem_1fr] gap-2 text-base leading-snug text-bone underline decoration-transparent underline-offset-4 hover:decoration-amber"
+                      rel="noopener noreferrer"
+                      target="_blank"
+                    >
+                      <span className="kicker pt-1" aria-hidden="true">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <span>
+                        {title}
+                        <span className="sr-only"> (opens in a new tab)</span>
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+          <p className="mt-10 border-t border-ink-line pt-6 text-sm leading-relaxed text-mist">
+            UAB Computer Science alumnus. .NET Foundation member. Strategic AI advisory board member. NuGet package author.
+            Obsidian community plugin developer.
           </p>
-          <ul className="mt-8 grid gap-3 lg:grid-cols-3">
-            {openSourceProjects.map((project) => (
-              <li key={project.path}>
-                <Link
-                  href={project.path}
-                  className="card-rule group flex h-full flex-col border border-line bg-paper p-5 transition-colors hover:border-bronze"
-                >
-                  <div className="flex flex-wrap items-center gap-2">
-                    <p className="text-xs font-semibold tracking-wide text-bronze">{projectTags[project.path]}</p>
-                    <p className="border border-line px-2 py-1 text-[11px] font-medium uppercase tracking-[0.14em] text-muted">
-                      MIT License
-                    </p>
-                  </div>
-                  <h3 className="mt-4 text-xl font-medium tracking-tight text-balance break-words group-hover:text-bronze">
-                    <SoftName name={project.name} />
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-body">{project.summary}</p>
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <div className="mt-6">
-            <TextLink href={OPEN_SOURCE_PATH}>See open source</TextLink>
+        </Container>
+      </section>
+
+      <section id="founder" aria-labelledby="founder-heading" className="bg-stone">
+        <Container className="grid items-center gap-10 py-12 lg:grid-cols-12 lg:gap-14 lg:py-20">
+          <div className="lg:col-span-5">
+            <Image
+              src="/images/mike-gotfryd.webp"
+              alt="Mike Gotfryd, Founder and Principal of CornerstoneCode."
+              width={800}
+              height={800}
+              sizes="(min-width: 1024px) 42vw, 100vw"
+              className="aspect-square h-auto w-full border border-line object-cover object-top"
+            />
+          </div>
+          <div className="lg:col-span-7">
+            <p className="kicker">Who leads</p>
+            <h2 id="founder-heading" className="display mt-4 text-[clamp(2.5rem,5.5vw,5rem)] text-balance">
+              Led by {PRINCIPAL_NAME}
+            </h2>
+            <p className="mt-3 text-lg text-bronze">{PRINCIPAL_ROLE}</p>
+            <ul className="mt-8 max-w-xl space-y-4">
+              {founderPoints.map((point) => (
+                <li key={point} className="border-l-2 border-bronze pl-4 text-base leading-relaxed text-pretty text-copy">
+                  {point}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-6">
+              <TextLink href="/about">About</TextLink>
+            </div>
           </div>
         </Container>
       </section>
 
-      <SmallBusinessTeaser />
-
-      <section aria-labelledby="offers-heading" className="border-t border-line bg-bone">
-        <Container className="py-10 lg:py-14">
-          <p className="kicker">First steps</p>
-          <h2 id="offers-heading" className="display mt-4 max-w-3xl text-[clamp(2.4rem,5vw,4.5rem)]">
-            Named first steps
+      <section id="how-we-work" aria-labelledby="work-heading" className="on-ink scroll-mt-24 bg-ink-card text-bone">
+        <Container className="py-12 lg:py-20">
+          <p className="kicker">How we work</p>
+          <h2 id="work-heading" className="display mt-4 max-w-4xl text-[clamp(2.5rem,5.5vw,5rem)] text-balance">
+            From first call to a running system.
           </h2>
-          <p className="mt-5 max-w-xl text-lg leading-relaxed text-body">
-            Six named scopes. Each has a length and a written outcome. The quote depends on the systems and the work. If you continue within 60 days, that fee is credited toward the next phase.
-          </p>
-          <ol className="mt-12 border-t border-line">
-            {offers.map((offer, index) => (
-              <li key={offer.slug}>
-                <OfferSummary offer={offer} index={index} />
+          <ol className="relative mt-12 grid gap-8 lg:grid-cols-4">
+            <li aria-hidden="true" className="pointer-events-none absolute left-[6%] right-[6%] top-3 hidden h-0.5 bg-amber lg:block" />
+            {steps.map((step, index) => (
+              <li key={step.title} className="relative">
+                <span className="relative z-10 block size-2.5 rounded-full bg-amber" aria-hidden="true" />
+                <p className="kicker mt-4">{String(index + 1).padStart(2, "0")}</p>
+                <h3 className="mt-2 text-lg font-medium tracking-tight">{step.title}</h3>
+                <p className="mt-2 text-base leading-relaxed text-mist">{step.detail}</p>
               </li>
             ))}
           </ol>
           <div className="mt-8">
-            <TextLink href="/offers">All starter offers</TextLink>
+            <TextLink href="/services#first-steps" tone="light">
+              See the named first steps
+            </TextLink>
           </div>
         </Container>
       </section>
 
-      <EngagementPath />
-
-      <section aria-labelledby="senior-heading" className="on-ink relative overflow-x-clip border-t border-amber-seam bg-ink text-bone">
-        <Image src={cornerstoneStill.src} alt="" fill sizes="100vw" className="parallax object-cover opacity-30" />
-        <div className="absolute inset-0 bg-ink/86" />
-        <div aria-hidden="true" className="ink-grid pointer-events-none absolute inset-0" />
-        <div aria-hidden="true" className="bronze-wash pointer-events-none absolute inset-0" />
-        <Container className="relative py-10 lg:py-14">
-          <p className="kicker">Practice</p>
-          <h2 id="senior-heading" className="display mt-4 max-w-3xl text-[clamp(2.4rem,5vw,4.5rem)]">
-            Why a senior-led practice
+      <section id="close" aria-labelledby="close-heading" className="bg-bone">
+        <Container className="py-12 lg:py-20">
+          <h2 id="close-heading" className="display max-w-4xl text-[clamp(2.5rem,5.5vw,5rem)] text-balance">
+            If you are weighing a project, we are glad to talk it through.
           </h2>
-          <ul className="mt-10 max-w-3xl border-t border-ink-line">
-            <li className="border-b border-ink-line py-4 text-lg leading-relaxed text-mist">
-              CornerstoneCode is led by {PRINCIPAL_NAME}, {PRINCIPAL_ROLE}. He leads every engagement and is accountable for it.
-            </li>
-            <li className="border-b border-ink-line py-4 text-lg leading-relaxed text-mist">
-              The person who designs the system is the person who builds it.
-            </li>
-            <li className="border-b border-ink-line py-4 text-lg leading-relaxed text-mist">
-              Every engagement starts with a small, fixed first step, so you can see how we work before a larger scope.
-            </li>
-            <li className="border-b border-ink-line py-4 text-lg leading-relaxed text-mist">
-              If the work does not make sense, we say so, and you keep the scoping notes.
-            </li>
-          </ul>
+          <p className="mt-5 max-w-[62ch] text-[clamp(1.125rem,1.4vw,1.375rem)] leading-relaxed text-pretty text-body">
+            Tell us what you are working on. If we are not the right fit, we will say so.
+          </p>
           <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
-            <BriefLink />
-            <TextLink href="/about" tone="light">About</TextLink>
-          </div>
-        </Container>
-      </section>
-
-      <PracticeValue />
-
-      <section aria-labelledby="faq-heading" className="bg-bone">
-        <Container className="grid grid-cols-12 gap-x-6 gap-y-8 py-10 lg:py-14">
-          <div className="col-span-12 lg:col-span-4">
-            <p className="kicker">Questions</p>
-            <h2 id="faq-heading" className="display mt-4 text-[clamp(2.2rem,4vw,3.5rem)]">
-              Frequently asked questions
-            </h2>
-          </div>
-          <div className="col-span-12 lg:col-span-8">
-            <FaqList items={homeFaqs} />
-          </div>
-        </Container>
-      </section>
-
-      <section aria-labelledby="brief-heading" className="on-ink relative overflow-hidden border-t border-amber-seam bg-ink text-bone">
-        <div aria-hidden="true" className="ink-grid pointer-events-none absolute inset-0" />
-        <div aria-hidden="true" className="bronze-wash pointer-events-none absolute inset-0" />
-        <Container className="relative grid grid-cols-12 gap-x-6 gap-y-8 py-12 lg:py-16">
-          <div className="col-span-12 lg:col-span-4">
-            <p className="kicker">Contact</p>
-            <h2 id="brief-heading" className="display mt-4 text-[clamp(2.4rem,5vw,4.5rem)] text-balance">
-              If you&apos;re weighing a project, we&apos;re glad to talk it through.
-            </h2>
-            <p className="mt-5 text-lg leading-relaxed text-pretty text-mist">
-              Tell us what you are working on. If we are not the right fit, we will say so. Or write directly to{" "}
-              <ObfuscatedEmail className="font-semibold text-bone underline decoration-ash underline-offset-4 hover:decoration-amber" />.
+            <BriefLink tone="bronze" label="Start a conversation" />
+            <p className="text-base text-body">
+              or write to{" "}
+              <ObfuscatedEmail className="font-semibold text-copy underline decoration-line underline-offset-4 hover:text-bronze hover:decoration-bronze" />
             </p>
-          </div>
-          <div className="col-span-12 lg:col-span-7 lg:col-start-6">
-            <BriefForm tone="ink" />
           </div>
         </Container>
       </section>

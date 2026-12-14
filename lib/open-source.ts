@@ -36,7 +36,7 @@ export const EFCORE_NUGET_URL = "https://www.nuget.org/packages/EntityFrameworkC
 export const DEPLOYSLIM_TITLE = "DeploySlim";
 
 export const DEPLOYSLIM_DESCRIPTION =
-  "DeploySlim is a free, MIT-licensed GitHub Action from CornerstoneCode. It pre-compresses static web assets, including HTML, CSS, JavaScript, SVG, JSON, XML, and WASM, with Brotli and Gzip on Linux and Windows build agents so pages load faster and use less bandwidth.";
+  "DeploySlim is a free, MIT-licensed composite GitHub Action from CornerstoneCode. A Python script in the action pre-compresses static web assets, including HTML, CSS, JavaScript, SVG, JSON, XML, and WASM, with Brotli and Gzip on Linux and Windows GitHub Actions runners. The original files stay in place, and the compressed copies sit beside them.";
 
 export const DEPLOYSLIM_REPO_URL = "https://github.com/CornerstoneCode/DeploySlim";
 
@@ -244,7 +244,7 @@ export const deployslimProject: OpenSourceProject = {
   path: DEPLOYSLIM_PATH,
   stack: "Python / GitHub Action",
   summary:
-    "Pre-compresses static web assets with Brotli and Gzip on Linux and Windows build agents, so pages load faster and use less bandwidth.",
+    "A GitHub Action whose Python script pre-compresses static web assets with Brotli and Gzip on Linux and Windows runners.",
   description: DEPLOYSLIM_DESCRIPTION,
   updated: OPEN_SOURCE_UPDATED,
   language: "Python",

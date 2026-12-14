@@ -2,7 +2,9 @@ import { Breadcrumb } from "@/components/breadcrumb";
 import { BriefForm } from "@/components/brief-form";
 import { ObfuscatedEmail } from "@/components/obfuscated-email";
 import { Container } from "@/components/container";
+import { FaqList } from "@/components/faq-list";
 import { JsonLd } from "@/components/json-ld";
+import { contactFaqs } from "@/lib/faqs";
 import { pageJsonLd } from "@/lib/json-ld";
 import { pageMetadata } from "@/lib/metadata";
 import { GITHUB_URL, LINKEDIN_URL, LOCATION, PRINCIPAL_NAME, PRINCIPAL_ROLE } from "@/lib/site";
@@ -27,7 +29,7 @@ const profiles = [
 export default function ContactPage() {
   return (
     <>
-      <JsonLd data={pageJsonLd({ crumbs, firm: true })} />
+      <JsonLd data={pageJsonLd({ crumbs, firm: true, faqs: contactFaqs })} />
       <section className="on-ink bg-ink text-bone">
         <Container className="grid gap-12 pb-16 pt-32 lg:grid-cols-12 lg:items-end lg:pb-24 lg:pt-40">
           <div className="lg:col-span-7">
@@ -79,6 +81,19 @@ export default function ContactPage() {
           <div className="col-span-12 lg:col-span-7 lg:col-start-6">
             <h2 className="sr-only">Request the call</h2>
             <BriefForm />
+          </div>
+        </Container>
+      </section>
+      <section aria-labelledby="faq-heading" className="border-t border-line bg-bone">
+        <Container className="grid grid-cols-12 gap-x-6 gap-y-8 py-12 lg:py-16">
+          <div className="col-span-12 lg:col-span-4">
+            <p className="kicker">Questions</p>
+            <h2 id="faq-heading" className="display mt-4 text-[clamp(2.2rem,4vw,3.5rem)]">
+              Frequently asked questions
+            </h2>
+          </div>
+          <div className="col-span-12 lg:col-span-8">
+            <FaqList items={contactFaqs} />
           </div>
         </Container>
       </section>

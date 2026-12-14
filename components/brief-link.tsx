@@ -11,9 +11,9 @@ export function CtaLink({
   children: string;
   className?: string;
   current?: boolean;
-  tone?: "amber" | "ink";
+  tone?: "amber" | "ink" | "bronze";
 }) {
-  const toneClass = tone === "ink" ? "btn-ink" : "btn-amber";
+  const toneClass = tone === "ink" ? "btn-ink" : tone === "bronze" ? "btn-bronze" : "btn-amber";
   return (
     <Link
       href={href}
@@ -33,7 +33,7 @@ export function BriefLink({
 }: {
   className?: string;
   current?: boolean;
-  tone?: "amber" | "ink";
+  tone?: "amber" | "ink" | "bronze";
   label?: string;
 }) {
   return (
