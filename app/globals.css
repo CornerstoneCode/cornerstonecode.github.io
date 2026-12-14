@@ -142,6 +142,15 @@
     background: color-mix(in srgb, var(--color-ink) 82%, var(--color-bone));
   }
 
+  .btn-bronze {
+    background: var(--color-bronze);
+    color: #ffffff;
+  }
+
+  .btn-bronze:hover {
+    background: var(--color-bronze-hover);
+  }
+
   .bronze-wash {
     background-image: radial-gradient(ellipse 78% 110% at 0% 0%, rgb(224 150 72 / 0.09), transparent 58%);
   }
@@ -309,6 +318,78 @@
   }
 }
 
+.plumb {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .plumb {
+    position: fixed;
+    z-index: 40;
+    top: 5.5rem;
+    bottom: 1.5rem;
+    left: 1.25rem;
+    display: block;
+    width: 4.75rem;
+    pointer-events: none;
+  }
+
+  .plumb-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0.45rem;
+    width: 1px;
+    transform-origin: top center;
+    background: var(--color-amber);
+  }
+
+  .plumb ol {
+    position: relative;
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .plumb li {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  .plumb-dot {
+    width: 7px;
+    height: 7px;
+    flex: none;
+    border-radius: 999px;
+    background: var(--color-amber);
+  }
+
+  .plumb-num {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    color: var(--color-amber);
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    .plumb-line {
+      transform: scaleY(0);
+      animation: plumb-draw linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+@keyframes plumb-draw {
+  to {
+    transform: scaleY(1);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-old(*),
   ::view-transition-new(*),
@@ -319,8 +400,13 @@
 
   .btn-amber,
   .btn-ink,
+  .btn-bronze,
   .nav-link {
     transition: none;
+  }
+
+  .plumb-line {
+    transform: none;
   }
 }
 
