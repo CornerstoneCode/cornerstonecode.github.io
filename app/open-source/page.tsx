@@ -15,7 +15,7 @@ import {
   openSourcePractices,
   openSourceProjects,
 } from "@/lib/open-source";
-import { GITHUB_URL, OPEN_SOURCE_PATH } from "@/lib/site";
+import { CONVERSATION_CTA, GITHUB_URL, OPEN_SOURCE_PATH } from "@/lib/site";
 
 const crumbs = [{ name: "Home", path: "/" }, openSourceCrumb];
 
@@ -121,7 +121,7 @@ export default function OpenSourcePage() {
               GitHub organization
             </a>
             <TextLink href="/contact" tone="light">
-              Contact
+              {CONVERSATION_CTA}
             </TextLink>
           </div>
         </Container>

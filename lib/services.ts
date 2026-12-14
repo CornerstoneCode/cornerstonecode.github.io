@@ -1,5 +1,6 @@
 import type { Faq } from "@/lib/faqs";
 import { getOffer, type OfferSlug } from "@/lib/offers";
+import { CONVERSATION_CTA } from "@/lib/site";
 import { pillarCode, pillarPath, pillarSlugs, type PillarSlug } from "@/lib/slugs";
 
 export type { PillarSlug };
@@ -42,7 +43,7 @@ export const pillars: readonly Pillar[] = [
     heroLine: "Buy what everyone has. Build what only you have.",
     subhead:
       "We design and build custom software for the web, desktop and phones: internal tools, customer-facing applications, and the systems behind them.",
-    cta: "Get a straight answer on build vs buy",
+    cta: CONVERSATION_CTA,
     seoTitle: "Custom Software for Web, Desktop, and Mobile",
     metaDescription:
       "We design and build custom software for the web, desktop and phones: internal tools, customer-facing applications, and the systems behind them.",
@@ -94,10 +95,10 @@ export const pillars: readonly Pillar[] = [
     name: "Connect",
     summary:
       "System and API integrations, data sync, workflow automation, and AI on the software you already run: SaaS, ERP, custom apps, databases, files, and legacy systems.",
-    heroLine: "Connect the software your business runs on.",
+    heroLine: "Connect SaaS and ERP systems.",
     subhead:
       "We build integrations that keep your systems in agreement, so records move on their own and nobody retypes the same information twice.",
-    cta: "Start with an integration audit",
+    cta: CONVERSATION_CTA,
     seoTitle: "System and API integration",
     metaDescription:
       "We build integrations that keep your systems in agreement, so records move on their own and nobody retypes the same information twice.",
@@ -148,10 +149,10 @@ export const pillars: readonly Pillar[] = [
     slug: "modernize",
     name: "Modernize",
     summary: "Rebuild or replace the aging application without stopping the business, then host and maintain it.",
-    heroLine: "Modernize the software your business runs on.",
+    heroLine: "Modernize an application while the work continues.",
     subhead:
       "We rebuild, replace or carefully update the application your team depends on, in stages, while the work keeps moving. Then we host it and look after it.",
-    cta: "Start with a health check",
+    cta: CONVERSATION_CTA,
     seoTitle: "Legacy Application Modernization and Hosting",
     metaDescription:
       "We rebuild, replace or carefully update the application your team depends on, in stages, while the work keeps moving. Then we host it and look after it.",
@@ -209,7 +210,7 @@ export const pillars: readonly Pillar[] = [
     heroLine: "Senior technical leadership, without a full-time hire.",
     subhead:
       "Fractional CTO work, architecture reviews and technical roadmaps for companies that need experienced judgment on their technology.",
-    cta: "Book an architecture review",
+    cta: CONVERSATION_CTA,
     seoTitle: "Fractional CTO and Agentic SDLC",
     metaDescription:
       "Fractional CTO work, architecture reviews and technical roadmaps for companies that need experienced judgment on their technology.",
@@ -269,7 +270,7 @@ export const pillars: readonly Pillar[] = [
     heroLine: "AI that works inside your business.",
     subhead:
       "We build assistants and agents connected to the systems you already use, with clear limits and a person approving what matters. And we'll tell you honestly where AI is worth it.",
-    cta: "Start with a readiness assessment",
+    cta: CONVERSATION_CTA,
     seoTitle: "AI Agents, Applied AI, and AI Strategy",
     metaDescription:
       "We build assistants and agents connected to the systems you already use, with clear limits and a person approving what matters. And we'll tell you honestly where AI is worth it.",

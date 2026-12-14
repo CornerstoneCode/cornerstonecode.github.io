@@ -14,7 +14,7 @@ export const serviceFaqs: readonly Faq[] = [
   {
     question: "What software services do you offer?",
     answer:
-      "Five practices: Build for custom software, Connect for integrations between the systems you already run, Modernize for aging applications plus hosting and maintenance, Lead for fractional CTO and governed AI coding, and AI for agents and applied models, or for the decision not to build yet.",
+      "Connect integrates SaaS and ERP systems. AI is governed production agents. Modernize and build covers aging applications and custom software, and both pages stay available. Open source is the MIT projects we maintain in public: HeyPocket Sync, EntityFrameworkCore.Sqlite.Concurrency, and DeploySlim, with custom extensions and commercial support. Lead is fractional CTO and technical leadership.",
   },
   {
     question: "How do you price a project?",
@@ -68,6 +68,6 @@ export const offerFaqs: readonly Faq[] = [
   {
     question: "How do we start?",
     answer:
-      "Book a 30-minute call. Bring the systems, the application, or the decision. If a starter offer is the right next step, we name it on that call.",
+      "Start a conversation. Bring the systems, the application, or the decision. If a starter offer is the right next step, we name it then.",
   },
 ];

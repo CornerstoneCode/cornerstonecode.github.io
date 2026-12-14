@@ -20,9 +20,11 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Contact form
 
-The brief form runs in the browser. It checks the name, email, and what you need, then opens the visitor's email app with the brief addressed to `CONTACT_EMAIL` in `lib/site.ts`.
+The brief form runs in the browser. It checks the name, email, and what you need, then posts with `fetch` to the FormSubmit AJAX endpoint `https://formsubmit.co/ajax/` plus `CONTACT_EMAIL` in `lib/site.ts`. The JSON body includes `_subject`, `_template` (`table`), `_captcha` (`false`, so the static page does not leave for reCAPTCHA), `_replyto`, and an empty `_honey` honeypot.
 
-If the email app does not open, the form shows the same brief as a mailto link. A honeypot field and a three-second minimum wait block empty bot submits.
+Success and failure show inline, in an `aria-live` region. If the post fails, the same brief is offered as a mailto link. A filled `_honey` field and a three-second minimum wait block empty bot submits.
+
+FormSubmit emails `CONTACT_EMAIL` a one-time activation message on the first real submission. Until that message is confirmed, later submissions are not delivered.
 
 ## Publish
 

@@ -5,7 +5,7 @@ import { PageFade } from "@/components/page-fade";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { SkipLink } from "@/components/skip-link";
-import { PRINCIPAL_NAME, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
+import { PRINCIPAL_NAME, SITE_DESCRIPTION, SITE_NAME, SITE_URL, SOCIAL_ALT } from "@/lib/site";
 import "./globals.css";
 
 const inter = Inter({
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
         url: "/og.png",
         width: 1200,
         height: 630,
-        alt: "CornerstoneCode: we build, connect, and modernize the software your business runs on. Birmingham, Alabama.",
+        alt: SOCIAL_ALT,
       },
     ],
   },

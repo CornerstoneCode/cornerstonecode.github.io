@@ -44,16 +44,23 @@ export const PRINCIPAL_CREDENTIALS = `${PRINCIPAL_MARKS.join(". ")}.`;
 
 export const LOCATION = "Birmingham, Alabama";
 
-export const HERO_HEADLINE = "Build. Connect. Modernize.";
+export const CONVERSATION_CTA = "Start a conversation";
 
-export const HERO_SUBHEAD =
-  "We build, connect, and modernize the software your business runs on.";
+export const HERO_HEADLINE = "Connect your systems and put AI to work on them";
 
-export const HERO_SUBLINE =
-  "Founder-led in Birmingham: the person who designs the system is the person who builds it.";
+export const HERO_LINE_ONE = "Connect your systems.";
+
+export const HERO_LINE_TWO = "Put AI to work on them.";
+
+export const HERO_SUPPORT =
+  "We serve organizations that run many business systems. Deep ERP and SaaS integration and governed, production AI agents set this work apart.";
+
+export const HOME_TITLE = `${SITE_NAME} | ${HERO_HEADLINE}`;
 
 export const SITE_DESCRIPTION =
-  "CornerstoneCode is a senior-led software firm in Birmingham, Alabama, working with companies across the country. We build custom software, connect the systems you already use, modernize applications, provide fractional technical leadership, and bring in AI where it is worth it.";
+  "CornerstoneCode connects ERP and SaaS systems and runs governed production AI agents for organizations with many business systems.";
+
+export const SOCIAL_ALT = `${SITE_NAME}. ${HERO_HEADLINE}. ${LOCATION}.`;
 
 export const SUPPORT_NOTE =
   "After a release, a monthly retainer covers hosting and maintenance, or managed care for an integration.";
@@ -80,12 +87,12 @@ export const METRO_CITIES = [
 export const REACH_CITIES = ["Tuscaloosa", "Huntsville"] as const;
 
 export const primaryNav = [
-  { href: "/build", label: "Build" },
   { href: "/connect", label: "Connect" },
-  { href: "/modernize", label: "Modernize" },
-  { href: "/lead", label: "Lead" },
   { href: "/ai", label: "AI" },
-  { href: OPEN_SOURCE_PATH, label: "Open Source" },
+  { href: "/modernize", label: "Modernize" },
+  { href: "/build", label: "Build" },
+  { href: OPEN_SOURCE_PATH, label: "Open source" },
+  { href: "/lead", label: "Lead" },
   { href: "/about", label: "About" },
 ] as const;
 
@@ -116,7 +123,7 @@ export function isDarkHero(pathname: string): boolean {
   return darkHeroPaths.has(normalizePath(pathname));
 }
 
-export const CONTENT_UPDATED = "2026-12-13";
+export const CONTENT_UPDATED = "2026-12-14";
 
 export function formatContentDate(iso: string = CONTENT_UPDATED): string {
   const [year, month, day] = iso.split("-").map(Number);

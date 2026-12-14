@@ -10,8 +10,7 @@ import { JsonLd } from "@/components/json-ld";
 import { birminghamPlaceNode, pageJsonLd } from "@/lib/json-ld";
 import { birminghamStill } from "@/lib/media";
 import { pageMetadata } from "@/lib/metadata";
-import { pillars } from "@/lib/services";
-import { pillarPath } from "@/lib/slugs";
+import { leadPractice, practiceGroups } from "@/lib/practices";
 import { BIRMINGHAM_PATH, METRO_CITIES, PRINCIPAL_NAME, REACH_CITIES } from "@/lib/site";
 import type { Faq } from "@/lib/faqs";
 
@@ -33,12 +32,12 @@ const localFaqs: readonly Faq[] = [
   {
     question: "What kind of software work shows up around here?",
     answer:
-      "Often an older line-of-business application next to newer SaaS: an ERP, a CRM, a store, payroll, or a project system. The useful work is the gap between those systems, or the old application people are afraid to change. That is a pattern, not a client list.",
+      "Often an older line-of-business application next to newer SaaS: an ERP, a CRM, a store, payroll, or a project system. The useful work is the gap between those systems, or an older application that still runs the work. That is a pattern, not a client list.",
   },
   {
     question: "How do we start?",
     answer:
-      "Book a 30-minute call with Mike Gotfryd. If a fixed-fee first step is the right move, the call names which one. If the project does not make sense, you hear that, and you keep the notes.",
+      "Start a conversation with Mike Gotfryd. If a fixed-fee first step is the right move, the conversation names which one. If the project does not make sense, you hear that, and you keep the notes.",
   },
 ];
 
@@ -97,17 +96,40 @@ export default function BirminghamPage() {
             An old application, and the SaaS next to it
           </h2>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-body">
-            Companies in this region often run an older line-of-business application beside newer products: ERP, CRM, commerce, payroll, or project systems. The pain is the gap between them, or the application nobody wants to touch. That description is a pattern we see. It is not a list of clients.
+            Companies in this region often run an older line-of-business application beside newer products: ERP, CRM, commerce, payroll, or project systems. The useful work is the gap between them, or the older application that still runs the operation. That description is a pattern we see. It is not a list of clients.
           </p>
           <ul className="mt-10 border-t border-line">
-            {pillars.map((pillar) => (
-              <li key={pillar.slug} className="border-b border-line">
-                <Link href={pillarPath(pillar.slug)} className="grid gap-2 py-5 hover:text-bronze md:grid-cols-12">
-                  <span className="font-medium md:col-span-3">{pillar.name}</span>
-                  <span className="text-base leading-relaxed text-body md:col-span-9">{pillar.summary}</span>
-                </Link>
+            {practiceGroups.map((group) => (
+              <li key={group.id} className="border-b border-line py-5">
+                <div className="grid gap-2 md:grid-cols-12">
+                  <span className="font-medium md:col-span-3">
+                    <Link href={group.links[0]?.href ?? "/services"} className="underline decoration-transparent underline-offset-4 hover:text-bronze hover:decoration-bronze">
+                      {group.title}
+                    </Link>
+                  </span>
+                  <span className="text-base leading-relaxed text-body md:col-span-9">
+                    {group.summary}{" "}
+                    {group.links
+                      .filter((link) => link.label !== group.title)
+                      .map((link) => (
+                        <Link key={link.href} href={link.href} className="mr-3 font-semibold text-bronze underline decoration-bronze/40 underline-offset-4 hover:text-bronze-hover">
+                          {link.label}
+                        </Link>
+                      ))}
+                  </span>
+                </div>
               </li>
             ))}
+            <li className="border-b border-line py-5">
+              <div className="grid gap-2 md:grid-cols-12">
+                <span className="font-medium md:col-span-3">
+                  <Link href={leadPractice.href} className="underline decoration-transparent underline-offset-4 hover:text-bronze hover:decoration-bronze">
+                    {leadPractice.title}
+                  </Link>
+                </span>
+                <span className="text-base leading-relaxed text-body md:col-span-9">{leadPractice.summary}</span>
+              </div>
+            </li>
           </ul>
         </Container>
       </section>

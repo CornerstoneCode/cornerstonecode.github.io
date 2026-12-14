@@ -1,9 +1,9 @@
 import { socialImage } from "@/lib/brand-images";
+import { SOCIAL_ALT } from "@/lib/site";
 
 export const dynamic = "force-static";
 
-export const alt =
-  "CornerstoneCode: we build, connect, and modernize the software your business runs on. Birmingham, Alabama.";
+export const alt = SOCIAL_ALT;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
