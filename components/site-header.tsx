@@ -5,7 +5,8 @@ import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { BriefLink } from "@/components/brief-link";
 import { Wordmark } from "@/components/mark";
-import { isDarkHero, normalizePath, primaryNav } from "@/lib/site";
+import { siteConfig } from "@/lib/site-config";
+import { BIRMINGHAM_PATH, isDarkHero, normalizePath, primaryNav } from "@/lib/site";
 
 function isCurrent(pathname: string, href: string) {
   const current = normalizePath(pathname);
@@ -81,7 +82,7 @@ export function SiteHeader() {
               </Link>
             );
           })}
-          <BriefLink className="ml-2" current={pathname === "/contact"} />
+          {siteConfig.consultingEnabled ? <BriefLink className="ml-2" current={pathname === "/contact"} /> : null}
         </nav>
         <button
           ref={menuButtonRef}
@@ -115,19 +116,23 @@ export function SiteHeader() {
               </Link>
             </li>
           ))}
-          <li>
-            <Link href="/offers" className="flex min-h-12 items-center text-lg text-mist">
-              Starter offers
-            </Link>
-          </li>
-          <li>
-            <Link href="/birmingham-software-consulting" className="flex min-h-12 items-center text-lg text-mist">
-              Birmingham
-            </Link>
-          </li>
-          <li className="py-3">
-            <BriefLink className="w-full" current={pathname === "/contact"} />
-          </li>
+          {siteConfig.consultingEnabled ? (
+            <>
+              <li>
+                <Link href="/offers" className="flex min-h-12 items-center text-lg text-mist">
+                  Starter offers
+                </Link>
+              </li>
+              <li>
+                <Link href={BIRMINGHAM_PATH} className="flex min-h-12 items-center text-lg text-mist">
+                  Birmingham
+                </Link>
+              </li>
+              <li className="py-3">
+                <BriefLink className="w-full" current={pathname === "/contact"} />
+              </li>
+            </>
+          ) : null}
         </ul>
       </nav>
     </header>

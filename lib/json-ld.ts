@@ -11,6 +11,7 @@ import {
 } from "@/lib/open-source";
 import type { Pillar } from "@/lib/services";
 import { pillarPath } from "@/lib/slugs";
+import { siteConfig } from "@/lib/site-config";
 import {
   absoluteUrl,
   BIRMINGHAM_PATH,
@@ -21,6 +22,7 @@ import {
   OPEN_SOURCE_PATH,
   LINKEDIN_URL,
   SESSIONIZE_URL,
+  X_URL,
   LOCATION,
   METRO_CITIES,
   PRINCIPAL_NAME,
@@ -65,7 +67,7 @@ function areaServed() {
 }
 
 function organizationNode() {
-  return {
+  const node: Record<string, unknown> = {
     "@type": "Organization",
     "@id": orgId,
     name: SITE_NAME,
@@ -75,19 +77,21 @@ function organizationNode() {
     founder: { "@id": personId },
     sameAs: [GITHUB_URL],
     address: postalAddress(),
-    areaServed: areaServed(),
   };
+  if (siteConfig.consultingEnabled) node.areaServed = areaServed();
+  return node;
 }
 
 function personNode() {
-  return {
+  const node: Record<string, unknown> = {
     "@type": "Person",
     "@id": personId,
     name: PRINCIPAL_NAME,
     jobTitle: PRINCIPAL_ROLE,
     url: absoluteUrl("/about"),
-    sameAs: [LINKEDIN_URL, GITHUB_URL, SESSIONIZE_URL],
-    worksFor: { "@id": orgId },
+    sameAs: siteConfig.consultingEnabled
+      ? [LINKEDIN_URL, GITHUB_URL, SESSIONIZE_URL]
+      : [LINKEDIN_URL, GITHUB_URL, SESSIONIZE_URL, X_URL],
     workLocation: {
       "@type": "Place",
       name: LOCATION,
@@ -107,6 +111,9 @@ function personNode() {
       { "@type": "EducationalOccupationalCredential", name: "Applied Leadership" },
     ],
   };
+  if (siteConfig.consultingEnabled) node.worksFor = { "@id": orgId };
+  else node.affiliation = { "@id": orgId };
+  return node;
 }
 
 function professionalServiceNode() {
@@ -169,6 +176,12 @@ export function breadcrumbNode(crumbs: readonly Crumb[]) {
 }
 
 export function homeJsonLd() {
+  if (!siteConfig.consultingEnabled) {
+    return {
+      "@context": "https://schema.org",
+      "@graph": [personNode(), organizationNode()],
+    };
+  }
   return {
     "@context": "https://schema.org",
     "@graph": [organizationNode(), professionalServiceNode(), personNode()],

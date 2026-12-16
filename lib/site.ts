@@ -1,3 +1,7 @@
+import { BIRMINGHAM_PATH, siteConfig } from "@/lib/site-config";
+
+export { BIRMINGHAM_PATH, siteConfig };
+
 /** Canonical site URL. Published on GitHub Pages. */
 export const SITE_URL = "https://cornerstonecode.github.io";
 
@@ -22,13 +26,19 @@ export const SITE_NAME = "CornerstoneCode";
 
 export const PRINCIPAL_NAME = "Mike Gotfryd";
 
-export const PRINCIPAL_ROLE = "Founder & Principal";
+export const PRINCIPAL_ROLE = siteConfig.consultingEnabled
+  ? "Founder & Principal"
+  : "Engineering leader and principal architect";
 
 export const GITHUB_URL = "https://github.com/CornerstoneCode";
 
 export const LINKEDIN_URL = "https://www.linkedin.com/in/mikegotfryd";
 
 export const SESSIONIZE_URL = "https://sessionize.com/mike-gotfryd";
+
+export const X_URL = "https://x.com/mikeg929770";
+
+export const X_HANDLE = "@mikeg929770";
 
 export const PRINCIPAL_MARKS = [
   "UAB Computer Science Alumnus",
@@ -46,26 +56,34 @@ export const LOCATION = "Birmingham, Alabama";
 
 export const CONVERSATION_CTA = "Start a conversation";
 
-export const HERO_HEADLINE = "Connect your systems and put AI to work on them";
+/** Header and form label. "Contact" while consulting is off. */
+export const CONTACT_LABEL = siteConfig.consultingEnabled ? CONVERSATION_CTA : "Contact";
 
-export const HERO_LINE_ONE = "Connect your systems.";
+const consultingHeadline = "Connect your systems and put AI to work on them";
+const showcaseHeadline = "Open source, written in public";
 
-export const HERO_LINE_TWO = "Put AI to work on them.";
+export const HERO_HEADLINE = siteConfig.consultingEnabled ? consultingHeadline : showcaseHeadline;
 
-export const HERO_SUPPORT =
-  "We serve organizations that run many business systems. Deep ERP and SaaS integration and governed, production AI agents set this work apart.";
+export const HERO_LINE_ONE = siteConfig.consultingEnabled ? "Connect your systems." : PRINCIPAL_NAME;
 
-export const HOME_TITLE = `${SITE_NAME} | ${HERO_HEADLINE}`;
+export const HERO_LINE_TWO = siteConfig.consultingEnabled ? "Put AI to work on them." : "Open source, written in public.";
 
-export const SITE_DESCRIPTION =
-  "CornerstoneCode connects ERP and SaaS systems and runs governed production AI agents for organizations with many business systems.";
+export const HERO_SUPPORT = siteConfig.consultingEnabled
+  ? "We serve organizations that run many business systems. Deep ERP and SaaS integration and governed, production AI agents set this work apart."
+  : "Engineering leader and principal architect. .NET and Azure, enterprise agentic AI, and the integrations between systems. Published as CornerstoneCode.";
 
-export const SOCIAL_ALT = `${SITE_NAME}. ${HERO_HEADLINE}. ${LOCATION}.`;
+export const HOME_TITLE = siteConfig.consultingEnabled ? `${SITE_NAME} | ${consultingHeadline}` : `${PRINCIPAL_NAME} | ${SITE_NAME}`;
+
+export const SITE_DESCRIPTION = siteConfig.consultingEnabled
+  ? "CornerstoneCode connects ERP and SaaS systems and runs governed production AI agents for organizations with many business systems."
+  : "Mike Gotfryd is an engineering leader and principal architect in Birmingham, Alabama. CornerstoneCode publishes his open source for .NET, Azure, and enterprise agentic AI.";
+
+export const SOCIAL_ALT = siteConfig.consultingEnabled
+  ? `${SITE_NAME}. ${consultingHeadline}. ${LOCATION}.`
+  : `${PRINCIPAL_NAME}. Open source from ${SITE_NAME}. ${LOCATION}.`;
 
 export const SUPPORT_NOTE =
   "After a release, a monthly retainer covers hosting and maintenance, or managed care for an integration.";
-
-export const BIRMINGHAM_PATH = "/birmingham-software-consulting";
 
 export const OPEN_SOURCE_PATH = "/open-source";
 
@@ -86,7 +104,7 @@ export const METRO_CITIES = [
 
 export const REACH_CITIES = ["Tuscaloosa", "Huntsville"] as const;
 
-export const primaryNav = [
+const consultingNav = [
   { href: "/connect", label: "Connect" },
   { href: "/ai", label: "AI" },
   { href: "/modernize", label: "Modernize" },
@@ -95,6 +113,14 @@ export const primaryNav = [
   { href: "/lead", label: "Lead" },
   { href: "/about", label: "About" },
 ] as const;
+
+const showcaseNav = [
+  { href: OPEN_SOURCE_PATH, label: "Open source" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
+] as const;
+
+export const primaryNav: readonly { href: string; label: string }[] = siteConfig.consultingEnabled ? consultingNav : showcaseNav;
 
 const darkHeroPaths = new Set([
   "/",
@@ -123,7 +149,7 @@ export function isDarkHero(pathname: string): boolean {
   return darkHeroPaths.has(normalizePath(pathname));
 }
 
-export const CONTENT_UPDATED = "2026-12-14";
+export const CONTENT_UPDATED = "2026-12-16";
 
 export function formatContentDate(iso: string = CONTENT_UPDATED): string {
   const [year, month, day] = iso.split("-").map(Number);

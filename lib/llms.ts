@@ -3,6 +3,7 @@ import { getPillar } from "@/lib/services";
 import { pillarPath } from "@/lib/slugs";
 import { practiceGroups } from "@/lib/practices";
 import { OPEN_SOURCE_DESCRIPTION, openSourceProjects } from "@/lib/open-source";
+import { siteConfig } from "@/lib/site-config";
 import {
   absoluteUrl,
   BIRMINGHAM_PATH,
@@ -12,12 +13,16 @@ import {
   GITHUB_URL,
   HERO_HEADLINE,
   HERO_SUPPORT,
+  LINKEDIN_URL,
   LOCATION,
   OPEN_SOURCE_PATH,
   PRINCIPAL_CREDENTIALS,
   PRINCIPAL_NAME,
   PRINCIPAL_ROLE,
+  SESSIONIZE_URL,
+  SITE_DESCRIPTION,
   SITE_NAME,
+  X_URL,
 } from "@/lib/site";
 
 function priceBit(amount: number): string {
@@ -46,7 +51,43 @@ function practiceLines(): string {
   return lines.join("\n");
 }
 
+function showcaseLlms(): string {
+  const openSource = [
+    `- [Open Source](${absoluteUrl(OPEN_SOURCE_PATH)}): ${OPEN_SOURCE_DESCRIPTION} Organization: ${GITHUB_URL}.`,
+    ...openSourceProjects.map((project) => {
+      const links = project.links.map((link) => `${link.label}: ${link.href}.`).join(" ");
+      return `- [${project.name}](${absoluteUrl(project.path)}): ${project.description} ${links}`;
+    }),
+  ].join("\n");
+
+  return `# ${SITE_NAME}
+
+> ${SITE_DESCRIPTION}
+
+## Open source
+
+${openSource}
+
+## Pages
+
+- [Home](${absoluteUrl("/")}): ${HERO_HEADLINE}. ${HERO_SUPPORT}
+- [Open source](${absoluteUrl(OPEN_SOURCE_PATH)}): ${OPEN_SOURCE_DESCRIPTION}
+- [About](${absoluteUrl("/about")}): ${PRINCIPAL_NAME}, ${PRINCIPAL_ROLE}. ${PRINCIPAL_CREDENTIALS}
+- [Contact](${absoluteUrl("/contact")}): Notes about open source, speaking, or collaboration. Email ${CONTACT_EMAIL}.
+
+## Elsewhere
+
+- GitHub: ${GITHUB_URL}
+- LinkedIn: ${LINKEDIN_URL}
+- Sessionize: ${SESSIONIZE_URL}
+- X: ${X_URL}
+
+Content last updated: ${CONTENT_UPDATED}.
+`;
+}
+
 export function llmsText(): string {
+  if (!siteConfig.consultingEnabled) return showcaseLlms();
   const services = practiceLines();
 
   const offerLines = offers

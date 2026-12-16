@@ -1,4 +1,6 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { Breadcrumb } from "@/components/breadcrumb";
 import { ClosingCta } from "@/components/closing-cta";
 import { Container } from "@/components/container";
@@ -10,20 +12,41 @@ import { serviceFaqs } from "@/lib/faqs";
 import { pageJsonLd } from "@/lib/json-ld";
 import { pageMetadata } from "@/lib/metadata";
 import { offers } from "@/lib/offers";
+import { consultingIndexParams, siteConfig } from "@/lib/site-config";
+
+type ConsultingIndexProps = {
+  params: Promise<{ slug?: string[] }>;
+};
+
+export function generateStaticParams() {
+  return consultingIndexParams();
+}
+
+export const dynamic = "force-static";
+
+export const dynamicParams = false;
 
 const crumbs = [
   { name: "Home", path: "/" },
   { name: "Services", path: "/services" },
 ];
 
-export const metadata = pageMetadata({
-  title: "Services",
-  description:
-    "Connect, AI, modernize and build, and open source. Lead is fractional technical leadership. Named first steps are listed with their length.",
-  path: "/services",
-});
+export async function generateMetadata(): Promise<Metadata> {
+  if (!siteConfig.consultingEnabled) {
+    return { robots: { index: false, follow: false } };
+  }
+  return pageMetadata({
+    title: "Services",
+    description:
+      "Connect, AI, modernize and build, and open source. Lead is fractional technical leadership. Named first steps are listed with their length.",
+    path: "/services",
+  });
+}
 
-export default function ServicesPage() {
+export default async function ServicesPage({ params }: ConsultingIndexProps) {
+  if (!siteConfig.consultingEnabled) notFound();
+  const { slug } = await params;
+  if (slug && slug.length > 0) notFound();
   return (
     <>
       <JsonLd data={pageJsonLd({ crumbs, firm: true, offers, faqs: serviceFaqs })} />

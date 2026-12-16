@@ -12,6 +12,7 @@ import {
   formSubmitUrl,
   type BriefState,
 } from "@/lib/brief";
+import { siteConfig } from "@/lib/site-config";
 import { CONTACT_EMAIL, CONVERSATION_CTA } from "@/lib/site";
 
 const initialState: BriefState = { status: "idle", message: "" };
@@ -29,6 +30,19 @@ export function BriefForm({ tone = "bone" }: { tone?: "bone" | "ink" }) {
   const quiet = onInk ? "text-mist" : "text-body";
   const link = onInk ? "text-bone decoration-ash hover:decoration-amber" : "text-copy decoration-line hover:decoration-bronze";
   const isError = state.status === "error" || state.status === "fallback";
+  const copy = siteConfig.consultingEnabled
+    ? {
+        note: "Name, email, and what you need are required. This sends the brief to",
+        field: "What you need",
+        button: CONVERSATION_CTA,
+        mailto: "Email this brief",
+      }
+    : {
+        note: "Name, email, and a message are required. This sends the message to",
+        field: "Message",
+        button: "Send",
+        mailto: "Email this message",
+      };
 
   function rememberStart() {
     setStartedAt((current) => (current === "" ? String(Date.now()) : current));
@@ -91,7 +105,7 @@ export function BriefForm({ tone = "bone" }: { tone?: "bone" | "ink" }) {
   return (
     <form onSubmit={onSubmit} aria-describedby="brief-note" aria-busy={pending} className={`relative space-y-5 ${label}`}>
       <p id="brief-note" className={`text-sm leading-relaxed ${quiet}`}>
-        Name, email, and what you need are required. This sends the brief to{" "}
+        {copy.note}{" "}
         <ObfuscatedEmail className={`font-medium underline underline-offset-4 ${link}`} />.
       </p>
       <Field
@@ -125,7 +139,8 @@ export function BriefForm({ tone = "bone" }: { tone?: "bone" | "ink" }) {
       />
       <div>
         <label htmlFor="need" className={`text-sm font-medium ${label}`}>
-          What you need
+          {copy.field}
+          <span className="sr-only"> (required)</span>
         </label>
         <textarea
           id="need"
@@ -153,7 +168,7 @@ export function BriefForm({ tone = "bone" }: { tone?: "bone" | "ink" }) {
           disabled={pending}
           className="btn-amber inline-flex min-h-11 items-center justify-center px-5 text-sm font-semibold disabled:opacity-60"
         >
-          {CONVERSATION_CTA}
+          {copy.button}
         </button>
         <div className={`text-sm leading-relaxed ${quiet}`}>
           <p aria-live="polite" aria-atomic="true">
@@ -166,7 +181,7 @@ export function BriefForm({ tone = "bone" }: { tone?: "bone" | "ink" }) {
                 {state.mailto ? (
                   <>
                     <a className={`font-medium underline underline-offset-4 ${link}`} href={state.mailto}>
-                      Email this brief
+                      {copy.mailto}
                     </a>
                     .
                   </>

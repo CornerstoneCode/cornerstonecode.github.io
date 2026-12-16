@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { siteConfig } from "@/lib/site-config";
 import { HERO_HEADLINE, LOCATION } from "@/lib/site";
 
 const ink = "#110F0D";
@@ -92,7 +93,9 @@ export function socialImage() {
           {HERO_HEADLINE}
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", color: muted, fontSize: 24 }}>
-          <div style={{ display: "flex" }}>Connect · AI · Modernize · Build · Open source</div>
+          <div style={{ display: "flex" }}>
+            {siteConfig.consultingEnabled ? "Connect · AI · Modernize · Build · Open source" : "Open source · Speaking · Birmingham"}
+          </div>
           <div style={{ display: "flex" }}>{LOCATION}</div>
         </div>
       </div>

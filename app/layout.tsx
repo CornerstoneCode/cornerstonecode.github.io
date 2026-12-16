@@ -5,6 +5,7 @@ import { PageFade } from "@/components/page-fade";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { SkipLink } from "@/components/skip-link";
+import { siteConfig } from "@/lib/site-config";
 import { PRINCIPAL_NAME, SITE_DESCRIPTION, SITE_NAME, SITE_URL, SOCIAL_ALT } from "@/lib/site";
 import "./globals.css";
 
@@ -26,7 +27,7 @@ const jetbrains = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${SITE_NAME}: Software consultancy`,
+    default: siteConfig.consultingEnabled ? `${SITE_NAME}: Software consultancy` : `${PRINCIPAL_NAME} | ${SITE_NAME}`,
     template: `%s · ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,

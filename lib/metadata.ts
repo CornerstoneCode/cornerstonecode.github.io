@@ -18,29 +18,46 @@ export function pageMetadata({
   description,
   path,
   absolute = false,
+  profile = false,
 }: {
   title: string;
   description: string;
   path: string;
   /** Use for the home page so the title template is not applied twice. */
   absolute?: boolean;
+  /** Home page while the site is a personal showcase. */
+  profile?: boolean;
 }): Metadata {
   const socialTitle = absolute ? title : `${title} · ${SITE_NAME}`;
   const canonical = canonicalPath(path);
+  const openGraph = profile
+    ? {
+        title: socialTitle,
+        description,
+        url: canonical,
+        siteName: SITE_NAME,
+        locale: "en_US",
+        type: "profile" as const,
+        firstName: "Mike",
+        lastName: "Gotfryd",
+        username: "mikeg929770",
+        images: [socialImage],
+      }
+    : {
+        title: socialTitle,
+        description,
+        url: canonical,
+        siteName: SITE_NAME,
+        locale: "en_US",
+        type: "website" as const,
+        images: [socialImage],
+      };
 
   return {
     title: absolute ? { absolute: title } : title,
     description,
     alternates: { canonical },
-    openGraph: {
-      title: socialTitle,
-      description,
-      url: canonical,
-      siteName: SITE_NAME,
-      locale: "en_US",
-      type: "website",
-      images: [socialImage],
-    },
+    openGraph,
     twitter: {
       card: "summary_large_image",
       title: socialTitle,

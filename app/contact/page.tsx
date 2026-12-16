@@ -1,4 +1,5 @@
 import { Breadcrumb } from "@/components/breadcrumb";
+import { ShowcaseContact } from "@/components/contact/showcase-contact";
 import { BriefForm } from "@/components/brief-form";
 import { ObfuscatedEmail } from "@/components/obfuscated-email";
 import { Container } from "@/components/container";
@@ -7,6 +8,7 @@ import { JsonLd } from "@/components/json-ld";
 import { contactFaqs } from "@/lib/faqs";
 import { pageJsonLd } from "@/lib/json-ld";
 import { pageMetadata } from "@/lib/metadata";
+import { siteConfig } from "@/lib/site-config";
 import { CONVERSATION_CTA, GITHUB_URL, LINKEDIN_URL, LOCATION, PRINCIPAL_NAME, PRINCIPAL_ROLE } from "@/lib/site";
 
 const crumbs = [
@@ -15,18 +17,24 @@ const crumbs = [
 ];
 
 export const metadata = pageMetadata({
-  title: CONVERSATION_CTA,
-  description:
-    "Tell us what you're working on. If we're not the right fit, we'll say so and point you somewhere better. CornerstoneCode, Birmingham, Alabama.",
+  title: siteConfig.consultingEnabled ? CONVERSATION_CTA : "Contact",
+  description: siteConfig.consultingEnabled
+    ? "Tell us what you're working on. If we're not the right fit, we'll say so and point you somewhere better. CornerstoneCode, Birmingham, Alabama."
+    : "Contact Mike Gotfryd about open source, speaking, or collaboration. CornerstoneCode, Birmingham, Alabama.",
   path: "/contact",
 });
+
+export default function ContactPage() {
+  if (!siteConfig.consultingEnabled) return <ShowcaseContact />;
+  return <ConsultingContact />;
+}
 
 const profiles = [
   { href: LINKEDIN_URL, label: "LinkedIn" },
   { href: GITHUB_URL, label: "GitHub" },
 ] as const;
 
-export default function ContactPage() {
+function ConsultingContact() {
   return (
     <>
       <JsonLd data={pageJsonLd({ crumbs, firm: true, faqs: contactFaqs })} />

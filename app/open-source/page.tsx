@@ -15,7 +15,8 @@ import {
   openSourcePractices,
   openSourceProjects,
 } from "@/lib/open-source";
-import { CONVERSATION_CTA, GITHUB_URL, OPEN_SOURCE_PATH } from "@/lib/site";
+import { siteConfig } from "@/lib/site-config";
+import { CONTACT_LABEL, CONVERSATION_CTA, GITHUB_URL, OPEN_SOURCE_PATH } from "@/lib/site";
 
 const crumbs = [{ name: "Home", path: "/" }, openSourceCrumb];
 
@@ -108,20 +109,25 @@ export default function OpenSourcePage() {
         <div aria-hidden="true" className="bronze-wash pointer-events-none absolute inset-0" />
         <Container className="relative py-12 lg:py-16">
           <h2 id="close-heading" className="display max-w-4xl text-[clamp(2.4rem,5vw,4.5rem)] text-balance">
-            If a team needs more than the published code.
+            {siteConfig.consultingEnabled ? "If a team needs more than the published code." : "Questions about a project, a talk, or a collaboration."}
           </h2>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-pretty text-mist">
-            Explore the GitHub organization, or contact us about a custom extension or commercial support.
+            {siteConfig.consultingEnabled
+              ? "Explore the GitHub organization, or contact us about a custom extension or commercial support."
+              : "The repositories are the source of truth. A note is welcome about the code, a speaking invitation, or working on something in the open."}
           </p>
           <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
             <a
               href={GITHUB_URL}
               className="btn-amber inline-flex min-h-11 items-center justify-center px-5 text-center text-sm font-semibold"
+              rel="noopener noreferrer"
+              target="_blank"
             >
               GitHub organization
+              <span className="sr-only"> (opens in a new tab)</span>
             </a>
             <TextLink href="/contact" tone="light">
-              {CONVERSATION_CTA}
+              {siteConfig.consultingEnabled ? CONVERSATION_CTA : CONTACT_LABEL}
             </TextLink>
           </div>
         </Container>

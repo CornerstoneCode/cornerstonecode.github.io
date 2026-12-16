@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { PillarPage } from "@/components/pillar-page";
 import { pageMetadata } from "@/lib/metadata";
 import { getPillar, pillars } from "@/lib/services";
+import { siteConfig } from "@/lib/site-config";
 import { pillarPath } from "@/lib/slugs";
 
 type PillarRouteProps = {
@@ -18,6 +19,9 @@ export const dynamic = "force-static";
 export const dynamicParams = false;
 
 export async function generateMetadata({ params }: PillarRouteProps): Promise<Metadata> {
+  if (!siteConfig.consultingEnabled) {
+    return { robots: { index: false, follow: false } };
+  }
   const { pillar: slug } = await params;
   const pillar = getPillar(slug);
   if (!pillar) {
@@ -31,6 +35,7 @@ export async function generateMetadata({ params }: PillarRouteProps): Promise<Me
 }
 
 export default async function PillarRoute({ params }: PillarRouteProps) {
+  if (!siteConfig.consultingEnabled) notFound();
   const { pillar: slug } = await params;
   const pillar = getPillar(slug);
   if (!pillar) {

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ShowcaseAbout } from "@/components/about/showcase-about";
 import { Breadcrumb } from "@/components/breadcrumb";
 import { ClosingCta } from "@/components/closing-cta";
 import { Container } from "@/components/container";
@@ -7,6 +8,7 @@ import { PracticeBands } from "@/components/practice-bands";
 import { JsonLd } from "@/components/json-ld";
 import { pageJsonLd } from "@/lib/json-ld";
 import { pageMetadata } from "@/lib/metadata";
+import { siteConfig } from "@/lib/site-config";
 import {
   BIRMINGHAM_PATH,
   GITHUB_URL,
@@ -90,12 +92,18 @@ const work = [
 
 export const metadata = pageMetadata({
   title: "About",
-  description:
-    "Mike Gotfryd leads CornerstoneCode. He is an enterprise AI and software engineering leader who turns ambitious technology into reliable, production-grade systems.",
+  description: siteConfig.consultingEnabled
+    ? "Mike Gotfryd leads CornerstoneCode. He is an enterprise AI and software engineering leader who turns ambitious technology into reliable, production-grade systems."
+    : "Mike Gotfryd is an engineering leader and principal architect. He publishes open source as CornerstoneCode, speaks, and mentors in Birmingham, Alabama.",
   path: "/about",
 });
 
 export default function AboutPage() {
+  if (!siteConfig.consultingEnabled) return <ShowcaseAbout />;
+  return <ConsultingAbout />;
+}
+
+function ConsultingAbout() {
   return (
     <>
       <JsonLd data={pageJsonLd({ crumbs, firm: true })} />

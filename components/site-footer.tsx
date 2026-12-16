@@ -3,12 +3,16 @@ import Link from "next/link";
 import { Container } from "@/components/container";
 import { ObfuscatedEmail } from "@/components/obfuscated-email";
 import { Wordmark } from "@/components/mark";
+import { ProfileLinks } from "@/components/profile-links";
 import { SoftName } from "@/components/soft-name";
+import { openSourceProjects } from "@/lib/open-source";
 import { leadPractice, practiceGroups } from "@/lib/practices";
-import { BIRMINGHAM_PATH, CONVERSATION_CTA, LOCATION, SITE_NAME } from "@/lib/site";
+import { siteConfig } from "@/lib/site-config";
+import { BIRMINGHAM_PATH, CONVERSATION_CTA, LOCATION, OPEN_SOURCE_PATH, PRINCIPAL_NAME, SITE_NAME } from "@/lib/site";
 
 export function SiteFooter() {
   const year = new Date().getFullYear();
+  if (!siteConfig.consultingEnabled) return <ShowcaseFooter year={year} />;
 
   return (
     <footer className="on-ink border-t border-ink-line bg-raised text-bone">
@@ -76,6 +80,62 @@ export function SiteFooter() {
             <FooterLink href="/contact">{CONVERSATION_CTA}</FooterLink>
           </li>
         </ul>
+      </Container>
+      <div className="border-t border-ink-line">
+        <Container className="flex flex-col gap-2 py-4 sm:flex-row sm:items-center sm:justify-between">
+          <p className="kicker kicker-quiet">
+            © {year} {SITE_NAME}
+          </p>
+          <ObfuscatedEmail className="inline-flex min-h-11 items-center text-sm text-mist hover:text-bone" />
+        </Container>
+      </div>
+    </footer>
+  );
+}
+
+function ShowcaseFooter({ year }: { year: number }) {
+  return (
+    <footer className="on-ink border-t border-ink-line bg-raised text-bone">
+      <Container className="py-14">
+        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <Link href="/" className="text-bone">
+              <Wordmark />
+            </Link>
+            <p className="display mt-6 max-w-xl text-[clamp(1.8rem,3vw,2.6rem)]">Open source from {LOCATION}.</p>
+          </div>
+          <p className="max-w-xs text-sm leading-relaxed text-mist">
+            {PRINCIPAL_NAME} publishes {SITE_NAME}.
+          </p>
+        </div>
+        <div className="mt-12 grid gap-10 border-t border-ink-line pt-8 sm:grid-cols-2">
+          <div>
+            <Link href={OPEN_SOURCE_PATH} className="nav-link inline-flex min-h-11 items-center text-lg font-medium text-bone hover:text-amber">
+              Open source
+            </Link>
+            <ul className="mt-2">
+              {openSourceProjects.map((project) => (
+                <li key={project.path}>
+                  <FooterLink href={project.path}>
+                    <SoftName name={project.name} />
+                  </FooterLink>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <p className="text-lg font-medium text-bone">Elsewhere</p>
+            <ProfileLinks tone="light" layout="stack" />
+            <ul className="mt-2">
+              <li>
+                <FooterLink href="/about">About</FooterLink>
+              </li>
+              <li>
+                <FooterLink href="/contact">Contact</FooterLink>
+              </li>
+            </ul>
+          </div>
+        </div>
       </Container>
       <div className="border-t border-ink-line">
         <Container className="flex flex-col gap-2 py-4 sm:flex-row sm:items-center sm:justify-between">

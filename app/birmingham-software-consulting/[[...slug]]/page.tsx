@@ -1,5 +1,7 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { Breadcrumb } from "@/components/breadcrumb";
 import { BriefLink } from "@/components/brief-link";
 import { ClosingCta } from "@/components/closing-cta";
@@ -12,7 +14,20 @@ import { birminghamStill } from "@/lib/media";
 import { pageMetadata } from "@/lib/metadata";
 import { leadPractice, practiceGroups } from "@/lib/practices";
 import { BIRMINGHAM_PATH, METRO_CITIES, PRINCIPAL_NAME, REACH_CITIES } from "@/lib/site";
+import { consultingIndexParams, siteConfig } from "@/lib/site-config";
 import type { Faq } from "@/lib/faqs";
+
+type ConsultingIndexProps = {
+  params: Promise<{ slug?: string[] }>;
+};
+
+export function generateStaticParams() {
+  return consultingIndexParams();
+}
+
+export const dynamic = "force-static";
+
+export const dynamicParams = false;
 
 const crumbs = [
   { name: "Home", path: "/" },
@@ -41,14 +56,22 @@ const localFaqs: readonly Faq[] = [
   },
 ];
 
-export const metadata = pageMetadata({
-  title: "Birmingham Software Consulting",
-  description:
-    "Software consulting based in Birmingham, Alabama. Meetings across Hoover, Vestavia Hills, Homewood, Mountain Brook, Trussville, and Pelham, with reach to Tuscaloosa and Huntsville. Nationwide and remote.",
-  path: BIRMINGHAM_PATH,
-});
+export async function generateMetadata(): Promise<Metadata> {
+  if (!siteConfig.consultingEnabled) {
+    return { robots: { index: false, follow: false } };
+  }
+  return pageMetadata({
+    title: "Birmingham Software Consulting",
+    description:
+      "Software consulting based in Birmingham, Alabama. Meetings across Hoover, Vestavia Hills, Homewood, Mountain Brook, Trussville, and Pelham, with reach to Tuscaloosa and Huntsville. Nationwide and remote.",
+    path: BIRMINGHAM_PATH,
+  });
+}
 
-export default function BirminghamPage() {
+export default async function BirminghamPage({ params }: ConsultingIndexProps) {
+  if (!siteConfig.consultingEnabled) notFound();
+  const { slug } = await params;
+  if (slug && slug.length > 0) notFound();
   return (
     <>
       <JsonLd data={pageJsonLd({ crumbs, faqs: localFaqs, extra: [birminghamPlaceNode()] })} />

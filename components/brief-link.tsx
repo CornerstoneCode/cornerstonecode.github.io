@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CONVERSATION_CTA } from "@/lib/site";
+import { CONTACT_LABEL } from "@/lib/site";
 
 export function CtaLink({
   href,
@@ -30,7 +30,7 @@ export function BriefLink({
   className = "",
   current = false,
   tone = "amber",
-  label = CONVERSATION_CTA,
+  label = CONTACT_LABEL,
 }: {
   className?: string;
   current?: boolean;
