@@ -20,7 +20,7 @@ export const metadata = pageMetadata({
   title: siteConfig.consultingEnabled ? CONVERSATION_CTA : "Contact",
   description: siteConfig.consultingEnabled
     ? "Tell us what you're working on. If we're not the right fit, we'll say so and point you somewhere better. CornerstoneCode, Birmingham, Alabama."
-    : "Contact Mike Gotfryd about open source, speaking, or collaboration. CornerstoneCode, Birmingham, Alabama.",
+    : "Write to me about open source, speaking, or collaboration. Mike Gotfryd, Birmingham, Alabama.",
   path: "/contact",
 });
 

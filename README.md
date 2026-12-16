@@ -1,6 +1,6 @@
-# CornerstoneCode
+# Mike Gotfryd
 
-Personal site for Mike Gotfryd and the CornerstoneCode open source work, published from Birmingham, Alabama.
+Personal website for Mike Gotfryd, in Birmingham, Alabama. Open source is published as CornerstoneCode on GitHub. The site is not a company site while consulting is switched off.
 
 ## Consulting switch
 

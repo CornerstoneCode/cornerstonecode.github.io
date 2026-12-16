@@ -8,16 +8,8 @@ import { ProfileLinks } from "@/components/profile-links";
 import { SoftName } from "@/components/soft-name";
 import { pageJsonLd } from "@/lib/json-ld";
 import { openSourceProjects } from "@/lib/open-source";
-import { showcaseTalks } from "@/lib/profile";
-import {
-  GITHUB_URL,
-  LINKEDIN_URL,
-  LOCATION,
-  PRINCIPAL_MARKS,
-  PRINCIPAL_NAME,
-  PRINCIPAL_ROLE,
-  SESSIONIZE_URL,
-} from "@/lib/site";
+import { showcaseBackground, showcaseCommunity, showcaseLead, showcaseMarks, showcaseStage, showcaseTalks } from "@/lib/profile";
+import { PRINCIPAL_NAME, SESSIONIZE_URL } from "@/lib/site";
 
 const crumbs = [
   { name: "Home", path: "/" },
@@ -35,9 +27,7 @@ export function ShowcaseAbout() {
           <Breadcrumb items={crumbs} tone="light" />
           <p className="kicker mt-8">About</p>
           <h1 className="display mt-4 max-w-4xl text-[clamp(2.4rem,5vw,4.5rem)] text-balance">{PRINCIPAL_NAME}</h1>
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-pretty text-mist">
-            {PRINCIPAL_ROLE} in {LOCATION}. CornerstoneCode is the open source he publishes.
-          </p>
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-pretty text-mist">{showcaseLead}</p>
         </Container>
       </section>
 
@@ -59,46 +49,10 @@ export function ShowcaseAbout() {
               <h2 id="bio-heading" className="display mt-3 text-[clamp(2.2rem,4vw,3.5rem)] text-balance">
                 Engineering, in public.
               </h2>
-              <p className="mt-4 text-base leading-relaxed text-pretty text-body">
-                {PRINCIPAL_NAME} designs and builds production software. The work is .NET and Azure, enterprise agentic AI,
-                and the integrations between the systems an organization already runs. He publishes the tools from that
-                work as CornerstoneCode, under the MIT license, so anyone can read them.
-              </p>
-              <p className="mt-4 text-base leading-relaxed text-pretty text-body">
-                He speaks, mentors, and takes part in Birmingham community events. The{" "}
-                <a
-                  href={SESSIONIZE_URL}
-                  className="font-semibold text-bronze underline decoration-bronze/40 underline-offset-4 hover:text-bronze-hover"
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  Sessionize profile
-                  <span className="sr-only"> (opens in a new tab)</span>
-                </a>{" "}
-                is the speaker bio.{" "}
-                <a
-                  href={LINKEDIN_URL}
-                  className="font-semibold text-bronze underline decoration-bronze/40 underline-offset-4 hover:text-bronze-hover"
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  LinkedIn
-                  <span className="sr-only"> (opens in a new tab)</span>
-                </a>{" "}
-                carries the community side, and the code is on{" "}
-                <a
-                  href={GITHUB_URL}
-                  className="font-semibold text-bronze underline decoration-bronze/40 underline-offset-4 hover:text-bronze-hover"
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  GitHub
-                  <span className="sr-only"> (opens in a new tab)</span>
-                </a>
-                .
-              </p>
+              <p className="mt-4 text-base leading-relaxed text-pretty text-body">{showcaseBackground}</p>
+              <p className="mt-4 text-base leading-relaxed text-pretty text-body">{showcaseCommunity}</p>
               <ul className="mt-5 flex flex-wrap gap-2">
-                {PRINCIPAL_MARKS.map((mark) => (
+                {showcaseMarks.map((mark) => (
                   <li key={mark} className="border border-line bg-bone px-3 py-1.5 text-xs font-medium text-copy">
                     {mark}
                   </li>
@@ -118,7 +72,7 @@ export function ShowcaseAbout() {
           <h2 id="speaking-heading" className="display mt-3 max-w-3xl text-[clamp(2rem,4vw,3.25rem)] text-balance">
             Talks
           </h2>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-body">Session titles from the Sessionize profile.</p>
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-body">{showcaseStage}</p>
           <ul className="mt-6 border-t border-line">
             {showcaseTalks.map((title, index) => (
               <li key={title} className="border-b border-line">

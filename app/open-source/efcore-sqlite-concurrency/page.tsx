@@ -8,6 +8,7 @@ import { SoftName } from "@/components/soft-name";
 import { openSourceNodes, pageJsonLd } from "@/lib/json-ld";
 import { pageMetadata } from "@/lib/metadata";
 import { efcoreMechanisms, efcoreProject, efcoreStops, openSourceCrumb } from "@/lib/open-source";
+import { siteConfig } from "@/lib/site-config";
 
 const crumbs = [
   { name: "Home", path: "/" },
@@ -70,7 +71,10 @@ export default function EfcoreSqliteConcurrencyPage() {
             Source and license
           </h2>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-body">
-            {efcoreProject.name} is free under the MIT license. We maintain the repository and the NuGet package.
+            {efcoreProject.name} is free under the MIT license.{" "}
+            {siteConfig.consultingEnabled
+              ? "We maintain the repository and the NuGet package."
+              : "I maintain the repository and the NuGet package."}
           </p>
           <ExternalLinks links={efcoreProject.links} tone="dark" />
           <OpenSourceSignoff />

@@ -2,7 +2,7 @@
  * One switch for the consulting practice.
  *
  * `consultingEnabled` is false, so the public site is a personal showcase for
- * Mike Gotfryd and the CornerstoneCode open source work. Consulting page code
+ * Mike Gotfryd. Open source is published as CornerstoneCode on GitHub. Consulting page code
  * and copy stay in the repo. While the flag is false, the routes below are
  * omitted from the published static export (prerendered as not-found, then
  * deleted from `out/`), and they are

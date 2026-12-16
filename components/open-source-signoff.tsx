@@ -1,6 +1,6 @@
 import { TextLink } from "@/components/brief-link";
 import { siteConfig } from "@/lib/site-config";
-import { LOCATION, OPEN_SOURCE_PATH, PRINCIPAL_NAME, SITE_NAME } from "@/lib/site";
+import { OPEN_SOURCE_PATH, SITE_NAME } from "@/lib/site";
 
 export function OpenSourceSignoff() {
   if (siteConfig.consultingEnabled) {
@@ -20,7 +20,7 @@ export function OpenSourceSignoff() {
   return (
     <>
       <p className="mt-12 max-w-xl text-base leading-relaxed text-body">
-        {SITE_NAME} is the open source work of {PRINCIPAL_NAME} in {LOCATION}.
+        Open source published as {SITE_NAME} on GitHub.
       </p>
       <div className="mt-2 flex flex-col items-start">
         <TextLink href={OPEN_SOURCE_PATH}>Open source</TextLink>

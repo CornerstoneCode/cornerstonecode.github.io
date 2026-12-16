@@ -1,3 +1,5 @@
+import { BRAND_NAME } from "@/lib/site";
+
 export function Mark({ className = "size-8" }: { className?: string }) {
   return (
     <svg viewBox="0 0 32 32" aria-hidden="true" className={className}>
@@ -12,7 +14,7 @@ export function Wordmark() {
   return (
     <span className="inline-flex items-center gap-2.5">
       <Mark />
-      <span className="font-display text-[15px] font-medium tracking-[-0.03em]">CornerstoneCode</span>
+      <span className="font-display text-[15px] font-medium tracking-[-0.03em]">{BRAND_NAME}</span>
     </span>
   );
 }

@@ -7,6 +7,7 @@ import { PointList } from "@/components/point-list";
 import { openSourceNodes, pageJsonLd } from "@/lib/json-ld";
 import { pageMetadata } from "@/lib/metadata";
 import { deployslimAssets, deployslimProject, deployslimRuns, openSourceCrumb } from "@/lib/open-source";
+import { siteConfig } from "@/lib/site-config";
 
 const crumbs = [
   { name: "Home", path: "/" },
@@ -64,7 +65,10 @@ export default function DeploySlimPage() {
             Source and license
           </h2>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-body">
-            {deployslimProject.name} is free under the MIT license. We maintain the action in the CornerstoneCode GitHub organization.
+            {deployslimProject.name} is free under the MIT license.{" "}
+            {siteConfig.consultingEnabled
+              ? "We maintain the action in the CornerstoneCode GitHub organization."
+              : "I maintain the action. Open source published as CornerstoneCode on GitHub."}
           </p>
           <ExternalLinks links={deployslimProject.links} tone="dark" />
           <OpenSourceSignoff />

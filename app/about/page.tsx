@@ -8,6 +8,7 @@ import { PracticeBands } from "@/components/practice-bands";
 import { JsonLd } from "@/components/json-ld";
 import { pageJsonLd } from "@/lib/json-ld";
 import { pageMetadata } from "@/lib/metadata";
+import { showcaseLead } from "@/lib/profile";
 import { siteConfig } from "@/lib/site-config";
 import {
   BIRMINGHAM_PATH,
@@ -94,7 +95,7 @@ export const metadata = pageMetadata({
   title: "About",
   description: siteConfig.consultingEnabled
     ? "Mike Gotfryd leads CornerstoneCode. He is an enterprise AI and software engineering leader who turns ambitious technology into reliable, production-grade systems."
-    : "Mike Gotfryd is an engineering leader and principal architect. He publishes open source as CornerstoneCode, speaks, and mentors in Birmingham, Alabama.",
+    : showcaseLead,
   path: "/about",
 });
 

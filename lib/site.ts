@@ -26,6 +26,12 @@ export const SITE_NAME = "CornerstoneCode";
 
 export const PRINCIPAL_NAME = "Mike Gotfryd";
 
+/** Visible site name. Mike Gotfryd while consulting is off. */
+export const BRAND_NAME = siteConfig.consultingEnabled ? SITE_NAME : PRINCIPAL_NAME;
+
+/** Title joiner. The personal site uses a bar, not a dot. */
+export const TITLE_JOIN = siteConfig.consultingEnabled ? " · " : " | ";
+
 export const PRINCIPAL_ROLE = siteConfig.consultingEnabled
   ? "Founder & Principal"
   : "Engineering leader and principal architect";
@@ -70,17 +76,17 @@ export const HERO_LINE_TWO = siteConfig.consultingEnabled ? "Put AI to work on t
 
 export const HERO_SUPPORT = siteConfig.consultingEnabled
   ? "We serve organizations that run many business systems. Deep ERP and SaaS integration and governed, production AI agents set this work apart."
-  : "Engineering leader and principal architect. .NET and Azure, enterprise agentic AI, and the integrations between systems. Published as CornerstoneCode.";
+  : "I build enterprise software in .NET and Azure, including agentic AI and the integrations between systems. Open source published as CornerstoneCode on GitHub.";
 
-export const HOME_TITLE = siteConfig.consultingEnabled ? `${SITE_NAME} | ${consultingHeadline}` : `${PRINCIPAL_NAME} | ${SITE_NAME}`;
+export const HOME_TITLE = siteConfig.consultingEnabled ? `${SITE_NAME} | ${consultingHeadline}` : PRINCIPAL_NAME;
 
 export const SITE_DESCRIPTION = siteConfig.consultingEnabled
   ? "CornerstoneCode connects ERP and SaaS systems and runs governed production AI agents for organizations with many business systems."
-  : "Mike Gotfryd is an engineering leader and principal architect in Birmingham, Alabama. CornerstoneCode publishes his open source for .NET, Azure, and enterprise agentic AI.";
+  : "Mike Gotfryd is a software engineering leader who turns complex business challenges into reliable, scalable enterprise systems.";
 
 export const SOCIAL_ALT = siteConfig.consultingEnabled
   ? `${SITE_NAME}. ${consultingHeadline}. ${LOCATION}.`
-  : `${PRINCIPAL_NAME}. Open source from ${SITE_NAME}. ${LOCATION}.`;
+  : `${PRINCIPAL_NAME}. Open source published as ${SITE_NAME} on GitHub. ${LOCATION}.`;
 
 export const SUPPORT_NOTE =
   "After a release, a monthly retainer covers hosting and maintenance, or managed care for an integration.";

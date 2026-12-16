@@ -17,16 +17,15 @@ const crumbs = [
 const contactFaqs: readonly Faq[] = [
   {
     question: "What is this note for?",
-    answer:
-      "Open source, speaking, or collaboration. Name the project or the event if there is one. The message goes to Mike Gotfryd.",
+    answer: "Open source, speaking, or collaboration. Name the project or the event if there is one.",
   },
   {
-    question: "Where is Mike based?",
-    answer: `${PRINCIPAL_NAME} is based in ${LOCATION}.`,
+    question: "Where are you based?",
+    answer: `I am based in ${LOCATION}.`,
   },
   {
     question: "Where is the source?",
-    answer: `The repositories are in the CornerstoneCode organization on GitHub: ${GITHUB_URL}.`,
+    answer: `Open source published as CornerstoneCode on GitHub: ${GITHUB_URL}.`,
   },
 ];
 
@@ -41,7 +40,7 @@ export function ShowcaseContact() {
             <p className="kicker mt-10">Contact</p>
             <h1 className="display mt-6 max-w-3xl text-[clamp(2.7rem,6vw,5.25rem)] text-balance">Contact</h1>
             <p className="mt-8 max-w-xl text-xl leading-relaxed text-pretty text-mist">
-              A note about open source, speaking, or collaboration.
+              Write to me about open source, speaking, or collaboration.
             </p>
           </div>
           <div className="lg:col-span-4 lg:col-start-9">
@@ -57,7 +56,7 @@ export function ShowcaseContact() {
       <section className="bg-bone">
         <Container className="grid grid-cols-12 gap-x-6 gap-y-12 py-10 lg:py-14">
           <div className="col-span-12 lg:col-span-4">
-            <h2 className="sr-only">How to reach Mike</h2>
+            <h2 className="sr-only">How to reach me</h2>
             <dl className="border-t border-line">
               <div className="border-b border-line py-4">
                 <dt className="kicker kicker-quiet">Email</dt>

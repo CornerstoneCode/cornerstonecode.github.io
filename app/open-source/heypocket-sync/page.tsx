@@ -15,6 +15,7 @@ import {
   heypocketWrites,
   openSourceCrumb,
 } from "@/lib/open-source";
+import { siteConfig } from "@/lib/site-config";
 import { HEYPOCKET_SYNC_PATH } from "@/lib/site";
 
 const crumbs = [{ name: "Home", path: "/" }, openSourceCrumb, heypocketCrumb];
@@ -97,7 +98,10 @@ export default function HeyPocketSyncPage() {
             Source and license
           </h2>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-body">
-            {HEYPOCKET_SYNC_TITLE} is free under the MIT license. We maintain the repository, the project site, and the listing in the Obsidian community plugin directory.
+            {HEYPOCKET_SYNC_TITLE} is free under the MIT license.{" "}
+            {siteConfig.consultingEnabled
+              ? "We maintain the repository, the project site, and the listing in the Obsidian community plugin directory."
+              : "I maintain the repository, the project site, and the listing in the Obsidian community plugin directory."}
           </p>
           <ExternalLinks links={heypocketProject.links} tone="dark" />
           <OpenSourceSignoff />

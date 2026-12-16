@@ -1,11 +1,13 @@
+import { siteConfig } from "@/lib/site-config";
 import { DEPLOYSLIM_PATH, EFCORE_SQLITE_PATH, HEYPOCKET_SYNC_PATH, OPEN_SOURCE_PATH } from "@/lib/site";
 
 export const OPEN_SOURCE_UPDATED = "2026-12-13";
 
 export const OPEN_SOURCE_TITLE = "Open Source";
 
-export const OPEN_SOURCE_DESCRIPTION =
-  "CornerstoneCode maintains production-grade open-source software under the MIT license: developer tools, libraries, and plugins anyone can inspect, use, and contribute to.";
+export const OPEN_SOURCE_DESCRIPTION = siteConfig.consultingEnabled
+  ? "CornerstoneCode maintains production-grade open-source software under the MIT license: developer tools, libraries, and plugins anyone can inspect, use, and contribute to."
+  : "I maintain MIT-licensed developer tools, libraries, and plugins. Open source published as CornerstoneCode on GitHub.";
 
 export const MIT_LICENSE_URL = "https://opensource.org/licenses/MIT";
 
@@ -346,7 +348,9 @@ export const openSourcePractices: readonly OpenSourcePoint[] = [
   {
     label: "Operational problems",
     detail:
-      "We publish tools for problems that show up in real systems: a locked SQLite database, static assets sent uncompressed, and notes that should stay local Markdown.",
+      siteConfig.consultingEnabled
+        ? "We publish tools for problems that show up in real systems: a locked SQLite database, static assets sent uncompressed, and notes that should stay local Markdown."
+        : "I publish tools for problems that show up in real systems: a locked SQLite database, static assets sent uncompressed, and notes that should stay local Markdown.",
   },
   {
     label: "Documentation and tests",
@@ -354,7 +358,9 @@ export const openSourcePractices: readonly OpenSourcePoint[] = [
   },
   {
     label: "Issues and pull requests",
-    detail: "Both are welcome on the project repository, or from the CornerstoneCode GitHub organization.",
+    detail: siteConfig.consultingEnabled
+      ? "Both are welcome on the project repository, or from the CornerstoneCode GitHub organization."
+      : "Both are welcome on the project repository, or from github.com/CornerstoneCode.",
   },
 ];
 

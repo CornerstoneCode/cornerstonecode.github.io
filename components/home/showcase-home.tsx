@@ -10,7 +10,7 @@ import { ProfileLinks } from "@/components/profile-links";
 import { SoftName } from "@/components/soft-name";
 import { homeJsonLd } from "@/lib/json-ld";
 import { clips } from "@/lib/media";
-import { showcaseTalks } from "@/lib/profile";
+import { showcaseBackground, showcaseCommunity, showcaseLead, showcaseMarks, showcaseStage, showcaseTalks } from "@/lib/profile";
 import { openSourceProjects } from "@/lib/open-source";
 import {
   CONTACT_LABEL,
@@ -18,10 +18,8 @@ import {
   HERO_LINE_ONE,
   HERO_LINE_TWO,
   HERO_SUPPORT,
-  LINKEDIN_URL,
   LOCATION,
   OPEN_SOURCE_PATH,
-  PRINCIPAL_MARKS,
   PRINCIPAL_NAME,
   PRINCIPAL_ROLE,
   SESSIONIZE_URL,
@@ -30,7 +28,7 @@ import {
 const focus = [
   [".NET and Azure", "Principal architect"],
   ["Agentic AI", "Enterprise integrations"],
-  ["Open source", "Published as CornerstoneCode"],
+  ["Open source", "CornerstoneCode on GitHub"],
   ["Birmingham", "Community and mentoring"],
 ] as const;
 
@@ -98,23 +96,13 @@ export function ShowcaseHome() {
               {PRINCIPAL_NAME}
             </h2>
             <p className="mt-3 text-lg text-bronze">{PRINCIPAL_ROLE}</p>
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-pretty text-copy">
-              {PRINCIPAL_NAME} is an engineering leader and principal architect. He works in .NET and Azure, on enterprise
-              agentic AI, and on the integrations that let those systems work together. CornerstoneCode is where that work
-              is published in the open. The speaker bio is on{" "}
-              <a
-                href={SESSIONIZE_URL}
-                className="font-semibold underline decoration-line underline-offset-4 hover:text-bronze hover:decoration-bronze"
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                Sessionize
-                <span className="sr-only"> (opens in a new tab)</span>
-              </a>
-              .
-            </p>
+            <div className="mt-6 max-w-xl space-y-4 text-base leading-relaxed text-pretty text-copy">
+              <p>{showcaseLead}</p>
+              <p>{showcaseBackground}</p>
+              <p>{showcaseCommunity}</p>
+            </div>
             <ul className="mt-6 flex flex-wrap gap-2">
-              {PRINCIPAL_MARKS.map((mark) => (
+              {showcaseMarks.map((mark) => (
                 <li key={mark} className="border border-line bg-bone px-3 py-1.5 text-xs font-medium text-copy">
                   {mark}
                 </li>
@@ -181,20 +169,7 @@ export function ShowcaseHome() {
             <h2 id="talks-heading" className="display mt-4 text-[clamp(2.5rem,5.5vw,4.5rem)] text-balance">
               Speaking, mentoring, and Birmingham.
             </h2>
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-pretty text-body">
-              The writing lives with the projects and the talks: READMEs, notes, and the sessions below. He also mentors
-              and takes part in Birmingham community events.{" "}
-              <a
-                href={LINKEDIN_URL}
-                className="font-semibold text-copy underline decoration-line underline-offset-4 hover:text-bronze hover:decoration-bronze"
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                LinkedIn
-                <span className="sr-only"> (opens in a new tab)</span>
-              </a>{" "}
-              is where that side of the work shows up.
-            </p>
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-pretty text-body">{showcaseStage}</p>
             <div className="mt-6">
               <ProfileLinks />
             </div>

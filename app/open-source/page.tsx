@@ -37,7 +37,7 @@ export default function OpenSourcePage() {
           <Breadcrumb items={crumbs} tone="light" />
           <p className="kicker mt-10">Open source</p>
           <h1 className="display mt-6 max-w-4xl text-[clamp(2.7rem,6vw,5.5rem)] text-balance">
-            Developer tools we maintain in public.
+            {siteConfig.consultingEnabled ? "Developer tools we maintain in public." : "Developer tools I maintain in public."}
           </h1>
           <p className="mt-8 max-w-2xl text-xl leading-relaxed text-pretty text-mist">{OPEN_SOURCE_DESCRIPTION}</p>
           <ExternalLinks links={orgLink} tone="light" />
@@ -79,7 +79,7 @@ export default function OpenSourcePage() {
         <Container className="py-12 lg:py-16">
           <p className="kicker">Maintenance</p>
           <h2 id="maintain-heading" className="display mt-4 max-w-3xl text-[clamp(2.2rem,4.5vw,3.75rem)] text-balance">
-            How we contribute and maintain
+            {siteConfig.consultingEnabled ? "How we contribute and maintain" : "How I contribute and maintain"}
           </h2>
           <PointList items={openSourcePractices} />
         </Container>
@@ -92,7 +92,9 @@ export default function OpenSourcePage() {
             Issues and pull requests are welcome.
           </h2>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-mist">
-            Start from the organization, or open an issue on the project you are using.
+            {siteConfig.consultingEnabled
+              ? "Start from the organization, or open an issue on the project you are using."
+              : "Start from github.com/CornerstoneCode, or open an issue on the project you are using."}
           </p>
           <p className="mt-6">
             <a

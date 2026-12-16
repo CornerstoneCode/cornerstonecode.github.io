@@ -6,7 +6,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { SkipLink } from "@/components/skip-link";
 import { siteConfig } from "@/lib/site-config";
-import { PRINCIPAL_NAME, SITE_DESCRIPTION, SITE_NAME, SITE_URL, SOCIAL_ALT } from "@/lib/site";
+import { BRAND_NAME, PRINCIPAL_NAME, SITE_DESCRIPTION, SITE_NAME, SITE_URL, SOCIAL_ALT, TITLE_JOIN } from "@/lib/site";
 import "./globals.css";
 
 const inter = Inter({
@@ -27,11 +27,11 @@ const jetbrains = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: siteConfig.consultingEnabled ? `${SITE_NAME}: Software consultancy` : `${PRINCIPAL_NAME} | ${SITE_NAME}`,
-    template: `%s · ${SITE_NAME}`,
+    default: siteConfig.consultingEnabled ? `${SITE_NAME}: Software consultancy` : PRINCIPAL_NAME,
+    template: `%s${TITLE_JOIN}${BRAND_NAME}`,
   },
   description: SITE_DESCRIPTION,
-  applicationName: SITE_NAME,
+  applicationName: BRAND_NAME,
   authors: [{ name: PRINCIPAL_NAME, url: SITE_URL }],
   creator: PRINCIPAL_NAME,
   robots: { index: true, follow: true },

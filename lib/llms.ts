@@ -3,6 +3,7 @@ import { getPillar } from "@/lib/services";
 import { pillarPath } from "@/lib/slugs";
 import { practiceGroups } from "@/lib/practices";
 import { OPEN_SOURCE_DESCRIPTION, openSourceProjects } from "@/lib/open-source";
+import { showcaseCommunity } from "@/lib/profile";
 import { siteConfig } from "@/lib/site-config";
 import {
   absoluteUrl,
@@ -53,14 +54,14 @@ function practiceLines(): string {
 
 function showcaseLlms(): string {
   const openSource = [
-    `- [Open Source](${absoluteUrl(OPEN_SOURCE_PATH)}): ${OPEN_SOURCE_DESCRIPTION} Organization: ${GITHUB_URL}.`,
+    `- [Open Source](${absoluteUrl(OPEN_SOURCE_PATH)}): ${OPEN_SOURCE_DESCRIPTION} GitHub: ${GITHUB_URL}.`,
     ...openSourceProjects.map((project) => {
       const links = project.links.map((link) => `${link.label}: ${link.href}.`).join(" ");
       return `- [${project.name}](${absoluteUrl(project.path)}): ${project.description} ${links}`;
     }),
   ].join("\n");
 
-  return `# ${SITE_NAME}
+  return `# ${PRINCIPAL_NAME}
 
 > ${SITE_DESCRIPTION}
 
@@ -72,7 +73,7 @@ ${openSource}
 
 - [Home](${absoluteUrl("/")}): ${HERO_HEADLINE}. ${HERO_SUPPORT}
 - [Open source](${absoluteUrl(OPEN_SOURCE_PATH)}): ${OPEN_SOURCE_DESCRIPTION}
-- [About](${absoluteUrl("/about")}): ${PRINCIPAL_NAME}, ${PRINCIPAL_ROLE}. ${PRINCIPAL_CREDENTIALS}
+- [About](${absoluteUrl("/about")}): ${SITE_DESCRIPTION} ${showcaseCommunity}
 - [Contact](${absoluteUrl("/contact")}): Notes about open source, speaking, or collaboration. Email ${CONTACT_EMAIL}.
 
 ## Elsewhere

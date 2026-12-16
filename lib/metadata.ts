@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { SITE_NAME, SOCIAL_ALT } from "@/lib/site";
+import { BRAND_NAME, SOCIAL_ALT, TITLE_JOIN } from "@/lib/site";
 
 const socialImage = {
   url: "/og.png",
@@ -28,14 +28,14 @@ export function pageMetadata({
   /** Home page while the site is a personal showcase. */
   profile?: boolean;
 }): Metadata {
-  const socialTitle = absolute ? title : `${title} · ${SITE_NAME}`;
+  const socialTitle = absolute ? title : `${title}${TITLE_JOIN}${BRAND_NAME}`;
   const canonical = canonicalPath(path);
   const openGraph = profile
     ? {
         title: socialTitle,
         description,
         url: canonical,
-        siteName: SITE_NAME,
+        siteName: BRAND_NAME,
         locale: "en_US",
         type: "profile" as const,
         firstName: "Mike",
@@ -47,7 +47,7 @@ export function pageMetadata({
         title: socialTitle,
         description,
         url: canonical,
-        siteName: SITE_NAME,
+        siteName: BRAND_NAME,
         locale: "en_US",
         type: "website" as const,
         images: [socialImage],

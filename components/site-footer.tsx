@@ -102,11 +102,9 @@ function ShowcaseFooter({ year }: { year: number }) {
             <Link href="/" className="text-bone">
               <Wordmark />
             </Link>
-            <p className="display mt-6 max-w-xl text-[clamp(1.8rem,3vw,2.6rem)]">Open source from {LOCATION}.</p>
+            <p className="display mt-6 max-w-xl text-[clamp(1.6rem,2.6vw,2.4rem)]">Open source published as {SITE_NAME} on GitHub.</p>
           </div>
-          <p className="max-w-xs text-sm leading-relaxed text-mist">
-            {PRINCIPAL_NAME} publishes {SITE_NAME}.
-          </p>
+          <p className="max-w-xs text-sm leading-relaxed text-mist">{LOCATION}</p>
         </div>
         <div className="mt-12 grid gap-10 border-t border-ink-line pt-8 sm:grid-cols-2">
           <div>
@@ -140,7 +138,7 @@ function ShowcaseFooter({ year }: { year: number }) {
       <div className="border-t border-ink-line">
         <Container className="flex flex-col gap-2 py-4 sm:flex-row sm:items-center sm:justify-between">
           <p className="kicker kicker-quiet">
-            © {year} {SITE_NAME}
+            © {year} {PRINCIPAL_NAME}
           </p>
           <ObfuscatedEmail className="inline-flex min-h-11 items-center text-sm text-mist hover:text-bone" />
         </Container>
