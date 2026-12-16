@@ -15,7 +15,8 @@ import {
   openSourcePractices,
   openSourceProjects,
 } from "@/lib/open-source";
-import { GITHUB_URL, OPEN_SOURCE_PATH } from "@/lib/site";
+import { siteConfig } from "@/lib/site-config";
+import { CONTACT_LABEL, CONVERSATION_CTA, GITHUB_URL, OPEN_SOURCE_PATH } from "@/lib/site";
 
 const crumbs = [{ name: "Home", path: "/" }, openSourceCrumb];
 
@@ -36,7 +37,7 @@ export default function OpenSourcePage() {
           <Breadcrumb items={crumbs} tone="light" />
           <p className="kicker mt-10">Open source</p>
           <h1 className="display mt-6 max-w-4xl text-[clamp(2.7rem,6vw,5.5rem)] text-balance">
-            Developer tools we maintain in public.
+            {siteConfig.consultingEnabled ? "Developer tools we maintain in public." : "Developer tools I maintain in public."}
           </h1>
           <p className="mt-8 max-w-2xl text-xl leading-relaxed text-pretty text-mist">{OPEN_SOURCE_DESCRIPTION}</p>
           <ExternalLinks links={orgLink} tone="light" />
@@ -78,7 +79,7 @@ export default function OpenSourcePage() {
         <Container className="py-12 lg:py-16">
           <p className="kicker">Maintenance</p>
           <h2 id="maintain-heading" className="display mt-4 max-w-3xl text-[clamp(2.2rem,4.5vw,3.75rem)] text-balance">
-            How we contribute and maintain
+            {siteConfig.consultingEnabled ? "How we contribute and maintain" : "How I contribute and maintain"}
           </h2>
           <PointList items={openSourcePractices} />
         </Container>
@@ -91,7 +92,9 @@ export default function OpenSourcePage() {
             Issues and pull requests are welcome.
           </h2>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-mist">
-            Start from the organization, or open an issue on the project you are using.
+            {siteConfig.consultingEnabled
+              ? "Start from the organization, or open an issue on the project you are using."
+              : "Start from github.com/CornerstoneCode, or open an issue on the project you are using."}
           </p>
           <p className="mt-6">
             <a
@@ -108,20 +111,25 @@ export default function OpenSourcePage() {
         <div aria-hidden="true" className="bronze-wash pointer-events-none absolute inset-0" />
         <Container className="relative py-12 lg:py-16">
           <h2 id="close-heading" className="display max-w-4xl text-[clamp(2.4rem,5vw,4.5rem)] text-balance">
-            If a team needs more than the published code.
+            {siteConfig.consultingEnabled ? "If a team needs more than the published code." : "Questions about a project, a talk, or a collaboration."}
           </h2>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-pretty text-mist">
-            Explore the GitHub organization, or contact us about a custom extension or commercial support.
+            {siteConfig.consultingEnabled
+              ? "Explore the GitHub organization, or contact us about a custom extension or commercial support."
+              : "The repositories are the source of truth. A note is welcome about the code, a speaking invitation, or working on something in the open."}
           </p>
           <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
             <a
               href={GITHUB_URL}
               className="btn-amber inline-flex min-h-11 items-center justify-center px-5 text-center text-sm font-semibold"
+              rel="noopener noreferrer"
+              target="_blank"
             >
               GitHub organization
+              <span className="sr-only"> (opens in a new tab)</span>
             </a>
             <TextLink href="/contact" tone="light">
-              Contact
+              {siteConfig.consultingEnabled ? CONVERSATION_CTA : CONTACT_LABEL}
             </TextLink>
           </div>
         </Container>

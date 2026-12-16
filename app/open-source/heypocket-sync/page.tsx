@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { Breadcrumb } from "@/components/breadcrumb";
-import { TextLink } from "@/components/brief-link";
 import { Container } from "@/components/container";
+import { OpenSourceSignoff } from "@/components/open-source-signoff";
 import { ExternalLinks } from "@/components/external-links";
 import { JsonLd } from "@/components/json-ld";
 import { heypocketSyncNodes, pageJsonLd } from "@/lib/json-ld";
@@ -15,7 +15,8 @@ import {
   heypocketWrites,
   openSourceCrumb,
 } from "@/lib/open-source";
-import { HEYPOCKET_SYNC_PATH, OPEN_SOURCE_PATH, SITE_NAME } from "@/lib/site";
+import { siteConfig } from "@/lib/site-config";
+import { HEYPOCKET_SYNC_PATH } from "@/lib/site";
 
 const crumbs = [{ name: "Home", path: "/" }, openSourceCrumb, heypocketCrumb];
 
@@ -97,16 +98,13 @@ export default function HeyPocketSyncPage() {
             Source and license
           </h2>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-body">
-            {HEYPOCKET_SYNC_TITLE} is free under the MIT license. We maintain the repository, the project site, and the listing in the Obsidian community plugin directory.
+            {HEYPOCKET_SYNC_TITLE} is free under the MIT license.{" "}
+            {siteConfig.consultingEnabled
+              ? "We maintain the repository, the project site, and the listing in the Obsidian community plugin directory."
+              : "I maintain the repository, the project site, and the listing in the Obsidian community plugin directory."}
           </p>
           <ExternalLinks links={heypocketProject.links} tone="dark" />
-          <p className="mt-12 max-w-xl text-base leading-relaxed text-body">
-            {SITE_NAME} is a founder-led software consultancy in Birmingham, Alabama, working with clients nationwide and remote.
-          </p>
-          <div className="mt-2 flex flex-col items-start">
-            <TextLink href={OPEN_SOURCE_PATH}>Open source</TextLink>
-            <TextLink href="/about">About the practice</TextLink>
-          </div>
+          <OpenSourceSignoff />
         </Container>
       </section>
     </>

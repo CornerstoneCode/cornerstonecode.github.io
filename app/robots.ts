@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { consultingPaths, siteConfig } from "@/lib/site-config";
 import { absoluteUrl, SITE_URL } from "@/lib/site";
 
 export const dynamic = "force-static";
@@ -19,11 +20,16 @@ const aiCrawlers = [
 ];
 
 export default function robots(): MetadataRoute.Robots {
+  const rule = (userAgent: string) =>
+    siteConfig.consultingEnabled
+      ? { userAgent, allow: "/" }
+      : {
+          userAgent,
+          allow: "/",
+          disallow: [...consultingPaths],
+        };
   return {
-    rules: [
-      { userAgent: "*", allow: "/" },
-      ...aiCrawlers.map((userAgent) => ({ userAgent, allow: "/" })),
-    ],
+    rules: [rule("*"), ...aiCrawlers.map((userAgent) => rule(userAgent))],
     sitemap: absoluteUrl("/sitemap.xml"),
     host: SITE_URL,
   };

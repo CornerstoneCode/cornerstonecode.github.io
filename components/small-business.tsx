@@ -17,11 +17,8 @@ export function SmallBusinessConnect() {
         <p className="mt-8 max-w-xl text-base leading-relaxed text-mist">
           The quote depends on which systems are in the job. You receive a fixed quote after a call.
         </p>
-        <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+        <div className="mt-8">
           <BriefLink />
-          <TextLink href="/contact" tone="light">
-            Get a quote
-          </TextLink>
         </div>
       </Container>
     </section>

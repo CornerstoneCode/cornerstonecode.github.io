@@ -1,18 +1,20 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ShowcaseAbout } from "@/components/about/showcase-about";
 import { Breadcrumb } from "@/components/breadcrumb";
 import { ClosingCta } from "@/components/closing-cta";
 import { Container } from "@/components/container";
+import { PracticeBands } from "@/components/practice-bands";
 import { JsonLd } from "@/components/json-ld";
 import { pageJsonLd } from "@/lib/json-ld";
 import { pageMetadata } from "@/lib/metadata";
+import { showcaseLead } from "@/lib/profile";
+import { siteConfig } from "@/lib/site-config";
 import {
   BIRMINGHAM_PATH,
   GITHUB_URL,
-  HEYPOCKET_SYNC_PATH,
   LINKEDIN_URL,
   LOCATION,
-  OPEN_SOURCE_PATH,
   PRINCIPAL_MARKS,
   PRINCIPAL_NAME,
   PRINCIPAL_ROLE,
@@ -91,12 +93,18 @@ const work = [
 
 export const metadata = pageMetadata({
   title: "About",
-  description:
-    "Mike Gotfryd leads CornerstoneCode. He is an enterprise AI and software engineering leader who turns ambitious technology into reliable, production-grade systems.",
+  description: siteConfig.consultingEnabled
+    ? "Mike Gotfryd leads CornerstoneCode. He is an enterprise AI and software engineering leader who turns ambitious technology into reliable, production-grade systems."
+    : showcaseLead,
   path: "/about",
 });
 
 export default function AboutPage() {
+  if (!siteConfig.consultingEnabled) return <ShowcaseAbout />;
+  return <ConsultingAbout />;
+}
+
+function ConsultingAbout() {
   return (
     <>
       <JsonLd data={pageJsonLd({ crumbs, firm: true })} />
@@ -107,7 +115,7 @@ export default function AboutPage() {
           <Breadcrumb items={crumbs} tone="light" />
           <p className="kicker mt-8">About</p>
           <h1 className="display mt-4 max-w-4xl text-[clamp(2.4rem,5vw,4.5rem)] text-balance">
-            We build, connect and lead the software a business depends on.
+            We connect the systems an organization runs, and we put AI to work on them.
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-pretty text-mist">
             CornerstoneCode is a senior-led software firm in{" "}
@@ -249,29 +257,13 @@ export default function AboutPage() {
       </section>
 
       <section className="border-t border-line bg-bone" aria-labelledby="do-heading">
-        <Container className="grid gap-3 py-10 sm:grid-cols-2 lg:py-14">
-          <div className="card-rule border border-line bg-paper p-5">
-            <h2 id="do-heading" className="text-lg font-medium tracking-tight">
-              What we do
-            </h2>
-            <p className="mt-3 text-sm leading-relaxed text-body">
-              We build custom software, connect the systems you already use, modernize applications that have aged,
-              provide fractional technical leadership, and bring in AI where it is worth it, with limits.
-            </p>
-          </div>
-          <div className="card-rule border border-line bg-paper p-5">
-            <h2 className="text-lg font-medium tracking-tight">Open source</h2>
-            <p className="mt-3 text-sm leading-relaxed text-body">
-              The{" "}
-              <Link href={OPEN_SOURCE_PATH} className="font-semibold text-bronze underline decoration-bronze/40 underline-offset-4 hover:text-bronze-hover">
-                open-source sector
-              </Link>{" "}
-              is where we maintain MIT-licensed developer tools in public.{" "}
-              <Link href={HEYPOCKET_SYNC_PATH} className="font-semibold text-bronze underline decoration-bronze/40 underline-offset-4 hover:text-bronze-hover">
-                HeyPocket Sync
-              </Link>{" "}
-              writes HeyPocket summaries, action items, and transcripts into local Markdown notes.
-            </p>
+        <Container className="py-10 lg:py-14">
+          <p className="kicker">What we do</p>
+          <h2 id="do-heading" className="display mt-4 max-w-4xl text-[clamp(2rem,4vw,3.25rem)] text-balance">
+            Connect. AI. Modernize and build. Open source.
+          </h2>
+          <div className="mt-10">
+            <PracticeBands />
           </div>
         </Container>
       </section>

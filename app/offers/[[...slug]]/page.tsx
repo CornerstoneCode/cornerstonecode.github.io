@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { Breadcrumb } from "@/components/breadcrumb";
 import { BriefLink } from "@/components/brief-link";
 import { Container } from "@/components/container";
@@ -8,19 +10,40 @@ import { offerFaqs } from "@/lib/faqs";
 import { pageJsonLd } from "@/lib/json-ld";
 import { pageMetadata } from "@/lib/metadata";
 import { FEE_CREDIT, offers, offersDescription } from "@/lib/offers";
+import { consultingIndexParams, siteConfig } from "@/lib/site-config";
+
+type ConsultingIndexProps = {
+  params: Promise<{ slug?: string[] }>;
+};
+
+export function generateStaticParams() {
+  return consultingIndexParams();
+}
+
+export const dynamic = "force-static";
+
+export const dynamicParams = false;
 
 const crumbs = [
   { name: "Home", path: "/" },
   { name: "Starter offers", path: "/offers" },
 ];
 
-export const metadata = pageMetadata({
-  title: "Named first steps",
-  description: offersDescription(),
-  path: "/offers",
-});
+export async function generateMetadata(): Promise<Metadata> {
+  if (!siteConfig.consultingEnabled) {
+    return { robots: { index: false, follow: false } };
+  }
+  return pageMetadata({
+    title: "Named first steps",
+    description: offersDescription(),
+    path: "/offers",
+  });
+}
 
-export default function OffersPage() {
+export default async function OffersPage({ params }: ConsultingIndexProps) {
+  if (!siteConfig.consultingEnabled) notFound();
+  const { slug } = await params;
+  if (slug && slug.length > 0) notFound();
   return (
     <>
       <JsonLd data={pageJsonLd({ crumbs, offers, faqs: offerFaqs })} />

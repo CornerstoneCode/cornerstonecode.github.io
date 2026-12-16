@@ -2,13 +2,24 @@
 
 import { useState, type ChangeEvent, type FormEvent } from "react";
 import { ObfuscatedEmail } from "@/components/obfuscated-email";
-import { assessSubmission, readyBrief, type BriefState } from "@/lib/brief";
-import { CONTACT_EMAIL } from "@/lib/site";
+import {
+  FALLBACK_MESSAGE,
+  SENT_MESSAGE,
+  assessSubmission,
+  briefMailto,
+  formSubmitPayload,
+  formSubmitSucceeded,
+  formSubmitUrl,
+  type BriefState,
+} from "@/lib/brief";
+import { siteConfig } from "@/lib/site-config";
+import { CONTACT_EMAIL, CONVERSATION_CTA } from "@/lib/site";
 
 const initialState: BriefState = { status: "idle", message: "" };
 
 export function BriefForm({ tone = "bone" }: { tone?: "bone" | "ink" }) {
   const [state, setState] = useState<BriefState>(initialState);
+  const [pending, setPending] = useState(false);
   const [startedAt, setStartedAt] = useState("");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -18,21 +29,35 @@ export function BriefForm({ tone = "bone" }: { tone?: "bone" | "ink" }) {
   const label = onInk ? "text-bone" : "text-copy";
   const quiet = onInk ? "text-mist" : "text-body";
   const link = onInk ? "text-bone decoration-ash hover:decoration-amber" : "text-copy decoration-line hover:decoration-bronze";
-  const liveRole = state.status === "error" || state.status === "fallback" ? "alert" : "status";
+  const isError = state.status === "error" || state.status === "fallback";
+  const copy = siteConfig.consultingEnabled
+    ? {
+        note: "Name, email, and what you need are required. This sends the brief to",
+        field: "What you need",
+        button: CONVERSATION_CTA,
+        mailto: "Email this brief",
+      }
+    : {
+        note: "Name, email, and a message are required. This sends the message to",
+        field: "Message",
+        button: "Send",
+        mailto: "Email this message",
+      };
 
   function rememberStart() {
     setStartedAt((current) => (current === "" ? String(Date.now()) : current));
   }
 
-  function onSubmit(event: FormEvent<HTMLFormElement>) {
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (pending) return;
     const formData = new FormData(event.currentTarget);
     const assessed = assessSubmission(
       {
         name: formData.get("name"),
         email: formData.get("email"),
         need: formData.get("need"),
-        honeypot: formData.get("fax_number"),
+        honeypot: formData.get("_honey"),
         startedAt: formData.get("started_at"),
       },
       Date.now(),
@@ -44,22 +69,43 @@ export function BriefForm({ tone = "bone" }: { tone?: "bone" | "ink" }) {
       return;
     }
 
-    const next = readyBrief(CONTACT_EMAIL, assessed.brief);
-    setState(next);
-    if (next.mailto) {
-      const opener = document.createElement("a");
-      opener.href = next.mailto;
-      opener.rel = "noopener";
-      document.body.appendChild(opener);
-      opener.click();
-      opener.remove();
+    const brief = assessed.brief;
+    setPending(true);
+    setState({ status: "idle", message: "Sending." });
+    try {
+      const response = await fetch(formSubmitUrl(CONTACT_EMAIL), {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify(formSubmitPayload(brief)),
+      });
+      const data: unknown = await response.json().catch(() => null);
+      if (!response.ok || !formSubmitSucceeded(data)) {
+        setState({
+          status: "error",
+          message: FALLBACK_MESSAGE,
+          mailto: briefMailto(CONTACT_EMAIL, brief),
+        });
+        return;
+      }
+      setState({ status: "sent", message: SENT_MESSAGE });
+    } catch {
+      setState({
+        status: "error",
+        message: FALLBACK_MESSAGE,
+        mailto: briefMailto(CONTACT_EMAIL, brief),
+      });
+    } finally {
+      setPending(false);
     }
   }
 
   return (
-    <form onSubmit={onSubmit} aria-describedby="brief-note" className={`relative space-y-5 ${label}`}>
+    <form onSubmit={onSubmit} aria-describedby="brief-note" aria-busy={pending} className={`relative space-y-5 ${label}`}>
       <p id="brief-note" className={`text-sm leading-relaxed ${quiet}`}>
-        Name, email, and what you need are required. This opens your email app with the brief addressed to{" "}
+        {copy.note}{" "}
         <ObfuscatedEmail className={`font-medium underline underline-offset-4 ${link}`} />.
       </p>
       <Field
@@ -93,7 +139,8 @@ export function BriefForm({ tone = "bone" }: { tone?: "bone" | "ink" }) {
       />
       <div>
         <label htmlFor="need" className={`text-sm font-medium ${label}`}>
-          What you need
+          {copy.field}
+          <span className="sr-only"> (required)</span>
         </label>
         <textarea
           id="need"
@@ -111,29 +158,38 @@ export function BriefForm({ tone = "bone" }: { tone?: "bone" | "ink" }) {
         />
       </div>
       <div className="absolute -left-[10000px] h-px w-px overflow-hidden" aria-hidden="true">
-        <label htmlFor="fax_number">Fax</label>
-        <input id="fax_number" name="fax_number" type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
+        <label htmlFor="_honey">Leave this field empty</label>
+        <input id="_honey" name="_honey" type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
       </div>
       <input type="hidden" name="started_at" value={startedAt} readOnly />
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
         <button
           type="submit"
-          className="btn-amber inline-flex min-h-11 items-center justify-center px-5 text-sm font-semibold"
+          disabled={pending}
+          className="btn-amber inline-flex min-h-11 items-center justify-center px-5 text-sm font-semibold disabled:opacity-60"
         >
-          Request the call
+          {copy.button}
         </button>
-        <p role={liveRole} aria-live={liveRole === "alert" ? "assertive" : "polite"} className={`text-sm leading-relaxed ${quiet}`}>
-          {state.message}
-          {state.mailto ? (
-            <>
-              {" "}
-              <a className={`font-medium underline underline-offset-4 ${link}`} href={state.mailto}>
-                Email this brief
-              </a>
-              .
-            </>
-          ) : null}
-        </p>
+        <div className={`text-sm leading-relaxed ${quiet}`}>
+          <p aria-live="polite" aria-atomic="true">
+            {isError ? "" : state.message}
+          </p>
+          <p aria-live="assertive" aria-atomic="true" role={isError ? "alert" : undefined}>
+            {isError ? (
+              <>
+                {state.message}{" "}
+                {state.mailto ? (
+                  <>
+                    <a className={`font-medium underline underline-offset-4 ${link}`} href={state.mailto}>
+                      {copy.mailto}
+                    </a>
+                    .
+                  </>
+                ) : null}
+              </>
+            ) : null}
+          </p>
+        </div>
       </div>
     </form>
   );

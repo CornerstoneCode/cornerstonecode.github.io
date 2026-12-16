@@ -1,4 +1,5 @@
 import type { PillarSlug } from "@/lib/slugs";
+import { CONVERSATION_CTA } from "@/lib/site";
 
 /**
  * Productized first steps.
@@ -208,7 +209,7 @@ export function offersDescription(): string {
 /** Button on an offer card. Prices hidden: ask for a quote. Prices shown: open the named offer. */
 export function offerQuoteAction(offer: Offer): { href: string; label: string } {
   if (!SHOW_PRICES) {
-    return { href: "/contact", label: "Get a quote" };
+    return { href: "/contact", label: CONVERSATION_CTA };
   }
   return { href: offerPath(offer.slug), label: offer.cta };
 }

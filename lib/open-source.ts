@@ -1,11 +1,13 @@
+import { siteConfig } from "@/lib/site-config";
 import { DEPLOYSLIM_PATH, EFCORE_SQLITE_PATH, HEYPOCKET_SYNC_PATH, OPEN_SOURCE_PATH } from "@/lib/site";
 
 export const OPEN_SOURCE_UPDATED = "2026-12-13";
 
 export const OPEN_SOURCE_TITLE = "Open Source";
 
-export const OPEN_SOURCE_DESCRIPTION =
-  "CornerstoneCode maintains production-grade open-source software under the MIT license: developer tools, libraries, and plugins anyone can inspect, use, and contribute to.";
+export const OPEN_SOURCE_DESCRIPTION = siteConfig.consultingEnabled
+  ? "CornerstoneCode maintains production-grade open-source software under the MIT license: developer tools, libraries, and plugins anyone can inspect, use, and contribute to."
+  : "I maintain MIT-licensed developer tools, libraries, and plugins. I publish my open source work as CornerstoneCode on GitHub.";
 
 export const MIT_LICENSE_URL = "https://opensource.org/licenses/MIT";
 
@@ -27,7 +29,7 @@ export const HEYPOCKET_INSTALL_URL = "https://community.obsidian.md/plugins/heyp
 export const EFCORE_SQLITE_TITLE = "EntityFrameworkCore.Sqlite.Concurrency";
 
 export const EFCORE_SQLITE_DESCRIPTION =
-  "EntityFrameworkCore.Sqlite.Concurrency is a free, MIT-licensed NuGet package from CornerstoneCode. It stops SQLite Error 5 in Entity Framework Core, including database is locked, SQLITE_BUSY, and SQLITE_BUSY_SNAPSHOT, with a write queue, WAL mode, BEGIN IMMEDIATE, exponential retry, and bulk inserts up to 161 times faster.";
+  "EntityFrameworkCore.Sqlite.Concurrency is a free, MIT-licensed NuGet package. It stops SQLite Error 5 in Entity Framework Core, including database is locked, SQLITE_BUSY, and SQLITE_BUSY_SNAPSHOT, with a write queue, WAL mode, BEGIN IMMEDIATE, and exponential retry.";
 
 export const EFCORE_REPO_URL = "https://github.com/CornerstoneCode/EntityFrameworkCore.Sqlite.Concurrency";
 
@@ -223,7 +225,7 @@ export const efcoreProject: OpenSourceProject = {
   path: EFCORE_SQLITE_PATH,
   stack: "C# / .NET / NuGet Package",
   summary:
-    "Stops SQLite Error 5 in Entity Framework Core: database is locked, SQLITE_BUSY, and SQLITE_BUSY_SNAPSHOT. Bulk inserts measure up to 161 times faster than saving one entity at a time.",
+    "Stops SQLite Error 5 in Entity Framework Core: database is locked, SQLITE_BUSY, and SQLITE_BUSY_SNAPSHOT.",
   description: EFCORE_SQLITE_DESCRIPTION,
   updated: OPEN_SOURCE_UPDATED,
   language: "C#",
@@ -277,7 +279,7 @@ export const efcoreStops: readonly OpenSourcePoint[] = [
   {
     label: "Bulk inserts",
     detail:
-      "Rows are written in batches, and the change tracker is cleared between batches. Against saving one entity at a time, inserts have measured up to 161 times faster.",
+      "Rows are written in batches, and the change tracker is cleared between batches.",
   },
 ];
 
@@ -346,7 +348,9 @@ export const openSourcePractices: readonly OpenSourcePoint[] = [
   {
     label: "Operational problems",
     detail:
-      "We publish tools for problems that show up in real systems: a locked SQLite database, static assets sent uncompressed, and notes that should stay local Markdown.",
+      siteConfig.consultingEnabled
+        ? "We publish tools for problems that show up in real systems: a locked SQLite database, static assets sent uncompressed, and notes that should stay local Markdown."
+        : "I publish tools for problems that show up in real systems: a locked SQLite database, static assets sent uncompressed, and notes that should stay local Markdown.",
   },
   {
     label: "Documentation and tests",
@@ -354,7 +358,9 @@ export const openSourcePractices: readonly OpenSourcePoint[] = [
   },
   {
     label: "Issues and pull requests",
-    detail: "Both are welcome on the project repository, or from the CornerstoneCode GitHub organization.",
+    detail: siteConfig.consultingEnabled
+      ? "Both are welcome on the project repository, or from the CornerstoneCode GitHub organization."
+      : "Both are welcome on the project repository, or from github.com/CornerstoneCode.",
   },
 ];
 

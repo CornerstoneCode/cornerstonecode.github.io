@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
-import { HERO_SUBHEAD, LOCATION } from "@/lib/site";
+import { siteConfig } from "@/lib/site-config";
+import { BRAND_NAME, HERO_HEADLINE, LOCATION } from "@/lib/site";
 
 const ink = "#110F0D";
 const text = "#F7F5F0";
@@ -84,15 +85,17 @@ export function socialImage() {
       >
         <div style={{ display: "flex", alignItems: "center" }}>
           <div style={{ width: 22, height: 22, background: accent, marginRight: 16 }} />
-          <div style={{ display: "flex", fontSize: 24, letterSpacing: 4, color: muted }}>
-            CORNERSTONECODE
+          <div style={{ display: "flex", fontSize: 24, letterSpacing: siteConfig.consultingEnabled ? 4 : 1, color: muted }}>
+            {siteConfig.consultingEnabled ? "CORNERSTONECODE" : BRAND_NAME}
           </div>
         </div>
         <div style={{ display: "flex", fontSize: 48, lineHeight: 1.08, letterSpacing: -1, maxWidth: 980 }}>
-          {HERO_SUBHEAD}
+          {HERO_HEADLINE}
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", color: muted, fontSize: 24 }}>
-          <div style={{ display: "flex" }}>Build · Connect · Modernize · Lead · AI</div>
+          <div style={{ display: "flex" }}>
+            {siteConfig.consultingEnabled ? "Connect · AI · Modernize · Build · Open source" : "Open source · Speaking · Birmingham"}
+          </div>
           <div style={{ display: "flex" }}>{LOCATION}</div>
         </div>
       </div>

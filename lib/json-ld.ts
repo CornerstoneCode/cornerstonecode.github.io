@@ -11,6 +11,8 @@ import {
 } from "@/lib/open-source";
 import type { Pillar } from "@/lib/services";
 import { pillarPath } from "@/lib/slugs";
+import { communityOrganizations } from "@/lib/profile";
+import { siteConfig } from "@/lib/site-config";
 import {
   absoluteUrl,
   BIRMINGHAM_PATH,
@@ -21,6 +23,7 @@ import {
   OPEN_SOURCE_PATH,
   LINKEDIN_URL,
   SESSIONIZE_URL,
+  X_URL,
   LOCATION,
   METRO_CITIES,
   PRINCIPAL_NAME,
@@ -65,7 +68,7 @@ function areaServed() {
 }
 
 function organizationNode() {
-  return {
+  const node: Record<string, unknown> = {
     "@type": "Organization",
     "@id": orgId,
     name: SITE_NAME,
@@ -75,19 +78,21 @@ function organizationNode() {
     founder: { "@id": personId },
     sameAs: [GITHUB_URL],
     address: postalAddress(),
-    areaServed: areaServed(),
   };
+  if (siteConfig.consultingEnabled) node.areaServed = areaServed();
+  return node;
 }
 
 function personNode() {
-  return {
+  const node: Record<string, unknown> = {
     "@type": "Person",
     "@id": personId,
     name: PRINCIPAL_NAME,
     jobTitle: PRINCIPAL_ROLE,
     url: absoluteUrl("/about"),
-    sameAs: [LINKEDIN_URL, GITHUB_URL, SESSIONIZE_URL],
-    worksFor: { "@id": orgId },
+    sameAs: siteConfig.consultingEnabled
+      ? [LINKEDIN_URL, GITHUB_URL, SESSIONIZE_URL]
+      : [LINKEDIN_URL, GITHUB_URL, SESSIONIZE_URL, X_URL],
     workLocation: {
       "@type": "Place",
       name: LOCATION,
@@ -97,16 +102,38 @@ function personNode() {
       "@type": "CollegeOrUniversity",
       name: "University of Alabama at Birmingham",
     },
-    hasCredential: [
-      { "@type": "EducationalOccupationalCredential", name: "UAB Computer Science Alumnus" },
-      { "@type": "EducationalOccupationalCredential", name: "Strategic AI Advisory Board Member" },
-      { "@type": "EducationalOccupationalCredential", name: ".NET Foundation Member" },
-      { "@type": "EducationalOccupationalCredential", name: "Open-Source Contributor" },
-      { "@type": "EducationalOccupationalCredential", name: "Conference Speaker" },
-      { "@type": "EducationalOccupationalCredential", name: "Certified ScrumMaster" },
-      { "@type": "EducationalOccupationalCredential", name: "Applied Leadership" },
-    ],
+    hasCredential: siteConfig.consultingEnabled
+      ? [
+          { "@type": "EducationalOccupationalCredential", name: "UAB Computer Science Alumnus" },
+          { "@type": "EducationalOccupationalCredential", name: "Strategic AI Advisory Board Member" },
+          { "@type": "EducationalOccupationalCredential", name: ".NET Foundation Member" },
+          { "@type": "EducationalOccupationalCredential", name: "Open-Source Contributor" },
+          { "@type": "EducationalOccupationalCredential", name: "Conference Speaker" },
+          { "@type": "EducationalOccupationalCredential", name: "Certified ScrumMaster" },
+          { "@type": "EducationalOccupationalCredential", name: "Applied Leadership" },
+        ]
+      : [
+          { "@type": "EducationalOccupationalCredential", name: "UAB Computer Science Alumnus" },
+          { "@type": "EducationalOccupationalCredential", name: ".NET Foundation Member" },
+          { "@type": "EducationalOccupationalCredential", name: "Open-Source Contributor" },
+          { "@type": "EducationalOccupationalCredential", name: "Conference Speaker" },
+          { "@type": "EducationalOccupationalCredential", name: "Certified ScrumMaster" },
+        ],
   };
+  if (siteConfig.consultingEnabled) {
+    node.worksFor = { "@id": orgId };
+  } else {
+    node.description = SITE_DESCRIPTION;
+    node.memberOf = communityOrganizations.map((org) => ({
+      "@type": "OrganizationRole",
+      roleName: org.roleName,
+      memberOf: {
+        "@type": "Organization",
+        name: org.name,
+      },
+    }));
+  }
+  return node;
 }
 
 function professionalServiceNode() {
@@ -169,6 +196,12 @@ export function breadcrumbNode(crumbs: readonly Crumb[]) {
 }
 
 export function homeJsonLd() {
+  if (!siteConfig.consultingEnabled) {
+    return {
+      "@context": "https://schema.org",
+      "@graph": [personNode()],
+    };
+  }
   return {
     "@context": "https://schema.org",
     "@graph": [organizationNode(), professionalServiceNode(), personNode()],
@@ -193,7 +226,8 @@ export function pageJsonLd({
   const graph: Record<string, unknown>[] = [breadcrumbNode(crumbs)];
 
   if (firm && !pillar) {
-    graph.push(organizationNode(), personNode());
+    if (siteConfig.consultingEnabled) graph.push(organizationNode());
+    graph.push(personNode());
   }
 
   if (!pillar && offers && offers.length > 0) {
@@ -308,8 +342,13 @@ export function buildJsonLd(faqs: readonly Faq[], offer: Offer) {
   };
 }
 
+function publisherRef() {
+  return { "@id": siteConfig.consultingEnabled ? orgId : personId };
+}
+
 export function openSourceNodes(project: OpenSourceProject): Record<string, unknown>[] {
   const url = absoluteUrl(project.path);
+  const publisher = publisherRef();
   const application: Record<string, unknown> = {
     "@type": "SoftwareApplication",
     "@id": `${url}#software`,
@@ -322,9 +361,9 @@ export function openSourceNodes(project: OpenSourceProject): Record<string, unkn
     license: project.license,
     featureList: [...project.features],
     sameAs: project.links.map((link) => link.href),
-    author: { "@id": orgId },
-    publisher: { "@id": orgId },
-    creator: { "@id": orgId },
+    author: publisher,
+    publisher,
+    creator: publisher,
     dateModified: project.updated,
     offers: {
       "@type": "Offer",
@@ -348,7 +387,7 @@ export function openSourceNodes(project: OpenSourceProject): Record<string, unkn
   }
 
   return [
-    organizationNode(),
+    siteConfig.consultingEnabled ? organizationNode() : personNode(),
     application,
     {
       "@type": "SoftwareSourceCode",
@@ -361,8 +400,8 @@ export function openSourceNodes(project: OpenSourceProject): Record<string, unkn
       runtimePlatform: project.runtimePlatform,
       license: project.license,
       isAccessibleForFree: true,
-      author: { "@id": orgId },
-      publisher: { "@id": orgId },
+      author: publisher,
+      publisher,
       dateModified: project.updated,
     },
   ];
@@ -375,14 +414,14 @@ export function heypocketSyncNodes(): Record<string, unknown>[] {
 export function openSourceHubNodes(): Record<string, unknown>[] {
   const url = absoluteUrl(OPEN_SOURCE_PATH);
   return [
-    organizationNode(),
+    siteConfig.consultingEnabled ? organizationNode() : personNode(),
     {
       "@type": "CollectionPage",
       "@id": `${url}#collection`,
       name: OPEN_SOURCE_TITLE,
       description: OPEN_SOURCE_DESCRIPTION,
       url,
-      isPartOf: { "@id": orgId },
+      isPartOf: publisherRef(),
       mainEntity: {
         "@type": "ItemList",
         itemListElement: openSourceProjects.map((project, index) => ({

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CONTACT_LABEL } from "@/lib/site";
 
 export function CtaLink({
   href,
@@ -29,7 +30,7 @@ export function BriefLink({
   className = "",
   current = false,
   tone = "amber",
-  label = "Book a 30-minute call",
+  label = CONTACT_LABEL,
 }: {
   className?: string;
   current?: boolean;

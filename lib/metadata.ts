@@ -1,14 +1,11 @@
 import type { Metadata } from "next";
-import { SITE_NAME } from "@/lib/site";
-
-const socialAlt =
-  "CornerstoneCode: we build, connect, and modernize the software your business runs on. Birmingham, Alabama.";
+import { BRAND_NAME, SOCIAL_ALT, TITLE_JOIN } from "@/lib/site";
 
 const socialImage = {
   url: "/og.png",
   width: 1200,
   height: 630,
-  alt: socialAlt,
+  alt: SOCIAL_ALT,
 };
 
 function canonicalPath(path: string): string {
@@ -21,29 +18,46 @@ export function pageMetadata({
   description,
   path,
   absolute = false,
+  profile = false,
 }: {
   title: string;
   description: string;
   path: string;
   /** Use for the home page so the title template is not applied twice. */
   absolute?: boolean;
+  /** Home page while the site is a personal showcase. */
+  profile?: boolean;
 }): Metadata {
-  const socialTitle = absolute ? title : `${title} · ${SITE_NAME}`;
+  const socialTitle = absolute ? title : `${title}${TITLE_JOIN}${BRAND_NAME}`;
   const canonical = canonicalPath(path);
+  const openGraph = profile
+    ? {
+        title: socialTitle,
+        description,
+        url: canonical,
+        siteName: BRAND_NAME,
+        locale: "en_US",
+        type: "profile" as const,
+        firstName: "Mike",
+        lastName: "Gotfryd",
+        username: "mikeg929770",
+        images: [socialImage],
+      }
+    : {
+        title: socialTitle,
+        description,
+        url: canonical,
+        siteName: BRAND_NAME,
+        locale: "en_US",
+        type: "website" as const,
+        images: [socialImage],
+      };
 
   return {
     title: absolute ? { absolute: title } : title,
     description,
     alternates: { canonical },
-    openGraph: {
-      title: socialTitle,
-      description,
-      url: canonical,
-      siteName: SITE_NAME,
-      locale: "en_US",
-      type: "website",
-      images: [socialImage],
-    },
+    openGraph,
     twitter: {
       card: "summary_large_image",
       title: socialTitle,
