@@ -25,7 +25,7 @@ const contactFaqs: readonly Faq[] = [
   },
   {
     question: "Where is the source?",
-    answer: `Open source published as CornerstoneCode on GitHub: ${GITHUB_URL}.`,
+    answer: `I publish my open source work as CornerstoneCode on GitHub: ${GITHUB_URL}.`,
   },
 ];
 

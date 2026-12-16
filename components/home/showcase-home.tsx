@@ -1,42 +1,48 @@
 import Link from "next/link";
 import Image from "next/image";
-import { CtaLink, TextLink } from "@/components/brief-link";
+import { TextLink } from "@/components/brief-link";
 import { Container } from "@/components/container";
 import { JsonLd } from "@/components/json-ld";
 import { MediaLoop } from "@/components/media-loop";
 import { ObfuscatedEmail } from "@/components/obfuscated-email";
-import { PlumbLine } from "@/components/plumb-line";
 import { ProfileLinks } from "@/components/profile-links";
 import { SoftName } from "@/components/soft-name";
 import { homeJsonLd } from "@/lib/json-ld";
 import { clips } from "@/lib/media";
-import { showcaseBackground, showcaseCommunity, showcaseLead, showcaseMarks, showcaseStage, showcaseTalks } from "@/lib/profile";
-import { openSourceProjects } from "@/lib/open-source";
+import { deployslimProject, efcoreProject, heypocketProject, heypocketShots } from "@/lib/open-source";
+import { communityItems, showcaseBackground, showcaseLead, showcaseStage, showcaseTalks } from "@/lib/profile";
 import {
-  CONTACT_LABEL,
   GITHUB_URL,
   HERO_LINE_ONE,
-  HERO_LINE_TWO,
   HERO_SUPPORT,
   LOCATION,
   OPEN_SOURCE_PATH,
-  PRINCIPAL_NAME,
-  PRINCIPAL_ROLE,
   SESSIONIZE_URL,
 } from "@/lib/site";
 
-const focus = [
-  [".NET and Azure", "Principal architect"],
-  ["Agentic AI", "Enterprise integrations"],
-  ["Open source", "CornerstoneCode on GitHub"],
-  ["Birmingham", "Community and mentoring"],
+const sectionHeading = "mt-3 text-2xl font-medium tracking-tight text-balance sm:text-3xl";
+
+const featured = [
+  {
+    project: efcoreProject,
+    facts: "15,000+ NuGet downloads. Latest version 10.1.1.",
+  },
+  {
+    project: heypocketProject,
+    facts: "Listed in the Obsidian community plugin directory.",
+  },
+  {
+    project: deployslimProject,
+    facts: "Pre-compresses static web assets with Brotli and Gzip.",
+  },
 ] as const;
+
+const pocketShot = heypocketShots[0];
 
 export function ShowcaseHome() {
   return (
     <>
       <JsonLd data={homeJsonLd()} />
-      <PlumbLine />
 
       <section id="hero" className="on-ink relative h-svh min-h-[640px] overflow-x-clip text-bone" aria-labelledby="hero-heading">
         <MediaLoop clip={clips.hero} priority />
@@ -45,18 +51,19 @@ export function ShowcaseHome() {
         <div className="absolute inset-x-0 bottom-0">
           <Container className="grid min-w-0 items-end gap-y-8 pb-12 lg:grid-cols-12 lg:gap-x-10 lg:pb-20">
             <div className="min-w-0 lg:col-span-7">
-              <h1 id="hero-heading" className="display rise max-w-full text-balance text-[clamp(2.35rem,10.5vw,5.25rem)]">
-                <span className="block">{HERO_LINE_ONE}</span>
-                <span className="block">{HERO_LINE_TWO}</span>
+              <h1 id="hero-heading" className="display rise max-w-full text-balance text-[clamp(2.75rem,8vw,5.25rem)]">
+                {HERO_LINE_ONE}
               </h1>
             </div>
             <div className="min-w-0 w-full lg:col-span-4 lg:col-start-9 lg:max-w-sm lg:pb-1">
               <p className="rise rise-late max-w-full text-base leading-relaxed text-pretty text-mist">{HERO_SUPPORT}</p>
               <p className="kicker kicker-quiet mt-4 max-w-full text-pretty">{LOCATION}</p>
-              <div className="mt-6 flex flex-col items-start gap-3">
-                <CtaLink href="/contact">{CONTACT_LABEL}</CtaLink>
-                <TextLink href={OPEN_SOURCE_PATH} tone="light">
+              <div className="mt-4 flex flex-col items-start">
+                <TextLink href="#projects" tone="light">
                   Open source
+                </TextLink>
+                <TextLink href="#contact" tone="light">
+                  Contact
                 </TextLink>
               </div>
             </div>
@@ -64,22 +71,8 @@ export function ShowcaseHome() {
         </div>
       </section>
 
-      <section id="focus" aria-label="Focus" className="on-ink border-y border-ink-line bg-raised text-bone">
-        <Container className="grid grid-cols-2 py-5 lg:grid-cols-4">
-          {focus.map(([title, detail], index) => (
-            <div
-              key={title}
-              className={`px-4 py-3 sm:px-5 ${index % 2 === 1 ? "border-l border-ink-line" : ""} ${index > 1 ? "border-t border-ink-line lg:border-t-0" : ""} ${index > 0 ? "lg:border-l lg:border-ink-line" : ""}`}
-            >
-              <p className="text-base font-medium leading-snug text-bone">{title}</p>
-              <p className="mt-1 text-sm leading-snug text-mist">{detail}</p>
-            </div>
-          ))}
-        </Container>
-      </section>
-
       <section id="intro" aria-labelledby="intro-heading" className="bg-stone">
-        <Container className="grid items-center gap-10 py-12 lg:grid-cols-12 lg:gap-14 lg:py-20">
+        <Container className="grid items-start gap-10 py-12 lg:grid-cols-12 lg:gap-14 lg:py-16">
           <div className="lg:col-span-5">
             <Image
               src="/images/mike-gotfryd.webp"
@@ -91,53 +84,60 @@ export function ShowcaseHome() {
             />
           </div>
           <div className="lg:col-span-7">
-            <p className="kicker">About</p>
-            <h2 id="intro-heading" className="display mt-4 text-[clamp(2.5rem,5.5vw,5rem)] text-balance">
-              {PRINCIPAL_NAME}
+            <h2 id="intro-heading" className={sectionHeading}>
+              About
             </h2>
-            <p className="mt-3 text-lg text-bronze">{PRINCIPAL_ROLE}</p>
-            <div className="mt-6 max-w-xl space-y-4 text-base leading-relaxed text-pretty text-copy">
+            <div className="mt-5 max-w-xl space-y-4 text-base leading-relaxed text-pretty text-copy">
               <p>{showcaseLead}</p>
               <p>{showcaseBackground}</p>
-              <p>{showcaseCommunity}</p>
             </div>
-            <ul className="mt-6 flex flex-wrap gap-2">
-              {showcaseMarks.map((mark) => (
-                <li key={mark} className="border border-line bg-bone px-3 py-1.5 text-xs font-medium text-copy">
-                  {mark}
-                </li>
-              ))}
-            </ul>
-            <div className="mt-6">
-              <TextLink href="/about">More about Mike</TextLink>
+            <div className="mt-4">
+              <ProfileLinks />
+            </div>
+            <div className="mt-2">
+              <TextLink href="/about">More about me</TextLink>
             </div>
           </div>
         </Container>
       </section>
 
-      <section id="projects" aria-labelledby="projects-heading" className="on-ink bg-ink text-bone">
-        <Container className="py-16 lg:py-24">
-          <p className="kicker">Open source</p>
-          <h2 id="projects-heading" className="display mt-4 max-w-5xl text-[clamp(2.5rem,5.5vw,5.5rem)] text-balance">
-            Projects in public.
+      <section id="projects" aria-labelledby="projects-heading" className="scroll-mt-24 border-t border-line bg-bone">
+        <Container className="py-12 lg:py-16">
+          <h2 id="projects-heading" className={sectionHeading}>
+            Open source
           </h2>
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-pretty text-mist">
-            MIT licensed. The source is on GitHub, and each page here describes what the project does.
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-body">
+            I publish my open source work as CornerstoneCode on GitHub.
           </p>
-          <ol className="mt-12 border-t border-ink-line">
-            {openSourceProjects.map((project) => (
-              <li key={project.path} className="border-b border-ink-line py-8">
-                <p className="text-sm font-semibold text-amber">{project.stack}</p>
-                <h3 className="mt-3 text-[clamp(1.75rem,3vw,2.75rem)] font-medium leading-[1.05] tracking-tight text-balance break-words">
-                  <Link href={project.path} className="underline decoration-transparent underline-offset-8 hover:decoration-amber">
+          <ol className="mt-8 border-t border-line">
+            {featured.map(({ project, facts }) => (
+              <li key={project.path} className="border-b border-line py-8">
+                <h3 className="text-xl font-medium tracking-tight text-balance break-words">
+                  <Link href={project.path} className="underline decoration-transparent underline-offset-8 hover:decoration-bronze">
                     <SoftName name={project.name} />
                   </Link>
                 </h3>
-                <p className="mt-4 max-w-[62ch] text-base leading-relaxed text-mist">{project.summary}</p>
-                <p className="mt-4">
+                <p className="mt-3 max-w-[62ch] text-base leading-relaxed text-body">{facts}</p>
+                {project.path === deployslimProject.path ? null : (
+                  <p className="mt-3 max-w-[62ch] text-base leading-relaxed text-body">{project.summary}</p>
+                )}
+                {project.path === heypocketProject.path ? (
+                  <figure className="mt-5 max-w-3xl">
+                    <Image
+                      src={pocketShot.src}
+                      alt={pocketShot.alt}
+                      width={pocketShot.width}
+                      height={pocketShot.height}
+                      sizes="(min-width: 1024px) 48rem, 100vw"
+                      className="h-auto w-full border border-line"
+                    />
+                    <figcaption className="mt-2 text-sm leading-relaxed text-body">{pocketShot.caption}</figcaption>
+                  </figure>
+                ) : null}
+                <p className="mt-3">
                   <a
                     href={project.repoUrl}
-                    className="inline-flex min-h-11 items-center text-sm font-semibold text-bone underline decoration-ash underline-offset-4 hover:decoration-amber"
+                    className="inline-flex min-h-11 items-center text-sm font-semibold text-copy underline decoration-line underline-offset-4 hover:text-bronze hover:decoration-bronze"
                     rel="noopener noreferrer"
                     target="_blank"
                   >
@@ -148,10 +148,10 @@ export function ShowcaseHome() {
               </li>
             ))}
           </ol>
-          <p className="mt-8">
+          <p className="mt-6">
             <a
               href={GITHUB_URL}
-              className="inline-flex min-h-11 items-center text-sm font-semibold text-bone underline decoration-ash underline-offset-4 hover:decoration-amber"
+              className="inline-flex min-h-11 items-center text-sm font-semibold text-copy underline decoration-line underline-offset-4 hover:text-bronze hover:decoration-bronze"
               rel="noopener noreferrer"
               target="_blank"
             >
@@ -159,59 +159,68 @@ export function ShowcaseHome() {
               <span className="sr-only"> (opens in a new tab)</span>
             </a>
           </p>
-        </Container>
-      </section>
-
-      <section id="talks" aria-labelledby="talks-heading" className="bg-bone">
-        <Container className="grid gap-12 py-16 lg:grid-cols-12 lg:gap-10 lg:py-24">
-          <div className="lg:col-span-5">
-            <p className="kicker">Talks and community</p>
-            <h2 id="talks-heading" className="display mt-4 text-[clamp(2.5rem,5.5vw,4.5rem)] text-balance">
-              Speaking, mentoring, and Birmingham.
-            </h2>
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-pretty text-body">{showcaseStage}</p>
-            <div className="mt-6">
-              <ProfileLinks />
-            </div>
-          </div>
-          <div className="lg:col-span-7">
-            <ol className="border-t border-line">
-              {showcaseTalks.map((title, index) => (
-                <li key={title} className="border-b border-line py-4">
-                  <a
-                    href={SESSIONIZE_URL}
-                    className="grid grid-cols-[2.5rem_1fr] gap-2 text-base leading-snug text-copy underline decoration-transparent underline-offset-4 hover:decoration-bronze"
-                    rel="noopener noreferrer"
-                    target="_blank"
-                  >
-                    <span className="kicker pt-1" aria-hidden="true">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <span>
-                      {title}
-                      <span className="sr-only"> (opens in a new tab)</span>
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ol>
+          <div className="mt-1">
+            <TextLink href={OPEN_SOURCE_PATH}>All open source</TextLink>
           </div>
         </Container>
       </section>
 
-      <section id="close" aria-labelledby="close-heading" className="on-ink border-t border-amber-seam bg-ink text-bone">
-        <Container className="py-12 lg:py-20">
-          <h2 id="close-heading" className="display max-w-4xl text-[clamp(2.5rem,5.5vw,5rem)] text-balance">
-            Open source, a talk, or a collaboration.
+      <section id="talks" aria-labelledby="talks-heading" className="scroll-mt-24 border-t border-line bg-stone">
+        <Container className="py-12 lg:py-16">
+          <h2 id="talks-heading" className={sectionHeading}>
+            Speaking
           </h2>
-          <p className="mt-5 max-w-[62ch] text-[clamp(1.125rem,1.4vw,1.375rem)] leading-relaxed text-pretty text-mist">
-            Send a note about a project, a speaking invitation, or an idea to work on together.
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-body">{showcaseStage}</p>
+          <ul className="mt-6 max-w-3xl border-t border-line">
+            {showcaseTalks.map((talk) => (
+              <li key={talk.title} className="border-b border-line py-4">
+                <p className="kicker">{talk.topic}</p>
+                <p className="mt-2 text-base leading-snug text-copy">{talk.title}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-4">
+            <a
+              href={SESSIONIZE_URL}
+              className="inline-flex min-h-11 items-center text-sm font-semibold text-copy underline decoration-line underline-offset-4 hover:text-bronze hover:decoration-bronze"
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              Sessionize
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
           </p>
-          <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
-            <CtaLink href="/contact">{CONTACT_LABEL}</CtaLink>
-            <p className="text-base text-mist">
-              or write to{" "}
-              <ObfuscatedEmail className="font-semibold text-bone underline decoration-ash underline-offset-4 hover:decoration-amber" />
+        </Container>
+      </section>
+
+      <section id="community" aria-labelledby="community-heading" className="scroll-mt-24 border-t border-line bg-bone">
+        <Container className="py-12 lg:py-16">
+          <h2 id="community-heading" className={sectionHeading}>
+            Community and mentoring
+          </h2>
+          <ul className="mt-6 max-w-2xl border-t border-line">
+            {communityItems.map((item) => (
+              <li key={item} className="border-b border-line py-3 text-base leading-snug text-copy">
+                {item}
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </section>
+
+      <section id="contact" aria-labelledby="contact-heading" className="scroll-mt-24 border-t border-line bg-stone">
+        <Container className="py-12 lg:py-16">
+          <h2 id="contact-heading" className={sectionHeading}>
+            Contact
+          </h2>
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-body">
+            Write to me about open source, a talk, or working on something together.
+          </p>
+          <div className="mt-4 flex flex-col items-start">
+            <TextLink href="/contact">Contact</TextLink>
+            <p className="text-base text-body">
+              or{" "}
+              <ObfuscatedEmail className="font-semibold text-copy underline decoration-line underline-offset-4 hover:text-bronze hover:decoration-bronze" />
             </p>
           </div>
         </Container>

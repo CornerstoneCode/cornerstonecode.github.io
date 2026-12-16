@@ -102,7 +102,7 @@ function ShowcaseFooter({ year }: { year: number }) {
             <Link href="/" className="text-bone">
               <Wordmark />
             </Link>
-            <p className="display mt-6 max-w-xl text-[clamp(1.6rem,2.6vw,2.4rem)]">Open source published as {SITE_NAME} on GitHub.</p>
+            <p className="mt-6 max-w-xl text-2xl font-medium tracking-tight text-balance">I publish my open source work as {SITE_NAME} on GitHub.</p>
           </div>
           <p className="max-w-xs text-sm leading-relaxed text-mist">{LOCATION}</p>
         </div>

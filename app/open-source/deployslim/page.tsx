@@ -68,7 +68,7 @@ export default function DeploySlimPage() {
             {deployslimProject.name} is free under the MIT license.{" "}
             {siteConfig.consultingEnabled
               ? "We maintain the action in the CornerstoneCode GitHub organization."
-              : "I maintain the action. Open source published as CornerstoneCode on GitHub."}
+              : "I maintain the action. I publish my open source work as CornerstoneCode on GitHub."}
           </p>
           <ExternalLinks links={deployslimProject.links} tone="dark" />
           <OpenSourceSignoff />

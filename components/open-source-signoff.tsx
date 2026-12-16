@@ -20,7 +20,7 @@ export function OpenSourceSignoff() {
   return (
     <>
       <p className="mt-12 max-w-xl text-base leading-relaxed text-body">
-        Open source published as {SITE_NAME} on GitHub.
+        I publish my open source work as {SITE_NAME} on GitHub.
       </p>
       <div className="mt-2 flex flex-col items-start">
         <TextLink href={OPEN_SOURCE_PATH}>Open source</TextLink>

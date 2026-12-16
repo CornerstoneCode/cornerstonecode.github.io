@@ -66,17 +66,17 @@ export const CONVERSATION_CTA = "Start a conversation";
 export const CONTACT_LABEL = siteConfig.consultingEnabled ? CONVERSATION_CTA : "Contact";
 
 const consultingHeadline = "Connect your systems and put AI to work on them";
-const showcaseHeadline = "Open source, written in public";
+const showcaseHeadline = "Software engineering leader and principal architect.";
 
 export const HERO_HEADLINE = siteConfig.consultingEnabled ? consultingHeadline : showcaseHeadline;
 
 export const HERO_LINE_ONE = siteConfig.consultingEnabled ? "Connect your systems." : PRINCIPAL_NAME;
 
-export const HERO_LINE_TWO = siteConfig.consultingEnabled ? "Put AI to work on them." : "Open source, written in public.";
+export const HERO_LINE_TWO = siteConfig.consultingEnabled ? "Put AI to work on them." : "";
 
 export const HERO_SUPPORT = siteConfig.consultingEnabled
   ? "We serve organizations that run many business systems. Deep ERP and SaaS integration and governed, production AI agents set this work apart."
-  : "I build enterprise software in .NET and Azure, including agentic AI and the integrations between systems. Open source published as CornerstoneCode on GitHub.";
+  : "Software engineering leader and principal architect. I build enterprise systems and production AI, and publish open source as CornerstoneCode.";
 
 export const HOME_TITLE = siteConfig.consultingEnabled ? `${SITE_NAME} | ${consultingHeadline}` : PRINCIPAL_NAME;
 
@@ -86,7 +86,7 @@ export const SITE_DESCRIPTION = siteConfig.consultingEnabled
 
 export const SOCIAL_ALT = siteConfig.consultingEnabled
   ? `${SITE_NAME}. ${consultingHeadline}. ${LOCATION}.`
-  : `${PRINCIPAL_NAME}. Open source published as ${SITE_NAME} on GitHub. ${LOCATION}.`;
+  : `${PRINCIPAL_NAME}. ${showcaseHeadline} ${LOCATION}.`;
 
 export const SUPPORT_NOTE =
   "After a release, a monthly retainer covers hosting and maintenance, or managed care for an integration.";
