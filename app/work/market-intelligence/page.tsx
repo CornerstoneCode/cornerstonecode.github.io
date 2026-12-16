@@ -3,13 +3,16 @@ import { Breadcrumb } from "@/components/breadcrumb";
 import { TextLink } from "@/components/brief-link";
 import { Container } from "@/components/container";
 import { JsonLd } from "@/components/json-ld";
-import { MarketFigure } from "@/components/market-figure";
+import { MarketPair, MarketShot } from "@/components/market-shot";
 import { pageJsonLd } from "@/lib/json-ld";
 import {
+  EXAMPLE_DATA_CAPTION,
+  kpiShots,
   MARKET_INTELLIGENCE_LEAD,
   MARKET_INTELLIGENCE_PATH,
   MARKET_INTELLIGENCE_SUMMARY,
   MARKET_INTELLIGENCE_TITLE,
+  MARKET_OG,
 } from "@/lib/market-intelligence";
 import { pageMetadata } from "@/lib/metadata";
 import { absoluteUrl } from "@/lib/site";
@@ -26,6 +29,7 @@ export const metadata = pageMetadata({
   title: MARKET_INTELLIGENCE_TITLE,
   description: `${MARKET_INTELLIGENCE_SUMMARY} ${MARKET_INTELLIGENCE_LEAD}`,
   path: MARKET_INTELLIGENCE_PATH,
+  image: MARKET_OG,
 });
 
 export default function MarketIntelligencePage() {
@@ -42,6 +46,7 @@ export default function MarketIntelligencePage() {
               name: MARKET_INTELLIGENCE_TITLE,
               description: `${MARKET_INTELLIGENCE_SUMMARY} ${MARKET_INTELLIGENCE_LEAD}`,
               url: absoluteUrl(MARKET_INTELLIGENCE_PATH),
+              image: absoluteUrl(MARKET_OG.url),
               author: { "@id": absoluteUrl("/#principal") },
             },
           ],
@@ -54,6 +59,10 @@ export default function MarketIntelligencePage() {
           <h1 className="mt-4 max-w-3xl text-4xl font-medium tracking-tight text-balance">{MARKET_INTELLIGENCE_TITLE}</h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-pretty text-mist">{MARKET_INTELLIGENCE_SUMMARY}</p>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-pretty text-mist">{MARKET_INTELLIGENCE_LEAD}</p>
+          <div className="mt-10">
+            <MarketShot id="hero" priority sizes="(min-width: 1024px) 64rem, 100vw" />
+            <p className="mt-3 text-sm leading-relaxed text-mist">{EXAMPLE_DATA_CAPTION}</p>
+          </div>
         </Container>
       </section>
 
@@ -62,8 +71,63 @@ export default function MarketIntelligencePage() {
           <h2 id="overview-heading" className={sectionHeading}>
             What it shows
           </h2>
-          <MarketFigure id="overview" />
-          <MarketFigure id="trade-mix" />
+          <figure className="mt-8">
+            <MarketShot id="overview" sizes="(min-width: 1024px) 64rem, 100vw" />
+            <ul className="mt-6 grid gap-4 sm:grid-cols-2">
+              {kpiShots.map((id) => (
+                <li key={id}>
+                  <MarketShot id={id} sizes="(min-width: 640px) 32rem, 100vw" />
+                </li>
+              ))}
+            </ul>
+            <div className="mt-6 grid items-start gap-6 lg:grid-cols-12">
+              <div className="lg:col-span-7">
+                <MarketShot id="map" sizes="(min-width: 1024px) 40rem, 100vw" />
+                <p className="mt-3 text-sm leading-relaxed text-body">Obligations by state.</p>
+              </div>
+              <div className="lg:col-span-5">
+                <MarketShot id="texas" sizes="(min-width: 1024px) 26rem, 100vw" />
+                <p className="mt-3 text-sm leading-relaxed text-body">One state, opened from the map.</p>
+              </div>
+            </div>
+            <figcaption className="mt-4 text-sm leading-relaxed text-body">Overview. {EXAMPLE_DATA_CAPTION}</figcaption>
+          </figure>
+        </Container>
+      </section>
+
+      <section className="border-t border-line bg-stone" aria-labelledby="trade-heading">
+        <Container className="py-10 lg:py-14">
+          <h2 id="trade-heading" className={sectionHeading}>
+            Trade mix
+          </h2>
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-body">
+            Obligations grouped by industry. The chart and the ranked list use the same filters as the overview.
+          </p>
+          <MarketPair
+            frame="trade"
+            callout="donut"
+            calloutCaption="Industry groups in the current filters."
+            caption={`Trade mix. ${EXAMPLE_DATA_CAPTION}`}
+          />
+        </Container>
+      </section>
+
+      <section className="border-t border-line bg-bone" aria-labelledby="notices-heading">
+        <Container className="py-10 lg:py-14">
+          <h2 id="notices-heading" className={sectionHeading}>
+            Open notices
+          </h2>
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-body">
+            Active SAM.gov solicitations for the trade and geography on the page. The calendar shows which days notices were posted.
+          </p>
+          <figure className="mt-8">
+            <MarketShot id="notices" sizes="(min-width: 1024px) 64rem, 100vw" />
+            <div className="mt-5">
+              <MarketShot id="calendar" sizes="(min-width: 1024px) 64rem, 100vw" />
+              <p className="mt-3 text-sm leading-relaxed text-body">Days notices were posted.</p>
+            </div>
+            <figcaption className="mt-4 text-sm leading-relaxed text-body">Open notices. {EXAMPLE_DATA_CAPTION}</figcaption>
+          </figure>
         </Container>
       </section>
 
@@ -77,7 +141,12 @@ export default function MarketIntelligencePage() {
             on Azure AI Foundry. Answers stream with citations linking to in-app records or source URLs. Tool chips show
             each specialist call.
           </p>
-          <MarketFigure id="advisor" />
+          <MarketPair
+            frame="advisor"
+            callout="citations"
+            calloutCaption="Tool chips name the specialist calls, and the citation points at an in-app record."
+            caption={`Copilot answer with citations. ${EXAMPLE_DATA_CAPTION}`}
+          />
         </Container>
       </section>
 
@@ -92,7 +161,12 @@ export default function MarketIntelligencePage() {
             is allowed only with a proven backtest. There are no promises. The model never grades itself. If the checks
             fail, the UI shows an unverified template.
           </p>
-          <MarketFigure id="forecast" />
+          <MarketPair
+            frame="forecast"
+            callout="checks"
+            calloutCaption="Verification checks on the pursuit brief."
+            caption={`Bid forecast and verification. ${EXAMPLE_DATA_CAPTION}`}
+          />
         </Container>
       </section>
 

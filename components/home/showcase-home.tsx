@@ -3,13 +3,12 @@ import Image from "next/image";
 import { TextLink } from "@/components/brief-link";
 import { Container } from "@/components/container";
 import { JsonLd } from "@/components/json-ld";
-import { MarketFigure } from "@/components/market-figure";
+import { FeaturedWork } from "@/components/home/featured-work";
 import { MediaLoop } from "@/components/media-loop";
 import { ObfuscatedEmail } from "@/components/obfuscated-email";
 import { ProfileLinks } from "@/components/profile-links";
 import { SoftName } from "@/components/soft-name";
 import { homeJsonLd } from "@/lib/json-ld";
-import { MARKET_INTELLIGENCE_LEAD, MARKET_INTELLIGENCE_PATH, MARKET_INTELLIGENCE_SUMMARY, MARKET_INTELLIGENCE_TITLE } from "@/lib/market-intelligence";
 import { clips } from "@/lib/media";
 import { deployslimProject, efcoreProject, heypocketProject, heypocketShots } from "@/lib/open-source";
 import { communityItems, showcaseBackground, showcaseLead, showcaseStage, showcaseTalks } from "@/lib/profile";
@@ -73,6 +72,8 @@ export function ShowcaseHome() {
         </div>
       </section>
 
+      <FeaturedWork />
+
       <section id="intro" aria-labelledby="intro-heading" className="bg-stone">
         <Container className="grid items-start gap-10 py-12 lg:grid-cols-12 lg:gap-14 lg:py-16">
           <div className="lg:col-span-5">
@@ -100,20 +101,6 @@ export function ShowcaseHome() {
               <TextLink href="/about">More about me</TextLink>
             </div>
           </div>
-        </Container>
-      </section>
-
-      <section id="selected-work" aria-labelledby="selected-work-heading" className="scroll-mt-24 border-t border-line bg-bone">
-        <Container className="py-12 lg:py-16">
-          <h2 id="selected-work-heading" className={sectionHeading}>
-            Selected work
-          </h2>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-body">{MARKET_INTELLIGENCE_SUMMARY}</p>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-body">{MARKET_INTELLIGENCE_LEAD}</p>
-          <MarketFigure id="overview" />
-          <p className="mt-4">
-            <TextLink href={MARKET_INTELLIGENCE_PATH}>{MARKET_INTELLIGENCE_TITLE}</TextLink>
-          </p>
         </Container>
       </section>
 
