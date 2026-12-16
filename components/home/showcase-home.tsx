@@ -3,11 +3,13 @@ import Image from "next/image";
 import { TextLink } from "@/components/brief-link";
 import { Container } from "@/components/container";
 import { JsonLd } from "@/components/json-ld";
+import { MarketFigure } from "@/components/market-figure";
 import { MediaLoop } from "@/components/media-loop";
 import { ObfuscatedEmail } from "@/components/obfuscated-email";
 import { ProfileLinks } from "@/components/profile-links";
 import { SoftName } from "@/components/soft-name";
 import { homeJsonLd } from "@/lib/json-ld";
+import { MARKET_INTELLIGENCE_LEAD, MARKET_INTELLIGENCE_PATH, MARKET_INTELLIGENCE_SUMMARY, MARKET_INTELLIGENCE_TITLE } from "@/lib/market-intelligence";
 import { clips } from "@/lib/media";
 import { deployslimProject, efcoreProject, heypocketProject, heypocketShots } from "@/lib/open-source";
 import { communityItems, showcaseBackground, showcaseLead, showcaseStage, showcaseTalks } from "@/lib/profile";
@@ -101,7 +103,21 @@ export function ShowcaseHome() {
         </Container>
       </section>
 
-      <section id="projects" aria-labelledby="projects-heading" className="scroll-mt-24 border-t border-line bg-bone">
+      <section id="selected-work" aria-labelledby="selected-work-heading" className="scroll-mt-24 border-t border-line bg-bone">
+        <Container className="py-12 lg:py-16">
+          <h2 id="selected-work-heading" className={sectionHeading}>
+            Selected work
+          </h2>
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-body">{MARKET_INTELLIGENCE_SUMMARY}</p>
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-body">{MARKET_INTELLIGENCE_LEAD}</p>
+          <MarketFigure id="overview" />
+          <p className="mt-4">
+            <TextLink href={MARKET_INTELLIGENCE_PATH}>{MARKET_INTELLIGENCE_TITLE}</TextLink>
+          </p>
+        </Container>
+      </section>
+
+      <section id="projects" aria-labelledby="projects-heading" className="scroll-mt-24 border-t border-line bg-stone">
         <Container className="py-12 lg:py-16">
           <h2 id="projects-heading" className={sectionHeading}>
             Open source
@@ -165,7 +181,7 @@ export function ShowcaseHome() {
         </Container>
       </section>
 
-      <section id="talks" aria-labelledby="talks-heading" className="scroll-mt-24 border-t border-line bg-stone">
+      <section id="talks" aria-labelledby="talks-heading" className="scroll-mt-24 border-t border-line bg-bone">
         <Container className="py-12 lg:py-16">
           <h2 id="talks-heading" className={sectionHeading}>
             Speaking
@@ -193,7 +209,7 @@ export function ShowcaseHome() {
         </Container>
       </section>
 
-      <section id="community" aria-labelledby="community-heading" className="scroll-mt-24 border-t border-line bg-bone">
+      <section id="community" aria-labelledby="community-heading" className="scroll-mt-24 border-t border-line bg-stone">
         <Container className="py-12 lg:py-16">
           <h2 id="community-heading" className={sectionHeading}>
             Community and mentoring

@@ -140,6 +140,7 @@ const darkHeroPaths = new Set([
   "/ai",
   BIRMINGHAM_PATH,
   OPEN_SOURCE_PATH,
+  "/work/market-intelligence",
   HEYPOCKET_SYNC_PATH,
   EFCORE_SQLITE_PATH,
   DEPLOYSLIM_PATH,

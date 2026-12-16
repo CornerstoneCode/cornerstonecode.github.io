@@ -72,6 +72,7 @@ ${openSource}
 ## Pages
 
 - [Home](${absoluteUrl("/")}): ${HERO_HEADLINE}. ${HERO_SUPPORT}
+- [Construction Market Intelligence](${absoluteUrl("/work/market-intelligence")}): Private selected work. A read-only market intelligence workspace for public construction. The code is not public.
 - [Open source](${absoluteUrl(OPEN_SOURCE_PATH)}): ${OPEN_SOURCE_DESCRIPTION}
 - [About](${absoluteUrl("/about")}): ${SITE_DESCRIPTION} ${showcaseCommunity}
 - [Contact](${absoluteUrl("/contact")}): Notes about open source, speaking, or collaboration. Email ${CONTACT_EMAIL}.
