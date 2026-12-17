@@ -19,6 +19,7 @@ export function pageMetadata({
   path,
   absolute = false,
   profile = false,
+  image,
 }: {
   title: string;
   description: string;
@@ -27,7 +28,14 @@ export function pageMetadata({
   absolute?: boolean;
   /** Home page while the site is a personal showcase. */
   profile?: boolean;
+  image?: {
+    url: string;
+    width: number;
+    height: number;
+    alt: string;
+  };
 }): Metadata {
+  const social = image ?? socialImage;
   const socialTitle = absolute ? title : `${title}${TITLE_JOIN}${BRAND_NAME}`;
   const canonical = canonicalPath(path);
   const openGraph = profile
@@ -41,7 +49,7 @@ export function pageMetadata({
         firstName: "Mike",
         lastName: "Gotfryd",
         username: "mikeg929770",
-        images: [socialImage],
+        images: [social],
       }
     : {
         title: socialTitle,
@@ -50,7 +58,7 @@ export function pageMetadata({
         siteName: BRAND_NAME,
         locale: "en_US",
         type: "website" as const,
-        images: [socialImage],
+        images: [social],
       };
 
   return {
@@ -62,7 +70,7 @@ export function pageMetadata({
       card: "summary_large_image",
       title: socialTitle,
       description,
-      images: [socialImage.url],
+      images: [social],
     },
   };
 }

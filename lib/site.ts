@@ -86,7 +86,7 @@ export const SITE_DESCRIPTION = siteConfig.consultingEnabled
 
 export const SOCIAL_ALT = siteConfig.consultingEnabled
   ? `${SITE_NAME}. ${consultingHeadline}. ${LOCATION}.`
-  : `${PRINCIPAL_NAME}. ${showcaseHeadline} ${LOCATION}.`;
+  : `${PRINCIPAL_NAME}. ${showcaseHeadline} ${LOCATION}. Selected work includes Construction Market Intelligence.`;
 
 export const SUPPORT_NOTE =
   "After a release, a monthly retainer covers hosting and maintenance, or managed care for an integration.";
