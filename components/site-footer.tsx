@@ -110,6 +110,7 @@ function ShowcaseFooter({ year }: { year: number }) {
           <div>
             <p className="text-lg font-medium text-bone">Selected work</p>
             <FooterLink href="/work/market-intelligence">Construction Market Intelligence</FooterLink>
+            <FooterLink href="/work/agent-control-plane">Agentry / Keel</FooterLink>
             <Link href={OPEN_SOURCE_PATH} className="nav-link mt-4 inline-flex min-h-11 items-center text-lg font-medium text-bone hover:text-amber">
               Open source
             </Link>

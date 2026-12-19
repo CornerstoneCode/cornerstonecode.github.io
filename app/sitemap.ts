@@ -3,6 +3,7 @@ import { pillars } from "@/lib/services";
 import { pillarPath } from "@/lib/slugs";
 import { OPEN_SOURCE_UPDATED, openSourceProjects } from "@/lib/open-source";
 import { siteConfig } from "@/lib/site-config";
+import { AGENT_CONTROL_PLANE_PATH } from "@/lib/agent-control-plane";
 import { MARKET_INTELLIGENCE_PATH } from "@/lib/market-intelligence";
 import { absoluteUrl, BIRMINGHAM_PATH, CONTENT_UPDATED, OPEN_SOURCE_PATH } from "@/lib/site";
 
@@ -13,6 +14,7 @@ function showcaseSitemap(lastModified: string): MetadataRoute.Sitemap {
     { url: absoluteUrl("/"), lastModified, changeFrequency: "monthly", priority: 1 },
     { url: absoluteUrl("/about"), lastModified, changeFrequency: "yearly", priority: 0.6 },
     { url: absoluteUrl(MARKET_INTELLIGENCE_PATH), lastModified, changeFrequency: "yearly", priority: 0.7 },
+    { url: absoluteUrl(AGENT_CONTROL_PLANE_PATH), lastModified, changeFrequency: "yearly", priority: 0.7 },
     { url: absoluteUrl("/contact"), lastModified, changeFrequency: "yearly", priority: 0.7 },
     {
       url: absoluteUrl(OPEN_SOURCE_PATH),
@@ -39,6 +41,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: absoluteUrl("/services"), lastModified, changeFrequency: "monthly", priority: 0.6 },
     { url: absoluteUrl("/about"), lastModified, changeFrequency: "yearly", priority: 0.6 },
     { url: absoluteUrl(MARKET_INTELLIGENCE_PATH), lastModified, changeFrequency: "yearly", priority: 0.7 },
+    { url: absoluteUrl(AGENT_CONTROL_PLANE_PATH), lastModified, changeFrequency: "yearly", priority: 0.7 },
     { url: absoluteUrl(BIRMINGHAM_PATH), lastModified, changeFrequency: "yearly", priority: 0.7 },
     { url: absoluteUrl("/contact"), lastModified, changeFrequency: "yearly", priority: 0.7 },
     {
