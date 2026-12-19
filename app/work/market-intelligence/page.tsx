@@ -53,15 +53,17 @@ export default function MarketIntelligencePage() {
         })}
       />
       <section className="on-ink bg-ink text-bone">
-        <Container className="pb-12 pt-28 lg:pb-16 lg:pt-32">
+        <Container wide className="pb-12 pt-28 lg:pb-16 lg:pt-32">
           <Breadcrumb items={crumbs} tone="light" />
           <p className="kicker mt-8">Selected work</p>
           <h1 className="mt-4 max-w-3xl text-4xl font-medium tracking-tight text-balance">{MARKET_INTELLIGENCE_TITLE}</h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-pretty text-mist">{MARKET_INTELLIGENCE_SUMMARY}</p>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-pretty text-mist">{MARKET_INTELLIGENCE_LEAD}</p>
           <div className="mt-10">
-            <MarketShot id="hero" priority sizes="(min-width: 1024px) 64rem, 100vw" />
-            <p className="mt-3 text-sm leading-relaxed text-mist">{EXAMPLE_DATA_CAPTION}</p>
+            <MarketShot id="hero" priority sizes="(min-width: 1280px) 1216px, 100vw" />
+            <p className="mt-3 text-sm leading-relaxed text-mist">
+              United States map with Copilot open. The conversation and figures are example data.
+            </p>
           </div>
         </Container>
       </section>

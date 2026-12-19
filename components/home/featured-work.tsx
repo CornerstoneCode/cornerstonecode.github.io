@@ -11,7 +11,6 @@ import {
   AGENT_EXAMPLE_DATA_CAPTION,
 } from "@/lib/agent-control-plane";
 import {
-  EXAMPLE_DATA_CAPTION,
   MARKET_INTELLIGENCE_BAND,
   MARKET_INTELLIGENCE_LEAD,
   MARKET_INTELLIGENCE_PATH,
@@ -26,8 +25,8 @@ export function FeaturedWork() {
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_72%_42%,rgb(224_150_72/0.18),transparent_58%)]"
         />
-        <Container className="relative grid items-center gap-10 py-14 lg:grid-cols-12 lg:gap-12 lg:py-20">
-          <div className="lg:col-span-5">
+        <Container wide className="relative py-14 lg:py-20">
+          <div className="max-w-3xl">
             <p className="kicker">Selected work</p>
             <h2 id="selected-work-heading" className="display mt-4 text-[clamp(2.45rem,4.6vw,4.15rem)] text-balance">
               {MARKET_INTELLIGENCE_TITLE}
@@ -40,11 +39,13 @@ export function FeaturedWork() {
               </TextLink>
             </div>
           </div>
-          <div className="lg:col-span-7">
+          <div className="mt-10">
             <Link href={MARKET_INTELLIGENCE_PATH} className="block rounded-sm">
-              <MarketShot id="hero" sizes="(min-width: 1024px) 640px, 100vw" />
+              <MarketShot id="hero" sizes="(min-width: 1280px) 1216px, 100vw" />
             </Link>
-            <p className="mt-3 text-sm leading-relaxed text-mist">{EXAMPLE_DATA_CAPTION}</p>
+            <p className="mt-3 text-sm leading-relaxed text-mist">
+              United States map with Copilot open. The conversation and figures are example data.
+            </p>
           </div>
         </Container>
       </section>
@@ -54,8 +55,8 @@ export function FeaturedWork() {
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_28%_48%,rgb(224_150_72/0.16),transparent_58%)]"
         />
-        <Container className="relative grid items-center gap-10 py-14 lg:grid-cols-12 lg:gap-12 lg:py-20">
-          <div className="lg:col-span-5 lg:col-start-8">
+        <Container wide className="relative py-14 lg:py-20">
+          <div className="max-w-3xl">
             <p className="kicker">Selected work</p>
             <h2 id="keel-heading" className="display mt-4 text-[clamp(2.45rem,4.6vw,4.15rem)] text-balance">
               {AGENT_CONTROL_PLANE_TITLE}
@@ -69,9 +70,9 @@ export function FeaturedWork() {
               </TextLink>
             </div>
           </div>
-          <div className="lg:col-span-7 lg:col-start-1 lg:row-start-1">
+          <div className="mt-10">
             <Link href={AGENT_CONTROL_PLANE_PATH} className="block rounded-sm">
-              <AgentShot id="hero" sizes="(min-width: 1024px) 640px, 100vw" />
+              <AgentShot id="hero" sizes="(min-width: 1280px) 1216px, 100vw" />
             </Link>
             <p className="mt-3 text-sm leading-relaxed text-mist">{AGENT_EXAMPLE_DATA_CAPTION}</p>
           </div>

@@ -53,7 +53,7 @@ export default function AgentControlPlanePage() {
         })}
       />
       <section className="on-ink bg-ink text-bone">
-        <Container className="pb-12 pt-28 lg:pb-16 lg:pt-32">
+        <Container wide className="pb-12 pt-28 lg:pb-16 lg:pt-32">
           <Breadcrumb items={crumbs} tone="light" />
           <p className="kicker mt-8">Selected work</p>
           <h1 className="mt-4 max-w-3xl text-4xl font-medium tracking-tight text-balance">{AGENT_CONTROL_PLANE_TITLE}</h1>
@@ -61,13 +61,58 @@ export default function AgentControlPlanePage() {
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-pretty text-mist">{AGENT_CONTROL_PLANE_SUMMARY}</p>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-pretty text-mist">{AGENT_CONTROL_PLANE_LEAD}</p>
           <div className="mt-10">
-            <AgentShot id="hero" priority sizes="(min-width: 1024px) 64rem, 100vw" />
+            <AgentShot id="hero" priority sizes="(min-width: 1280px) 1216px, 100vw" />
             <p className="mt-3 text-sm leading-relaxed text-mist">{AGENT_EXAMPLE_DATA_CAPTION}</p>
           </div>
         </Container>
       </section>
 
-      <section className="bg-bone" aria-labelledby="fleet-heading">
+      <section className="bg-bone" aria-labelledby="editor-heading">
+        <Container className="py-10 lg:py-14">
+          <h2 id="editor-heading" className={sectionHeading}>
+            Agent editor and live approval
+          </h2>
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-body">
+            Agentry is the editor. The composition canvas shows agents, tools and permissions, knowledge and credentials,
+            evaluation and guardrails, and team delegation. The Co-pilot proposes a change, and a person accepts or
+            rejects it. A live session can pause on the same canvas when a tool needs approval.
+          </p>
+          <figure className="mt-8">
+            <AgentShot id="approval-pause" sizes="(min-width: 1024px) 64rem, 100vw" />
+            <figcaption className="mt-4 text-sm leading-relaxed text-body">
+              Live session replay paused for human approval on stripe.create_refund. {AGENT_EXAMPLE_DATA_CAPTION}
+            </figcaption>
+          </figure>
+          <div className="mt-10">
+            <AgentShot id="composition" sizes="(min-width: 1024px) 64rem, 100vw" />
+            <p className="mt-3 text-sm leading-relaxed text-body">
+              Support Triage composition canvas, with the engine groups a builder edits. {AGENT_EXAMPLE_DATA_CAPTION}
+            </p>
+          </div>
+          <div className="mt-10 grid items-start gap-6 lg:grid-cols-2">
+            <div>
+              <AgentShot id="proposal" sizes="(min-width: 1024px) 32rem, 100vw" />
+              <p className="mt-3 text-sm leading-relaxed text-body">
+                Co-pilot proposal on Guardrails and budget. {AGENT_EXAMPLE_DATA_CAPTION}
+              </p>
+            </div>
+            <div>
+              <AgentShot id="why-session" sizes="(min-width: 1024px) 32rem, 100vw" />
+              <p className="mt-3 text-sm leading-relaxed text-body">
+                Co-pilot explaining why a session stopped for approval. {AGENT_EXAMPLE_DATA_CAPTION}
+              </p>
+            </div>
+          </div>
+          <div className="mt-10">
+            <AgentShot id="grader" sizes="(min-width: 1024px) 64rem, 100vw" />
+            <p className="mt-3 text-sm leading-relaxed text-body">
+              Finished session replay, with outcome checks on the canvas. {AGENT_EXAMPLE_DATA_CAPTION}
+            </p>
+          </div>
+        </Container>
+      </section>
+
+      <section className="border-t border-line bg-stone" aria-labelledby="fleet-heading">
         <Container className="py-10 lg:py-14">
           <h2 id="fleet-heading" className={sectionHeading}>
             Fleet overview and config-sync
@@ -104,7 +149,7 @@ export default function AgentControlPlanePage() {
         </Container>
       </section>
 
-      <section className="border-t border-line bg-stone" aria-labelledby="approvals-heading">
+      <section className="border-t border-line bg-bone" aria-labelledby="approvals-heading">
         <Container className="py-10 lg:py-14">
           <h2 id="approvals-heading" className={sectionHeading}>
             Human-in-the-loop approvals
@@ -124,7 +169,7 @@ export default function AgentControlPlanePage() {
         </Container>
       </section>
 
-      <section className="border-t border-line bg-bone" aria-labelledby="sessions-heading">
+      <section className="border-t border-line bg-stone" aria-labelledby="sessions-heading">
         <Container className="py-10 lg:py-14">
           <h2 id="sessions-heading" className={sectionHeading}>
             Session traces
@@ -148,7 +193,7 @@ export default function AgentControlPlanePage() {
         </Container>
       </section>
 
-      <section className="border-t border-line bg-stone" aria-labelledby="builder-heading">
+      <section className="border-t border-line bg-bone" aria-labelledby="builder-heading">
         <Container className="py-10 lg:py-14">
           <h2 id="builder-heading" className={sectionHeading}>
             Agent builder
@@ -187,7 +232,7 @@ export default function AgentControlPlanePage() {
         </Container>
       </section>
 
-      <section className="border-t border-line bg-bone" aria-labelledby="governance-heading">
+      <section className="border-t border-line bg-stone" aria-labelledby="governance-heading">
         <Container className="py-10 lg:py-14">
           <h2 id="governance-heading" className={sectionHeading}>
             Governance

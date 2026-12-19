@@ -1,7 +1,7 @@
 {
   "hero": {
     "width": 1600,
-    "height": 1067,
+    "height": 1060,
     "widths": [
       800,
       1600
@@ -96,6 +96,54 @@
     ]
   },
   "access": {
+    "width": 1400,
+    "height": 954,
+    "widths": [
+      780,
+      1400
+    ]
+  },
+  "canvas": {
+    "width": 1400,
+    "height": 954,
+    "widths": [
+      780,
+      1400
+    ]
+  },
+  "approval-pause": {
+    "width": 1400,
+    "height": 954,
+    "widths": [
+      780,
+      1400
+    ]
+  },
+  "composition": {
+    "width": 1400,
+    "height": 954,
+    "widths": [
+      780,
+      1400
+    ]
+  },
+  "grader": {
+    "width": 1400,
+    "height": 954,
+    "widths": [
+      780,
+      1400
+    ]
+  },
+  "proposal": {
+    "width": 1400,
+    "height": 954,
+    "widths": [
+      780,
+      1400
+    ]
+  },
+  "why-session": {
     "width": 1400,
     "height": 954,
     "widths": [

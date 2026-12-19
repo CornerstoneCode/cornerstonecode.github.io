@@ -1,5 +1,5 @@
 /**
- * Compose Keel (Agent Management Platform) stills.
+ * Compose Agentry / Keel (Agent Management Platform) stills.
  *
  * Sources are the dark-mode screenshots in the bot store (or AGENT_SRC).
  * Outputs are AVIF and WebP in public/images/agent-control-plane, plus the
@@ -37,6 +37,12 @@ const shots = {
   skills: "skills.png",
   deployments: "deployments.png",
   access: "access.png",
+  canvas: "agentry/04-canvas-context-dark.png",
+  "approval-pause": "agentry/02-approval-pause-dark.png",
+  composition: "agentry/01-composition-draft-dark.png",
+  grader: "agentry/03-finished-grader-dark.png",
+  proposal: "agentry/02-proposal-dark.png",
+  "why-session": "agentry/05-why-session-dark.png",
 };
 
 /** Crops in source pixels. Screenshots are 1440 wide. */
@@ -55,18 +61,24 @@ const crops = {
 };
 
 const frames = {
-  dashboard: { file: "dashboard", inner: 1320 },
-  agents: { file: "agents", inner: 1320 },
-  approvals: { file: "approvals", inner: 1320 },
-  session: { file: "session", inner: 1320 },
-  sessions: { file: "sessions", inner: 1320 },
-  "wizard-1": { file: "wizard-1", inner: 1320 },
-  "wizard-4": { file: "wizard-4", inner: 1320 },
-  "wizard-8": { file: "wizard-8", inner: 1320 },
-  mcp: { file: "mcp", inner: 1320 },
-  skills: { file: "skills", inner: 1320 },
-  deployments: { file: "deployments", inner: 1320 },
-  access: { file: "access", inner: 1320 },
+  dashboard: { file: "dashboard", inner: 1320, title: "Keel" },
+  agents: { file: "agents", inner: 1320, title: "Keel" },
+  approvals: { file: "approvals", inner: 1320, title: "Keel" },
+  session: { file: "session", inner: 1320, title: "Keel" },
+  sessions: { file: "sessions", inner: 1320, title: "Keel" },
+  "wizard-1": { file: "wizard-1", inner: 1320, title: "Keel" },
+  "wizard-4": { file: "wizard-4", inner: 1320, title: "Keel" },
+  "wizard-8": { file: "wizard-8", inner: 1320, title: "Keel" },
+  mcp: { file: "mcp", inner: 1320, title: "Keel" },
+  skills: { file: "skills", inner: 1320, title: "Keel" },
+  deployments: { file: "deployments", inner: 1320, title: "Keel" },
+  access: { file: "access", inner: 1320, title: "Keel" },
+  canvas: { file: "canvas", inner: 1320, title: "Agentry" },
+  "approval-pause": { file: "approval-pause", inner: 1320, title: "Agentry" },
+  composition: { file: "composition", inner: 1320, title: "Agentry" },
+  grader: { file: "grader", inner: 1320, title: "Agentry" },
+  proposal: { file: "proposal", inner: 1320, title: "Agentry" },
+  "why-session": { file: "why-session", inner: 1320, title: "Agentry" },
 };
 
 const cache = new Map();
@@ -87,7 +99,7 @@ function svgBuffer(markup, width, height) {
   );
 }
 
-async function framed(fileKey, innerWidth) {
+async function framed(fileKey, innerWidth, title = "Keel") {
   const source = await prepared(fileKey);
   const meta = await sharp(source).metadata();
   const innerH = Math.round((meta.height / meta.width) * innerWidth);
@@ -110,7 +122,7 @@ async function framed(fileKey, innerWidth) {
         <circle cx="26" cy="24" r="4.5" fill="#5e584f"/>
         <circle cx="44" cy="24" r="4.5" fill="#5e584f"/>
         <circle cx="62" cy="24" r="4.5" fill="${bronze}"/>
-        <text x="${innerWidth / 2}" y="29" text-anchor="middle" font-family="Inter, sans-serif" font-size="15" fill="${mist}">Keel</text>
+        <text x="${innerWidth / 2}" y="29" text-anchor="middle" font-family="Inter, sans-serif" font-size="15" fill="${mist}">${title}</text>
         <rect x="0" y="${chrome - 1}" width="${innerWidth}" height="1" fill="${bronze}" fill-opacity="0.55"/>
       </g>
       <rect x="0.5" y="0.5" width="${innerWidth - 1}" height="${innerH + chrome - 1}" rx="${radius}" fill="none" stroke="#f7f5f0" stroke-opacity="0.16"/>
@@ -214,46 +226,86 @@ async function callout(spec) {
     .toBuffer();
 }
 
-async function rotated(buffer, angle) {
-  if (!angle) return buffer;
-  return sharp(buffer)
-    .rotate(angle, { background: { r: 0, g: 0, b: 0, alpha: 0 } })
+async function heroFrame(source) {
+  const meta = await sharp(source).metadata();
+  const innerWidth = meta.width ?? 1440;
+  const innerH = meta.height ?? 900;
+  const bezel = 16;
+  const radius = 18;
+  const glowPad = 64;
+  const windowW = innerWidth + bezel * 2;
+  const windowH = innerH + bezel * 2;
+  const canvasW = windowW + glowPad * 2;
+  const canvasH = windowH + glowPad * 2;
+  const shot = await sharp(source).png().toBuffer();
+  const mask = svgBuffer(
+    `<rect width="${innerWidth}" height="${innerH}" rx="${Math.max(0, radius - 6)}" fill="#fff"/>`,
+    innerWidth,
+    innerH,
+  );
+  const roundedShot = await sharp(shot)
+    .composite([{ input: mask, blend: "dest-in" }])
     .png()
     .toBuffer();
-}
-
-async function hero(frameBuffers) {
-  const canvasW = 1800;
-  const canvasH = 1200;
-  const front = await rotated(frameBuffers.dashboard, -2.4);
-  const left = await rotated(frameBuffers.agents, -8);
-  const right = await rotated(frameBuffers.approvals, 7);
-  const frontMeta = await sharp(front).metadata();
-  const rightMeta = await sharp(right).metadata();
-  const glow = svgBuffer(
-    `
-    <defs>
-      <radialGradient id="g" cx="50%" cy="46%" r="58%">
-        <stop offset="0%" stop-color="${bronze}" stop-opacity="0.34"/>
-        <stop offset="42%" stop-color="#a15218" stop-opacity="0.12"/>
-        <stop offset="100%" stop-color="${bronze}" stop-opacity="0"/>
-      </radialGradient>
-    </defs>
-    <rect width="${canvasW}" height="${canvasH}" fill="${ink}"/>
-    <ellipse cx="980" cy="560" rx="820" ry="460" fill="url(#g)"/>
-    `,
-    canvasW,
-    canvasH,
+  const shell = await sharp(
+    svgBuffer(
+      `
+      <rect width="${windowW}" height="${windowH}" rx="${radius}" fill="#161310"/>
+      <rect x="0.5" y="0.5" width="${windowW - 1}" height="${windowH - 1}" rx="${radius}" fill="none" stroke="${bronze}" stroke-width="1"/>
+      <rect x="1.5" y="1.5" width="${windowW - 3}" height="${windowH - 3}" rx="${radius - 1}" fill="none" stroke="#f7f5f0" stroke-opacity="0.08"/>
+      `,
+      windowW,
+      windowH,
+    ),
+  )
+    .png()
+    .toBuffer();
+  const windowPng = await sharp(shell)
+    .composite([{ input: roundedShot, top: bezel, left: bezel }])
+    .png()
+    .toBuffer();
+  const windowMask = svgBuffer(
+    `<rect width="${windowW}" height="${windowH}" rx="${radius}" fill="#fff"/>`,
+    windowW,
+    windowH,
   );
+  const rounded = await sharp(windowPng)
+    .composite([{ input: windowMask, blend: "dest-in" }])
+    .png()
+    .toBuffer();
+  const glow = await sharp(
+    svgBuffer(
+      `
+      <defs>
+        <radialGradient id="g" cx="50%" cy="48%" r="62%">
+          <stop offset="0%" stop-color="${bronze}" stop-opacity="0.38"/>
+          <stop offset="46%" stop-color="#a15218" stop-opacity="0.14"/>
+          <stop offset="100%" stop-color="${bronze}" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="${canvasW}" height="${canvasH}" fill="${ink}"/>
+      <ellipse cx="${canvasW / 2}" cy="${canvasH / 2}" rx="${canvasW * 0.46}" ry="${canvasH * 0.42}" fill="url(#g)"/>
+      `,
+      canvasW,
+      canvasH,
+    ),
+  )
+    .png()
+    .toBuffer();
+  const shadow = await sharp(
+    svgBuffer(
+      `<rect x="${glowPad}" y="${glowPad + 18}" width="${windowW}" height="${windowH}" rx="${radius}" fill="#000" fill-opacity="0.55"/>`,
+      canvasW,
+      canvasH,
+    ),
+  )
+    .blur(22)
+    .png()
+    .toBuffer();
   return sharp(glow)
     .composite([
-      { input: left, left: -36, top: 150 },
-      { input: right, left: canvasW - rightMeta.width + 48, top: 36 },
-      {
-        input: front,
-        left: Math.round((canvasW - frontMeta.width) / 2) + 10,
-        top: Math.round(canvasH - frontMeta.height - 36),
-      },
+      { input: shadow, top: 0, left: 0 },
+      { input: rounded, top: glowPad, left: glowPad },
     ])
     .png()
     .toBuffer();
@@ -345,18 +397,14 @@ async function main() {
     );
   }
 
-  const frameInner = {};
-  frameInner.dashboard = await framed("dashboard", 1100);
-  frameInner.agents = await framed("agents", 760);
-  frameInner.approvals = await framed("approvals", 740);
-  const heroBuffer = await hero(frameInner);
+  const heroBuffer = await heroFrame(await prepared("canvas"));
 
   const assets = {
     hero: await emit("hero", await fit(heroBuffer, 1600), [800]),
   };
 
   for (const [id, spec] of Object.entries(frames)) {
-    const buffer = await framed(spec.file, spec.inner);
+    const buffer = await framed(spec.file, spec.inner, spec.title);
     assets[id] = await emit(id, await fit(buffer, 1400), [780]);
   }
   for (const [id, spec] of Object.entries(crops)) {
@@ -366,7 +414,7 @@ async function main() {
 
   const projectOg = await socialCard(heroBuffer, {
     kicker: "SELECTED WORK",
-    lines: ["Keel", "Agent Management Platform"],
+    lines: ["Agentry / Keel", "Agent Management Platform"],
     foot: "Design prototype. Figures shown are example data.",
     focus: "centre",
   });

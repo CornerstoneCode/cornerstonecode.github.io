@@ -19,7 +19,7 @@ export const MARKET_OG = {
   url: "/images/market-intelligence/og.png",
   width: 1200,
   height: 630,
-  alt: "Construction Market Intelligence, selected work by Mike Gotfryd. Browser windows show the overview, the map, and the trade mix. Figures shown are example data.",
+  alt: "Construction Market Intelligence, selected work by Mike Gotfryd. The United States map is open with the Copilot drawer. The conversation is example data.",
 } as const;
 
 type ShotFile = {
@@ -34,7 +34,7 @@ const example = "Figures shown are example data.";
 
 export const marketShots = {
   hero: {
-    alt: `Layered browser windows of Construction Market Intelligence. The overview is in front, with the trade mix and the state map behind it. ${example}`,
+    alt: `Construction Market Intelligence United States map in a straight-on window, with the Copilot drawer open on the right. The example conversation asks where public hospital HVAC awards cluster and where local trade capacity looks thin. ${example}`,
     ...files.hero,
   },
   overview: {

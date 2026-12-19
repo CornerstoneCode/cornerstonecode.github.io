@@ -2,21 +2,21 @@ import shotFiles from "@/lib/agent-shots.generated.json";
 
 export const AGENT_CONTROL_PLANE_PATH = "/work/agent-control-plane";
 
-export const AGENT_CONTROL_PLANE_TITLE = "Keel";
+export const AGENT_CONTROL_PLANE_TITLE = "Agentry / Keel";
 
-export const AGENT_CONTROL_PLANE_NAME = "Keel (Agent Management Platform)";
+export const AGENT_CONTROL_PLANE_NAME = "Agentry / Keel";
 
 export const AGENT_CONTROL_PLANE_SUMMARY =
-  "I designed Keel, an interactive prototype of an agent management platform. It is a design prototype with static example data and no backend.";
+  "I designed Agentry / Keel, an interactive prototype of an agent management platform. It is a design prototype with static example data and no backend.";
 
 export const AGENT_CONTROL_PLANE_LEAD =
-  "The screens walk through a fleet overview, Git config-sync with drift detection, human-in-the-loop tool approvals, live session traces, a guided eight-step agent builder, and governance for MCP servers, skills, deployments, and access. The workspace is the fictional Northwind Build.";
+  "Agentry is the agent editor: a composition canvas, a Co-pilot that proposes changes, and a live session that pauses for a person. Keel is the control plane around it: a fleet overview, Git config-sync, human approvals, a guided builder, and governance for MCP servers, skills, deployments, and access. The workspaces use fictional example data.";
 
 export const AGENT_CONTROL_PLANE_BAND =
   "An interactive design prototype of an agent management platform. Static example data, and no backend.";
 
 export const AGENT_CONTROL_PLANE_HOME_LEAD =
-  "I designed Keel to show how I think about an enterprise agent control plane: a fleet overview, Git config-sync, human approvals, session traces, and scoped tools.";
+  "I designed Agentry / Keel to show how I think about an enterprise agent control plane: an editor canvas, a Co-pilot, human approvals, and scoped tools.";
 
 export const AGENT_EXAMPLE_DATA_CAPTION = "Design prototype. Figures shown are example data.";
 
@@ -24,7 +24,7 @@ export const AGENT_OG = {
   url: "/images/agent-control-plane/og.png",
   width: 1200,
   height: 630,
-  alt: "Keel, Agent Management Platform, selected work by Mike Gotfryd. Browser windows show the fleet overview, agents, and approvals. Design prototype. Figures shown are example data.",
+  alt: "Agentry / Keel, Agent Management Platform, selected work by Mike Gotfryd. The Support Triage editor canvas is open with the Co-pilot drawer. Design prototype. Figures shown are example data.",
 } as const;
 
 type ShotFile = {
@@ -39,8 +39,32 @@ const example = "Design prototype. Figures shown are example data.";
 
 export const agentShots = {
   hero: {
-    alt: `Layered browser windows of Keel. The fleet overview is in front, with the agents list and the approvals inbox behind it. ${example}`,
+    alt: `Agentry Support Triage editor in a straight-on window. The composition canvas shows agents, tools, knowledge, evaluation, and team delegation, with the Co-pilot drawer proposing a PII redaction rule. ${example}`,
     ...files.hero,
+  },
+  canvas: {
+    alt: `Agentry Support Triage editor in a browser window. The composition canvas and Co-pilot drawer propose a PII redaction rule. ${example}`,
+    ...files.canvas,
+  },
+  "approval-pause": {
+    alt: `Agentry live session replay paused on the composition canvas, waiting for a person to approve stripe.create_refund. ${example}`,
+    ...files["approval-pause"],
+  },
+  composition: {
+    alt: `Agentry Support Triage composition canvas in a browser window, with agents, tools, knowledge, evaluation, and runtime groups. ${example}`,
+    ...files.composition,
+  },
+  grader: {
+    alt: `Agentry live session replay after the run, with outcome checks on the composition canvas. ${example}`,
+    ...files.grader,
+  },
+  proposal: {
+    alt: `Agentry Guardrails and budget screen with the Co-pilot drawer proposing a refund approval limit. ${example}`,
+    ...files.proposal,
+  },
+  "why-session": {
+    alt: `Agentry session review with the Co-pilot drawer explaining why the session stopped for approval. ${example}`,
+    ...files["why-session"],
   },
   dashboard: {
     alt: `Keel fleet overview in a browser window: session counts, a sessions chart, a needs attention list, and agents with sync badges. ${example}`,
