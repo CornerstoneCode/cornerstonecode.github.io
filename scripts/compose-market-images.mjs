@@ -8,6 +8,7 @@
  *   node scripts/compose-market-images.mjs
  *   PREVIEW=1 node scripts/compose-market-images.mjs
  */
+import { spawnSync } from "node:child_process";
 import { mkdir, readdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -205,46 +206,118 @@ async function callout(spec) {
     .toBuffer();
 }
 
-async function rotated(buffer, angle) {
-  if (!angle) return buffer;
-  return sharp(buffer)
-    .rotate(angle, { background: { r: 0, g: 0, b: 0, alpha: 0 } })
+async function renderCopilotDrawer() {
+  const html = path.join(root, "scripts/copilot-drawer.html");
+  const shot = path.join(previewDir, "copilot-drawer-2x.png");
+  const chrome = process.env.CHROME ?? "/usr/bin/google-chrome";
+  spawnSync(
+    "timeout",
+    [
+      "20",
+      chrome,
+      "--headless=new",
+      "--no-sandbox",
+      "--disable-gpu",
+      "--hide-scrollbars",
+      "--force-device-scale-factor=2",
+      "--window-size=1042,2000",
+      `--screenshot=${shot}`,
+      `file://${html}`,
+    ],
+    { stdio: "ignore" },
+  );
+  return sharp(shot).resize(1042, 2000, { kernel: "lanczos3" }).png().toBuffer();
+}
+
+async function mapWithCopilot() {
+  const map = await prepared("map");
+  const drawer = await renderCopilotDrawer();
+  return sharp(map)
+    .composite([{ input: drawer, left: 2158, top: 0 }])
     .png()
     .toBuffer();
 }
 
-async function hero(frameBuffers) {
-  const canvasW = 1800;
-  const canvasH = 1200;
-  const front = await rotated(frameBuffers.overview, -2.4);
-  const left = await rotated(frameBuffers.trade, -8);
-  const right = await rotated(frameBuffers.map, 7);
-  const frontMeta = await sharp(front).metadata();
-  const rightMeta = await sharp(right).metadata();
-  const glow = svgBuffer(
-    `
-    <defs>
-      <radialGradient id="g" cx="50%" cy="46%" r="58%">
-        <stop offset="0%" stop-color="${bronze}" stop-opacity="0.34"/>
-        <stop offset="42%" stop-color="#a15218" stop-opacity="0.12"/>
-        <stop offset="100%" stop-color="${bronze}" stop-opacity="0"/>
-      </radialGradient>
-    </defs>
-    <rect width="${canvasW}" height="${canvasH}" fill="${ink}"/>
-    <ellipse cx="980" cy="560" rx="820" ry="460" fill="url(#g)"/>
-    `,
-    canvasW,
-    canvasH,
+async function heroFrame(source) {
+  const innerWidth = 2400;
+  const meta = await sharp(source).metadata();
+  const innerH = Math.round((meta.height / meta.width) * innerWidth);
+  const bezel = 16;
+  const radius = 18;
+  const glowPad = 64;
+  const windowW = innerWidth + bezel * 2;
+  const windowH = innerH + bezel * 2;
+  const canvasW = windowW + glowPad * 2;
+  const canvasH = windowH + glowPad * 2;
+  const shot = await sharp(source).resize(innerWidth, innerH, { fit: "fill" }).png().toBuffer();
+  const mask = svgBuffer(
+    `<rect width="${innerWidth}" height="${innerH}" rx="${Math.max(0, radius - 6)}" fill="#fff"/>`,
+    innerWidth,
+    innerH,
   );
+  const roundedShot = await sharp(shot)
+    .composite([{ input: mask, blend: "dest-in" }])
+    .png()
+    .toBuffer();
+  const shell = await sharp(
+    svgBuffer(
+      `
+      <rect width="${windowW}" height="${windowH}" rx="${radius}" fill="#161310"/>
+      <rect x="0.5" y="0.5" width="${windowW - 1}" height="${windowH - 1}" rx="${radius}" fill="none" stroke="${bronze}" stroke-width="1"/>
+      <rect x="1.5" y="1.5" width="${windowW - 3}" height="${windowH - 3}" rx="${radius - 1}" fill="none" stroke="#f7f5f0" stroke-opacity="0.08"/>
+      `,
+      windowW,
+      windowH,
+    ),
+  )
+    .png()
+    .toBuffer();
+  const windowPng = await sharp(shell)
+    .composite([{ input: roundedShot, top: bezel, left: bezel }])
+    .png()
+    .toBuffer();
+  const windowMask = svgBuffer(
+    `<rect width="${windowW}" height="${windowH}" rx="${radius}" fill="#fff"/>`,
+    windowW,
+    windowH,
+  );
+  const rounded = await sharp(windowPng)
+    .composite([{ input: windowMask, blend: "dest-in" }])
+    .png()
+    .toBuffer();
+  const glow = await sharp(
+    svgBuffer(
+      `
+      <defs>
+        <radialGradient id="g" cx="50%" cy="48%" r="62%">
+          <stop offset="0%" stop-color="${bronze}" stop-opacity="0.38"/>
+          <stop offset="46%" stop-color="#a15218" stop-opacity="0.14"/>
+          <stop offset="100%" stop-color="${bronze}" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="${canvasW}" height="${canvasH}" fill="${ink}"/>
+      <ellipse cx="${canvasW / 2}" cy="${canvasH / 2}" rx="${canvasW * 0.46}" ry="${canvasH * 0.42}" fill="url(#g)"/>
+      `,
+      canvasW,
+      canvasH,
+    ),
+  )
+    .png()
+    .toBuffer();
+  const shadow = await sharp(
+    svgBuffer(
+      `<rect x="${glowPad}" y="${glowPad + 18}" width="${windowW}" height="${windowH}" rx="${radius}" fill="#000" fill-opacity="0.55"/>`,
+      canvasW,
+      canvasH,
+    ),
+  )
+    .blur(22)
+    .png()
+    .toBuffer();
   return sharp(glow)
     .composite([
-      { input: left, left: -36, top: 150 },
-      { input: right, left: canvasW - rightMeta.width + 48, top: 36 },
-      {
-        input: front,
-        left: Math.round((canvasW - frontMeta.width) / 2) + 10,
-        top: Math.round(canvasH - frontMeta.height - 36),
-      },
+      { input: shadow, top: 0, left: 0 },
+      { input: rounded, top: glowPad, left: glowPad },
     ])
     .png()
     .toBuffer();
@@ -336,14 +409,10 @@ async function main() {
     );
   }
 
-  const frameInner = {};
-  frameInner.overview = await framed("overview", 1100);
-  frameInner.trade = await framed("trade", 760);
-  frameInner.map = await framed("map", 740);
-  const heroBuffer = await hero(frameInner);
+  const heroBuffer = await heroFrame(await mapWithCopilot());
 
   const assets = {
-    hero: await emit("hero", await fit(heroBuffer, 1600), [800]),
+    hero: await emit("hero", await fit(heroBuffer, 2400), [960, 1600]),
   };
 
   for (const [id, spec] of Object.entries(frames)) {
@@ -359,7 +428,7 @@ async function main() {
     kicker: "SELECTED WORK",
     lines: ["Construction", "Market Intelligence"],
     foot: "Figures shown are example data.",
-    focus: "centre",
+    focus: "right",
   });
   const homeOg = await socialCard(heroBuffer, {
     kicker: "MIKE GOTFRYD",

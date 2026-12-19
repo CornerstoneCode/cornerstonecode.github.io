@@ -1,0 +1,237 @@
+{
+  "hero": {
+    "width": 1600,
+    "height": 1060,
+    "widths": [
+      800,
+      1600
+    ]
+  },
+  "dashboard": {
+    "width": 1400,
+    "height": 1094,
+    "widths": [
+      780,
+      1400
+    ]
+  },
+  "agents": {
+    "width": 1400,
+    "height": 954,
+    "widths": [
+      780,
+      1400
+    ]
+  },
+  "approvals": {
+    "width": 1400,
+    "height": 954,
+    "widths": [
+      780,
+      1400
+    ]
+  },
+  "session": {
+    "width": 1400,
+    "height": 1471,
+    "widths": [
+      780,
+      1400
+    ]
+  },
+  "sessions": {
+    "width": 1400,
+    "height": 954,
+    "widths": [
+      780,
+      1400
+    ]
+  },
+  "wizard-1": {
+    "width": 1400,
+    "height": 1490,
+    "widths": [
+      780,
+      1400
+    ]
+  },
+  "wizard-4": {
+    "width": 1400,
+    "height": 1538,
+    "widths": [
+      780,
+      1400
+    ]
+  },
+  "wizard-8": {
+    "width": 1400,
+    "height": 1394,
+    "widths": [
+      780,
+      1400
+    ]
+  },
+  "mcp": {
+    "width": 1400,
+    "height": 982,
+    "widths": [
+      780,
+      1400
+    ]
+  },
+  "skills": {
+    "width": 1400,
+    "height": 954,
+    "widths": [
+      780,
+      1400
+    ]
+  },
+  "deployments": {
+    "width": 1400,
+    "height": 954,
+    "widths": [
+      780,
+      1400
+    ]
+  },
+  "access": {
+    "width": 1400,
+    "height": 954,
+    "widths": [
+      780,
+      1400
+    ]
+  },
+  "canvas": {
+    "width": 1400,
+    "height": 954,
+    "widths": [
+      780,
+      1400
+    ]
+  },
+  "approval-pause": {
+    "width": 1400,
+    "height": 954,
+    "widths": [
+      780,
+      1400
+    ]
+  },
+  "composition": {
+    "width": 1400,
+    "height": 954,
+    "widths": [
+      780,
+      1400
+    ]
+  },
+  "grader": {
+    "width": 1400,
+    "height": 954,
+    "widths": [
+      780,
+      1400
+    ]
+  },
+  "proposal": {
+    "width": 1400,
+    "height": 954,
+    "widths": [
+      780,
+      1400
+    ]
+  },
+  "why-session": {
+    "width": 1400,
+    "height": 954,
+    "widths": [
+      780,
+      1400
+    ]
+  },
+  "attention": {
+    "width": 432,
+    "height": 340,
+    "widths": [
+      432
+    ]
+  },
+  "drift": {
+    "width": 1224,
+    "height": 264,
+    "widths": [
+      800,
+      1224
+    ]
+  },
+  "approval": {
+    "width": 880,
+    "height": 664,
+    "widths": [
+      560,
+      880
+    ]
+  },
+  "cost": {
+    "width": 404,
+    "height": 324,
+    "widths": [
+      404
+    ]
+  },
+  "summary": {
+    "width": 344,
+    "height": 544,
+    "widths": [
+      344
+    ]
+  },
+  "publish": {
+    "width": 696,
+    "height": 340,
+    "widths": [
+      560,
+      696
+    ]
+  },
+  "delegation": {
+    "width": 696,
+    "height": 384,
+    "widths": [
+      560,
+      696
+    ]
+  },
+  "scope": {
+    "width": 364,
+    "height": 680,
+    "widths": [
+      364
+    ]
+  },
+  "skill": {
+    "width": 364,
+    "height": 554,
+    "widths": [
+      364
+    ]
+  },
+  "schedule": {
+    "width": 1224,
+    "height": 284,
+    "widths": [
+      800,
+      1224
+    ]
+  },
+  "roles": {
+    "width": 656,
+    "height": 346,
+    "widths": [
+      560,
+      656
+    ]
+  }
+}

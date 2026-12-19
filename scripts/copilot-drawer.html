@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Copilot drawer</title>
+    <style>
+      @font-face {
+        font-family: Inter;
+        src: url("file:///usr/share/fonts/truetype/macos/Inter-Regular.ttf");
+        font-weight: 400;
+      }
+      @font-face {
+        font-family: Inter;
+        src: url("file:///usr/share/fonts/truetype/macos/Inter-Medium.ttf");
+        font-weight: 500;
+      }
+      @font-face {
+        font-family: Inter;
+        src: url("file:///usr/share/fonts/truetype/macos/Inter-SemiBold.ttf");
+        font-weight: 600;
+      }
+      @font-face {
+        font-family: Inter;
+        src: url("file:///usr/share/fonts/truetype/macos/Inter-Bold.ttf");
+        font-weight: 700;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body {
+        width: 1042px;
+        height: 2000px;
+        background: #151a21;
+        color: #e8eaed;
+        font-family: Inter, sans-serif;
+        overflow: hidden;
+      }
+      .drawer {
+        width: 1042px;
+        height: 2000px;
+        display: flex;
+        flex-direction: column;
+        border-left: 2px solid #232a33;
+        background: #151a21;
+      }
+      header {
+        padding: 42px 40px 36px;
+        border-bottom: 2px solid #232a33;
+      }
+      .title-row {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 24px;
+      }
+      h1 {
+        font-size: 34px;
+        line-height: 1.15;
+        font-weight: 650;
+        letter-spacing: -0.02em;
+        color: #f4f6f8;
+      }
+      .actions {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+        color: #c5cad1;
+        font-size: 26px;
+        font-weight: 500;
+        padding-top: 4px;
+        white-space: nowrap;
+      }
+      .close {
+        width: 28px;
+        height: 28px;
+        position: relative;
+      }
+      .close:before, .close:after {
+        content: "";
+        position: absolute;
+        left: 13px;
+        top: 2px;
+        width: 2px;
+        height: 24px;
+        background: #c5cad1;
+      }
+      .close:before { transform: rotate(45deg); }
+      .close:after { transform: rotate(-45deg); }
+      .sub {
+        margin-top: 14px;
+        color: #8b929c;
+        font-size: 24px;
+      }
+      .thread {
+        flex: 1;
+        padding: 36px 36px 24px;
+        overflow: hidden;
+      }
+      .user {
+        margin-left: auto;
+        max-width: 860px;
+        background: #2a313c;
+        border: 1px solid #353e4b;
+        border-radius: 22px;
+        padding: 22px 26px;
+        font-size: 26px;
+        line-height: 1.4;
+        color: #f2f4f7;
+      }
+      .context {
+        margin-top: 14px;
+        text-align: right;
+        color: #8b929c;
+        font-size: 22px;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 34px;
+      }
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        border: 1px solid #3a4350;
+        background: #1b212a;
+        border-radius: 999px;
+        padding: 10px 16px 10px 12px;
+        font-size: 22px;
+        color: #d7dbe1;
+      }
+      .check {
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: #1f6b45;
+        color: #d8ffe8;
+        font-size: 14px;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .answer {
+        margin-top: 28px;
+        font-size: 26px;
+        line-height: 1.45;
+        color: #eef1f4;
+        font-weight: 500;
+      }
+      .cite {
+        color: #d7a15a;
+        font-weight: 600;
+        font-size: 20px;
+        vertical-align: super;
+        margin-left: 2px;
+      }
+      table {
+        margin-top: 26px;
+        border-collapse: collapse;
+        width: auto;
+        min-width: 720px;
+        font-size: 24px;
+      }
+      th, td {
+        text-align: left;
+        padding: 14px 16px;
+        border: 1px solid #343c48;
+      }
+      th {
+        background: #1d242e;
+        color: #f4f6f8;
+        font-weight: 650;
+      }
+      td { color: #e4e7eb; font-weight: 450; }
+      .thin { color: #e0b070; font-weight: 600; }
+      .sources {
+        margin-top: 30px;
+        padding-top: 22px;
+        border-top: 1px solid #2c3440;
+      }
+      .sources h2 {
+        font-size: 24px;
+        font-weight: 650;
+        margin-bottom: 12px;
+      }
+      .sources a {
+        display: block;
+        color: #d7a15a;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+        font-size: 24px;
+        line-height: 1.7;
+      }
+      .copy {
+        margin-top: 18px;
+        width: 28px;
+        height: 28px;
+        border: 2px solid #8b929c;
+        border-radius: 4px;
+        position: relative;
+      }
+      .copy:after {
+        content: "";
+        position: absolute;
+        left: 6px;
+        top: -6px;
+        width: 16px;
+        height: 16px;
+        border: 2px solid #8b929c;
+        border-radius: 3px;
+        background: #151a21;
+      }
+      footer {
+        border-top: 2px solid #232a33;
+        padding: 22px 32px 28px;
+      }
+      .using {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: #c5cad1;
+        font-size: 24px;
+        margin-bottom: 18px;
+      }
+      .checkrow {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .box {
+        width: 22px;
+        height: 22px;
+        border-radius: 4px;
+        background: #3b82f6;
+        color: white;
+        font-size: 16px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .composer {
+        border: 2px solid #3a4350;
+        border-radius: 16px;
+        min-height: 118px;
+        padding: 22px 24px;
+        color: #7d858f;
+        font-size: 26px;
+      }
+      .send {
+        margin-top: 16px;
+        margin-left: auto;
+        width: 112px;
+        height: 56px;
+        border-radius: 12px;
+        background: #8a6a4a;
+        color: #f3e6d6;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="drawer">
+      <header>
+        <div class="title-row">
+          <h1>Hospital HVAC awards</h1>
+          <div class="actions">
+            <span>History</span>
+            <span>New chat</span>
+            <span class="close" aria-hidden="true"></span>
+          </div>
+        </div>
+        <p class="sub">Copilot · Ctrl+. to toggle</p>
+      </header>
+      <div class="thread">
+        <div class="user">Where are public hospital HVAC awards clustering, and where does local trade capacity look thin?</div>
+        <p class="context">Context: Map</p>
+        <div class="chips">
+          <span class="chip"><span class="check">✓</span>Knowledge base search</span>
+          <span class="chip"><span class="check">✓</span>Bid forecast</span>
+          <span class="chip"><span class="check">✓</span>Federal market data</span>
+        </div>
+        <p class="answer">Public hospital HVAC awards cluster in Texas, Florida, and California. Local HVAC capacity looks thin in Oklahoma and New Mexico, where recent awards outpace the local bench.<span class="cite">1</span></p>
+        <table>
+          <thead>
+            <tr>
+              <th>State</th>
+              <th>HVAC awards</th>
+              <th>Local firms</th>
+              <th>Capacity</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Texas</td>
+              <td>48</td>
+              <td>126</td>
+              <td>Holding</td>
+            </tr>
+            <tr>
+              <td>Oklahoma</td>
+              <td>19</td>
+              <td>22</td>
+              <td class="thin">Thin</td>
+            </tr>
+            <tr>
+              <td>New Mexico</td>
+              <td>14</td>
+              <td>11</td>
+              <td class="thin">Thin</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="sources">
+          <h2>Sources</h2>
+          <a href="#awards">1. Hospital HVAC awards by state (Mart)</a>
+          <a href="#capacity">2. Local HVAC employment (BLS)</a>
+          <a href="#forecast">3. Bid forecast, public hospital pursuits</a>
+        </div>
+        <div class="copy" aria-hidden="true"></div>
+      </div>
+      <footer>
+        <div class="using">
+          <span>Using: Map</span>
+          <span class="checkrow"><span class="box">✓</span>Include page context</span>
+        </div>
+        <div class="composer">Ask about awards, trades, and capacity...</div>
+        <div class="send">Send</div>
+      </footer>
+    </div>
+  </body>
+</html>
