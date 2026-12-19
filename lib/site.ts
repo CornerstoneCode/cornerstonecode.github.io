@@ -86,7 +86,7 @@ export const SITE_DESCRIPTION = siteConfig.consultingEnabled
 
 export const SOCIAL_ALT = siteConfig.consultingEnabled
   ? `${SITE_NAME}. ${consultingHeadline}. ${LOCATION}.`
-  : `${PRINCIPAL_NAME}. ${showcaseHeadline} ${LOCATION}. Selected work includes Construction Market Intelligence.`;
+  : `${PRINCIPAL_NAME}. ${showcaseHeadline} ${LOCATION}. Selected work includes Construction Market Intelligence and Keel.`;
 
 export const SUPPORT_NOTE =
   "After a release, a monthly retainer covers hosting and maintenance, or managed care for an integration.";
@@ -141,6 +141,7 @@ const darkHeroPaths = new Set([
   BIRMINGHAM_PATH,
   OPEN_SOURCE_PATH,
   "/work/market-intelligence",
+  "/work/agent-control-plane",
   HEYPOCKET_SYNC_PATH,
   EFCORE_SQLITE_PATH,
   DEPLOYSLIM_PATH,
@@ -156,7 +157,7 @@ export function isDarkHero(pathname: string): boolean {
   return darkHeroPaths.has(normalizePath(pathname));
 }
 
-export const CONTENT_UPDATED = "2026-12-16";
+export const CONTENT_UPDATED = "2026-12-19";
 
 export function formatContentDate(iso: string = CONTENT_UPDATED): string {
   const [year, month, day] = iso.split("-").map(Number);
