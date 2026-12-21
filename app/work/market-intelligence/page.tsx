@@ -3,6 +3,8 @@ import { Breadcrumb } from "@/components/breadcrumb";
 import { TextLink } from "@/components/brief-link";
 import { Container } from "@/components/container";
 import { JsonLd } from "@/components/json-ld";
+import { MarketEvalInspector } from "@/components/market-eval-inspector";
+import { MarketHero } from "@/components/market-hero";
 import { MarketPair, MarketShot } from "@/components/market-shot";
 import { pageJsonLd } from "@/lib/json-ld";
 import {
@@ -60,10 +62,7 @@ export default function MarketIntelligencePage() {
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-pretty text-mist">{MARKET_INTELLIGENCE_SUMMARY}</p>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-pretty text-mist">{MARKET_INTELLIGENCE_LEAD}</p>
           <div className="mt-10">
-            <MarketShot id="hero" priority sizes="(min-width: 1280px) 1216px, 100vw" />
-            <p className="mt-3 text-sm leading-relaxed text-mist">
-              United States map with Copilot open. The conversation and figures are example data.
-            </p>
+            <MarketHero />
           </div>
         </Container>
       </section>
@@ -139,9 +138,10 @@ export default function MarketIntelligencePage() {
             Copilot
           </h2>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-body">
-            An orchestrator agent with three specialists (knowledge base, bid forecast, and federal market data), provisioned
-            on Azure AI Foundry. Answers stream with citations linking to in-app records or source URLs. Tool chips show
-            each specialist call.
+            Versioned prompt agents run as an orchestrator and three specialists: knowledge base, bid forecast, and federal
+            market data. The orchestrator routes each question over the A2A protocol or a direct call. A read-only .NET MCP
+            server exposes allow-listed tools to each specialist. Answers stream with citations linking to in-app records or
+            source URLs. Tool chips show each specialist call.
           </p>
           <MarketPair
             frame="advisor"
@@ -181,13 +181,15 @@ export default function MarketIntelligencePage() {
             A 16-case golden set scores routing, tool allow lists, and LLM-judged quality, with thresholds that fail the
             run. A read-only .NET MCP server exposes the API tools to the agents.
           </p>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-body">
+          <MarketEvalInspector />
+          <p className="mt-8 max-w-2xl text-base leading-relaxed text-body">
             Queue-driven .NET ingestion loads public sources, including SAM.gov, USAspending, Census, FRED, BLS, OpenFEMA,
             Grants.gov, BEA, and SEC EDGAR, into an Azure SQL reporting mart.
           </p>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-body">
-            Stack: .NET, Aspire, Azure AI Foundry, Azure AI Search, Azure SQL with Entra only, React, TypeScript, Tailwind,
-            MapLibre, deck.gl, and ECharts.
+            Stack: versioned prompt agents, orchestrator and three specialists, A2A protocol, read-only .NET MCP server,
+            deterministic Autograder, managed identity, Key Vault, .NET, Aspire, Azure AI Search, Azure SQL with Entra
+            only, React, TypeScript, Tailwind, MapLibre, deck.gl, and ECharts.
           </p>
           <p className="mt-8">
             <Link href="/#selected-work" className="inline-flex min-h-11 items-center text-sm font-semibold text-copy underline decoration-line underline-offset-4 hover:text-bronze hover:decoration-bronze">

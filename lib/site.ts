@@ -157,7 +157,7 @@ export function isDarkHero(pathname: string): boolean {
   return darkHeroPaths.has(normalizePath(pathname));
 }
 
-export const CONTENT_UPDATED = "2026-12-19";
+export const CONTENT_UPDATED = "2026-12-21";
 
 export function formatContentDate(iso: string = CONTENT_UPDATED): string {
   const [year, month, day] = iso.split("-").map(Number);
