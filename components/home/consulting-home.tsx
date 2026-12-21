@@ -19,7 +19,7 @@ import {
   OPEN_SOURCE_PATH,
   PRINCIPAL_NAME,
   PRINCIPAL_ROLE,
-  SESSIONIZE_URL,
+  SPEAKING_PATH,
 } from "@/lib/site";
 
 const proof = [
@@ -164,20 +164,15 @@ export function ConsultingHome() {
               <ol className="mt-4 border-t border-ink-line">
                 {sessions.map((title, index) => (
                   <li key={title} className="border-b border-ink-line py-3">
-                    <a
-                      href={SESSIONIZE_URL}
+                    <Link
+                      href={SPEAKING_PATH}
                       className="grid grid-cols-[2.5rem_1fr] gap-2 text-base leading-snug text-bone underline decoration-transparent underline-offset-4 hover:decoration-amber"
-                      rel="noopener noreferrer"
-                      target="_blank"
                     >
                       <span className="kicker pt-1" aria-hidden="true">
                         {String(index + 1).padStart(2, "0")}
                       </span>
-                      <span>
-                        {title}
-                        <span className="sr-only"> (opens in a new tab)</span>
-                      </span>
-                    </a>
+                      <span>{title}</span>
+                    </Link>
                   </li>
                 ))}
               </ol>

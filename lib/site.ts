@@ -93,6 +93,8 @@ export const SUPPORT_NOTE =
 
 export const OPEN_SOURCE_PATH = "/open-source";
 
+export const SPEAKING_PATH = "/speaking";
+
 export const HEYPOCKET_SYNC_PATH = "/open-source/heypocket-sync";
 
 export const EFCORE_SQLITE_PATH = "/open-source/efcore-sqlite-concurrency";
@@ -116,12 +118,14 @@ const consultingNav = [
   { href: "/modernize", label: "Modernize" },
   { href: "/build", label: "Build" },
   { href: OPEN_SOURCE_PATH, label: "Open source" },
+  { href: SPEAKING_PATH, label: "Speaking" },
   { href: "/lead", label: "Lead" },
   { href: "/about", label: "About" },
 ] as const;
 
 const showcaseNav = [
   { href: OPEN_SOURCE_PATH, label: "Open source" },
+  { href: SPEAKING_PATH, label: "Speaking" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ] as const;
@@ -140,6 +144,7 @@ const darkHeroPaths = new Set([
   "/ai",
   BIRMINGHAM_PATH,
   OPEN_SOURCE_PATH,
+  SPEAKING_PATH,
   "/work/market-intelligence",
   "/work/agent-control-plane",
   HEYPOCKET_SYNC_PATH,
@@ -157,7 +162,7 @@ export function isDarkHero(pathname: string): boolean {
   return darkHeroPaths.has(normalizePath(pathname));
 }
 
-export const CONTENT_UPDATED = "2026-12-19";
+export const CONTENT_UPDATED = "2026-12-21";
 
 export function formatContentDate(iso: string = CONTENT_UPDATED): string {
   const [year, month, day] = iso.split("-").map(Number);
