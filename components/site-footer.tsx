@@ -74,6 +74,9 @@ export function SiteFooter() {
             <FooterLink href={BIRMINGHAM_PATH}>Birmingham</FooterLink>
           </li>
           <li>
+            <FooterLink href="/speaking">Speaking</FooterLink>
+          </li>
+          <li>
             <FooterLink href="/about">About</FooterLink>
           </li>
           <li>
@@ -128,6 +131,9 @@ function ShowcaseFooter({ year }: { year: number }) {
             <p className="text-lg font-medium text-bone">Elsewhere</p>
             <ProfileLinks tone="light" layout="stack" />
             <ul className="mt-2">
+              <li>
+                <FooterLink href="/speaking">Speaking</FooterLink>
+              </li>
               <li>
                 <FooterLink href="/about">About</FooterLink>
               </li>

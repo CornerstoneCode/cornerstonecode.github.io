@@ -19,6 +19,7 @@ import {
   PRINCIPAL_NAME,
   PRINCIPAL_ROLE,
   SESSIONIZE_URL,
+  SPEAKING_PATH,
 } from "@/lib/site";
 
 const crumbs = [
@@ -198,24 +199,25 @@ function ConsultingAbout() {
               Sessionize profile
               <span className="sr-only"> (opens in a new tab)</span>
             </a>
-            .
+            . Full talk details are on the{" "}
+            <Link href={SPEAKING_PATH} className="font-semibold text-bronze underline decoration-bronze/40 underline-offset-4 hover:text-bronze-hover">
+              Speaking
+            </Link>{" "}
+            page.
           </p>
           <ul className="mt-6 grid gap-3 sm:grid-cols-2">
             {sessions.map((session, index) => (
               <li key={session.title}>
-                <a
-                  href={SESSIONIZE_URL}
+                <Link
+                  href={SPEAKING_PATH}
                   className="card-rule group flex h-full flex-col border border-line bg-paper p-5 transition-colors hover:border-bronze"
-                  rel="noopener noreferrer"
-                  target="_blank"
                 >
                   <p className="kicker">{String(index + 1).padStart(2, "0")}</p>
                   <h3 className="mt-3 text-lg font-medium leading-snug tracking-tight text-balance group-hover:text-bronze">
                     {session.title}
                   </h3>
                   <p className="mt-3 text-sm leading-relaxed text-body">{session.summary}</p>
-                  <span className="sr-only"> (opens in a new tab)</span>
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

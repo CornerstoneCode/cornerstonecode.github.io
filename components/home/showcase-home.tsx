@@ -19,6 +19,7 @@ import {
   LOCATION,
   OPEN_SOURCE_PATH,
   SESSIONIZE_URL,
+  SPEAKING_PATH,
 } from "@/lib/site";
 
 const sectionHeading = "mt-3 text-2xl font-medium tracking-tight text-balance sm:text-3xl";
@@ -178,11 +179,16 @@ export function ShowcaseHome() {
             {showcaseTalks.map((talk) => (
               <li key={talk.title} className="border-b border-line py-4">
                 <p className="kicker">{talk.topic}</p>
-                <p className="mt-2 text-base leading-snug text-copy">{talk.title}</p>
+                <p className="mt-2 text-base leading-snug text-copy">
+                  <Link href={SPEAKING_PATH} className="underline decoration-transparent underline-offset-8 hover:decoration-bronze">
+                    {talk.title}
+                  </Link>
+                </p>
               </li>
             ))}
           </ul>
-          <p className="mt-4">
+          <div className="mt-4 flex flex-col items-start">
+            <TextLink href={SPEAKING_PATH}>All talks</TextLink>
             <a
               href={SESSIONIZE_URL}
               className="inline-flex min-h-11 items-center text-sm font-semibold text-copy underline decoration-line underline-offset-4 hover:text-bronze hover:decoration-bronze"
@@ -192,7 +198,7 @@ export function ShowcaseHome() {
               Sessionize
               <span className="sr-only"> (opens in a new tab)</span>
             </a>
-          </p>
+          </div>
         </Container>
       </section>
 

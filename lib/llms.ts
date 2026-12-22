@@ -3,7 +3,7 @@ import { getPillar } from "@/lib/services";
 import { pillarPath } from "@/lib/slugs";
 import { practiceGroups } from "@/lib/practices";
 import { OPEN_SOURCE_DESCRIPTION, openSourceProjects } from "@/lib/open-source";
-import { showcaseCommunity } from "@/lib/profile";
+import { SPEAKING_DESCRIPTION, showcaseCommunity, showcaseTalks } from "@/lib/profile";
 import { siteConfig } from "@/lib/site-config";
 import {
   absoluteUrl,
@@ -23,6 +23,7 @@ import {
   SESSIONIZE_URL,
   SITE_DESCRIPTION,
   SITE_NAME,
+  SPEAKING_PATH,
   X_URL,
 } from "@/lib/site";
 
@@ -76,6 +77,7 @@ ${openSource}
 - [Agentry / Keel](${absoluteUrl("/work/agent-control-plane")}): Selected work. An interactive design prototype of an agent management platform. Static example data, and no backend.
 - [Open source](${absoluteUrl(OPEN_SOURCE_PATH)}): ${OPEN_SOURCE_DESCRIPTION}
 - [About](${absoluteUrl("/about")}): ${SITE_DESCRIPTION} ${showcaseCommunity}
+- [Speaking](${absoluteUrl(SPEAKING_PATH)}): ${SPEAKING_DESCRIPTION} Talks: ${showcaseTalks.map((talk) => talk.title).join("; ")}.
 - [Contact](${absoluteUrl("/contact")}): Notes about open source, speaking, or collaboration. Email ${CONTACT_EMAIL}.
 
 ## Elsewhere
@@ -126,6 +128,7 @@ ${offerLines}
 - [Offers](${absoluteUrl("/offers")}): Fixed-scope starter offers for each practice.
 - [Services](${absoluteUrl("/services")}): Connect, AI, modernize and build, and open source, with Lead for fractional technical leadership. Named first steps are listed with their length.
 - [About](${absoluteUrl("/about")}): ${PRINCIPAL_NAME}, ${PRINCIPAL_ROLE}, leads ${SITE_NAME} in ${LOCATION}. ${PRINCIPAL_CREDENTIALS}
+- [Speaking](${absoluteUrl(SPEAKING_PATH)}): ${SPEAKING_DESCRIPTION}
 - [Birmingham](${absoluteUrl(BIRMINGHAM_PATH)}): Software consulting based in Birmingham, meeting across Hoover, Vestavia Hills, Homewood, Mountain Brook, Trussville, and Pelham, with reach to Tuscaloosa and Huntsville, and clients nationwide.
 - [Contact](${absoluteUrl("/contact")}): ${CONVERSATION_CTA}. Email ${CONTACT_EMAIL}.
 
